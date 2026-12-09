@@ -78,10 +78,10 @@ RUN chown -R nodejs:nodejs /app
 
 USER nodejs
 
-EXPOSE 3020
+EXPOSE 3028
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD node -e "fetch('http://localhost:3020/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+    CMD node -e "fetch('http://localhost:3028/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "services/operations/support-service/dist/main.js"]

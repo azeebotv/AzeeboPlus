@@ -7,13 +7,28 @@ import { Public } from '@azeebo/security';
 // Unauthenticated by design: container/compose healthchecks and the gateway
 // liveness probe hit this route without credentials.
 @Public()
-@Controller('health')
+@Controller('health', { version: '*' })
 export class HealthController {
   constructor(private health: HealthCheckService) {}
 
-  @Get()
+  @Get({ version: '*' })
   @ApiOperation({ summary: 'Health check' })
   check(): Promise<HealthCheckResult> {
+    return this.health.check([]);
+  }
+
+  @Get('live', { version: '*' })
+  @ApiOperation({ summary: 'Liveness probe - checks if service is running' })
+  liveness(): { status: string; timestamp: string } {
+    return {
+      status: 'ok',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  @Get('ready', { version: '*' })
+  @ApiOperation({ summary: 'Readiness probe - checks dependencies' })
+  async readiness(): Promise<HealthCheckResult> {
     return this.health.check([]);
   }
 }

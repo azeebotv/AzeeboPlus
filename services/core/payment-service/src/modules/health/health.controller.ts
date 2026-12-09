@@ -11,7 +11,7 @@ import checkDiskSpace from 'check-disk-space';
 
 @Public()
 @ApiTags('Health')
-@Controller('health')
+@Controller('health', { version: '*' })
 export class HealthController {
   private readonly externalServices: ExternalService[] = [
     {
@@ -32,7 +32,7 @@ export class HealthController {
 
   constructor(@Inject(PrismaService) private readonly prismaService: PrismaService) {}
 
-  @Get()
+  @Get({ version: '*' })
   @HttpCode(HttpStatus.OK)
   async check(): Promise<HealthCheckResult> {
     const [database, memory, disk, external] = await Promise.all([
@@ -60,7 +60,7 @@ export class HealthController {
     };
   }
 
-  @Get('live')
+  @Get('live', { version: '*' })
   @HttpCode(HttpStatus.OK)
   liveness(): { status: string; timestamp: string } {
     return {
@@ -69,7 +69,7 @@ export class HealthController {
     };
   }
 
-  @Get('ready')
+  @Get('ready', { version: '*' })
   @HttpCode(HttpStatus.OK)
   async readiness(): Promise<{
     status: string;

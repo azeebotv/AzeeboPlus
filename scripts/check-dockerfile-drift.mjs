@@ -34,7 +34,7 @@ const TEMPLATE_PATH = path.join(ROOT, 'deploy', 'Dockerfile.service');
 const SERVICES = {
   'services/core/auth-service': { port: 3000, prisma: 'script', clientCopy: 'src' },
   'services/core/content-service': { port: 3004, prisma: 'inline', clientCopy: 'client' },
-  'services/core/knowledge-service': { port: 3011, prisma: 'inline', clientCopy: 'client' },
+  'services/core/knowledge-service': { port: 3020, prisma: 'inline', clientCopy: 'client' },
   'services/core/media-service': { port: 3019, prisma: 'inline', clientCopy: 'none' },
   'services/core/payment-service': { port: 3003, prisma: 'inline', clientCopy: 'src' },
   'services/core/search-service': { port: 3005, prisma: 'inline', clientCopy: 'src' },
@@ -53,7 +53,7 @@ const SERVICES = {
   'services/intelligence/recommendation-service': { port: 3009, prisma: 'inline', clientCopy: 'client' },
   'services/operations/moderation-service': { port: 3022, prisma: 'inline', clientCopy: 'client' },
   'services/operations/queue-service': { port: 3015, prisma: 'inline', clientCopy: 'client' },
-  'services/operations/support-service': { port: 3020, prisma: 'script', clientCopy: 'client' },
+  'services/operations/support-service': { port: 3028, prisma: 'script', clientCopy: 'client' },
   'services/universes/comedy-service': { port: 3012, prisma: 'inline', clientCopy: 'client' },
   'services/universes/creator-service': { port: 3018, prisma: 'inline', clientCopy: 'client' },
   'services/universes/games-service': { port: 3014, prisma: 'inline', clientCopy: 'client' },

@@ -171,7 +171,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: [drift-baseline]
-    if: github.event_name == 'workflow_dispatch' && inputs.run_live
+    if: github.event_name != 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_live)
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
         with:

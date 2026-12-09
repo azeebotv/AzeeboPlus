@@ -548,7 +548,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate --if-present
+      - run: pnpm run prisma:generate
       # Post-generate assertion: every schema's embedded client copy must
       # match the schema. Catches silent generation drift (generate writing
       # somewhere the schema does not declare, or a skipped rewrite) that
@@ -581,7 +581,7 @@ jobs:
       # Expo Router needs typed routes during export; apps/tv generates them
       # into .expo/types at build time (gitignored). This also populates any
       # other repo prisma clients the packages' type graph references.
-      - run: pnpm run prisma:generate --if-present
+      - run: pnpm run prisma:generate
       # The TV tsconfig resolves @azeebo/feature-flags/registries (and the
       # @azeebo/* fallback) from packages/*/dist — a fresh checkout has no
       # dist, so build the packages first (same as test-pr).
@@ -645,7 +645,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate --if-present
+      - run: pnpm run prisma:generate
       # Same serial sweep as local `pnpm test:sweep`: prisma:generate first,
       # then every workspace's jest/vitest suite serially (--runInBand). Direct
       # jest invocation dodges the pnpm 10 `--` leak that `pnpm -r run test`
@@ -714,7 +714,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate --if-present
+      - run: pnpm run prisma:generate
       - name: Run integration tests
         run: |
           pnpm run test -- --testPathPattern="integration" --forceExit
@@ -747,7 +747,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate --if-present
+      - run: pnpm run prisma:generate
       - run: pnpm run build
 
   # AUD-03: blocking dependency-advisory gate on every PR. Fails when any

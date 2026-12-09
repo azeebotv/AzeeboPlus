@@ -69,7 +69,7 @@ jobs:
           if [ -z "$requested" ]; then
             echo "environments=$all" >> "$GITHUB_OUTPUT"
           else
-            echo "environments=$(printf '%s' "$requested" | jq -c 'split(",") | map(gsub("^ +| +$";"")) | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+            echo "environments=$(printf '%s' "$requested" | jq -cn --arg in "$requested" '$in | split(",") | map(gsub("^ +| +$";"")) | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
           fi
 
   live-schema-lock:

@@ -666,7 +666,7 @@ SERVICES=(
   "vertical-service:azeebo:${VERTICAL_DB_PASSWORD}:azeebo_vertical:3017"
   "creator-service:azeebo:${CREATOR_DB_PASSWORD}:azeebo_creator:3018"
   "media-service:azeebo:${MEDIA_DB_PASSWORD}:azeebo_media:3019"
-  "support-service:azeebo:${SUPPORT_DB_PASSWORD}:azeebo_support:3020"
+  "support-service:azeebo:${SUPPORT_DB_PASSWORD}:azeebo_support:3028"
   "sports-service:azeebo:${SPORTS_DB_PASSWORD}:azeebo_sports:3021"
   "moderation-service:azeebo:${MODERATION_DB_PASSWORD}:azeebo_moderation:3022"
   "engagement-service:azeebo:${ENGAGEMENT_DB_PASSWORD}:azeebo_engagement:3023"
@@ -674,7 +674,7 @@ SERVICES=(
   "referral-service:azeebo:${REFERRAL_DB_PASSWORD}:azeebo_referral:3025"
   "subscription-service:azeebo:${SUBSCRIPTION_DB_PASSWORD}:azeebo_subscription:3026"
   "live-event-service:azeebo:${LIVE_EVENT_DB_PASSWORD}:azeebo_live_event:3027"
-  "knowledge-service:azeebo:${KNOWLEDGE_DB_PASSWORD:-$POSTGRES_PASSWORD}:azeebo_knowledge:3028"
+  "knowledge-service:azeebo:${KNOWLEDGE_DB_PASSWORD:-$POSTGRES_PASSWORD}:azeebo_knowledge:3020"
 )
 
 # Map service names to their monorepo paths
@@ -746,7 +746,7 @@ export CREATOR_SERVICE_URL="http://localhost:3018"
 export CREATOR_APP_URL="http://localhost:4014"
 export ADMIN_SERVICE_URL="http://localhost:4016"
 export MEDIA_SERVICE_URL="http://localhost:3019"
-export SUPPORT_SERVICE_URL="http://localhost:3020"
+export SUPPORT_SERVICE_URL="http://localhost:3028"
 export SPORTS_SERVICE_URL="http://localhost:3021"
 export MODERATION_SERVICE_URL="http://localhost:3022"
 export ENGAGEMENT_SERVICE_URL="http://localhost:3023"
@@ -754,7 +754,7 @@ export MESSAGING_SERVICE_URL="http://localhost:3024"
 export REFERRAL_SERVICE_URL="http://localhost:3025"
 export SUBSCRIPTION_SERVICE_URL="http://localhost:3026"
 export LIVE_EVENT_SERVICE_URL="http://localhost:3027"
-export KNOWLEDGE_SERVICE_URL="http://localhost:3028"
+export KNOWLEDGE_SERVICE_URL="http://localhost:3020"
 
 for entry in "${SERVICES[@]}"; do
   IFS=':' read -r svc_name db_user db_pass db_name port <<< "$entry"

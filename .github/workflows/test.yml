@@ -191,7 +191,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate --if-present
+      - run: pnpm run prisma:generate
       # Services import dist-exporting packages (shared-services, event-bus,
       # ...) — jest's ts-jest compilation needs their type entries to exist.
       - run: pnpm --filter './packages/**' run build
