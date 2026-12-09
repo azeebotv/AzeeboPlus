@@ -13,7 +13,7 @@ import { PrismaService } from '../database/prisma.service';
 
 @Public()
 @ApiTags('Health')
-@Controller('health')
+@Controller('health', { version: '*' })
 export class HealthController {
   constructor(
     @Inject(HealthCheckService) private health: HealthCheckService,
@@ -21,7 +21,7 @@ export class HealthController {
     @Inject(PrismaService) private readonly prisma: PrismaService
   ) {}
 
-  @Get()
+  @Get({ version: '*' })
   @HealthCheck()
   async check(): Promise<HealthCheckResult> {
     return this.health.check([
@@ -41,12 +41,12 @@ export class HealthController {
     ]);
   }
 
-  @Get('live')
+  @Get('live', { version: '*' })
   live(): { status: string; timestamp: string } {
     return { status: 'ok', timestamp: new Date().toISOString() };
   }
 
-  @Get('ready')
+  @Get('ready', { version: '*' })
   async ready(): Promise<{ status: string; timestamp: string }> {
     try {
       await this.prisma.$queryRaw`SELECT 1`;
