@@ -4,7 +4,7 @@ import { HealthCheck, HealthCheckService, PrismaHealthIndicator } from '@nestjs/
 import { PrismaService } from '../database/prisma.service.js';
 
 @ApiTags('Health')
-@Controller('health')
+@Controller('health', { version: '*' })
 export class HealthController {
   constructor(
     private health: HealthCheckService,
@@ -12,7 +12,7 @@ export class HealthController {
     private prisma: PrismaService
   ) {}
 
-  @Get()
+  @Get({ version: '*' })
   @HealthCheck()
   @ApiOperation({ summary: 'Health check endpoint' })
   check() {

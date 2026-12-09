@@ -5,11 +5,11 @@ import { PrismaService } from '../database/prisma.service.js';
 
 @ApiTags('Health')
 @Public()
-@Controller('health')
+@Controller('health', { version: '*' })
 export class HealthController {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  @Get()
+  @Get({ version: '*' })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Health check endpoint' })
   @ApiResponse({ status: 200, description: 'Service is healthy' })
@@ -25,7 +25,7 @@ export class HealthController {
     }
   }
 
-  @Get('live')
+  @Get('live', { version: '*' })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Liveness probe' })
   @ApiResponse({ status: 200, description: 'Service is alive' })
@@ -33,7 +33,7 @@ export class HealthController {
     return { status: 'ok', timestamp: new Date().toISOString() };
   }
 
-  @Get('ready')
+  @Get('ready', { version: '*' })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Readiness probe' })
   @ApiResponse({ status: 200, description: 'Service is ready' })

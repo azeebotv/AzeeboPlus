@@ -6,7 +6,7 @@ import { PrismaService } from '../database/prisma.service';
 
 @ApiTags('Health')
 @Public()
-@Controller('health')
+@Controller('health', { version: '*' })
 export class HealthController {
   constructor(
     @Inject(HealthCheckService) private health: HealthCheckService,
@@ -14,7 +14,7 @@ export class HealthController {
     @Inject(PrismaService) private prismaService: PrismaService
   ) {}
 
-  @Get()
+  @Get({ version: '*' })
   @HealthCheck()
   @ApiOperation({ summary: 'Comprehensive health check' })
   @ApiResponse({ status: 200, description: 'Service is healthy' })
@@ -23,7 +23,7 @@ export class HealthController {
     return this.health.check([() => this.prisma.pingCheck('database', this.prismaService)]);
   }
 
-  @Get('live')
+  @Get('live', { version: '*' })
   @ApiOperation({ summary: 'Liveness probe - checks if service is running' })
   @ApiResponse({ status: 200, description: 'Service is alive' })
   liveness(): { status: string; timestamp: string } {
@@ -33,7 +33,7 @@ export class HealthController {
     };
   }
 
-  @Get('ready')
+  @Get('ready', { version: '*' })
   @HealthCheck()
   @ApiOperation({ summary: 'Readiness probe - checks dependencies' })
   @ApiResponse({ status: 200, description: 'Service is ready' })
