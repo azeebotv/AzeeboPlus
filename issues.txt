@@ -1,65 +1,65 @@
 Run echo "==> Pulling image..."
 ==> Pulling image...
 dev: Pulling from azeebotv/azeebo-all-in-one
+90d1d0f2cbdf: Pulling fs layer
 dad67da3f26b: Pulling fs layer
-40361bc5801b: Pulling fs layer
-a9fccfa08966: Pulling fs layer
-2ea2a3f24563: Pulling fs layer
-5de99bf00c97: Pulling fs layer
-6e47fd428ce2: Pulling fs layer
-61d89c5547ab: Pulling fs layer
-5eb017d9057a: Pulling fs layer
-d40a45f715a6: Pulling fs layer
-9d6aefa8c9bb: Pulling fs layer
-bc98836d6293: Pulling fs layer
 4f4fb700ef54: Pulling fs layer
-884a0d7ab9d9: Pulling fs layer
 32106569f4b8: Pulling fs layer
-4df5c4bfefb0: Pulling fs layer
-511731f0186d: Pulling fs layer
+dabda85473c1: Pulling fs layer
+be9708f641ed: Pulling fs layer
+40361bc5801b: Pulling fs layer
+a08fdad65d8e: Pulling fs layer
+1efad286fe4f: Pulling fs layer
+55c551ee3f83: Pulling fs layer
+155b814a7a3a: Pulling fs layer
+4b56b9376bde: Pulling fs layer
+3a07d157a3a3: Pulling fs layer
+9d6aefa8c9bb: Pulling fs layer
+6e47fd428ce2: Pulling fs layer
+d043d2751cfe: Pulling fs layer
 4f4fb700ef54: Pulling fs layer
-9a542240715c: Pulling fs layer
+ce6941e1e5a7: Pulling fs layer
 4f4fb700ef54: Already exists
-9a542240715c: Download complete
 44136fa355b3: Already exists
-5de99bf00c97: Download complete
-5eb017d9057a: Download complete
-bc98836d6293: Download complete
-61d89c5547ab: Download complete
+155b814a7a3a: Download complete
+90d1d0f2cbdf: Download complete
 9d6aefa8c9bb: Download complete
-6e47fd428ce2: Download complete
-884a0d7ab9d9: Download complete
-4df5c4bfefb0: Download complete
+be9708f641ed: Download complete
+48700f503990: Download complete
+ce6941e1e5a7: Download complete
+1efad286fe4f: Download complete
+dabda85473c1: Download complete
 40361bc5801b: Download complete
-511731f0186d: Download complete
-ddbd06780fb7: Download complete
+4b56b9376bde: Download complete
+3a07d157a3a3: Download complete
 dad67da3f26b: Download complete
+6e47fd428ce2: Download complete
 32106569f4b8: Download complete
-dad67da3f26b: Pull complete
 9d6aefa8c9bb: Pull complete
-32106569f4b8: Pull complete
-d40a45f715a6: Download complete
-6e47fd428ce2: Pull complete
+dad67da3f26b: Pull complete
 40361bc5801b: Pull complete
-884a0d7ab9d9: Pull complete
-d40a45f715a6: Pull complete
-a9fccfa08966: Download complete
-2ea2a3f24563: Download complete
-2ea2a3f24563: Pull complete
+6e47fd428ce2: Pull complete
+32106569f4b8: Pull complete
+55c551ee3f83: Download complete
+3a07d157a3a3: Pull complete
+55c551ee3f83: Pull complete
+d043d2751cfe: Download complete
+a08fdad65d8e: Download complete
 4f4fb700ef54: Pull complete
-511731f0186d: Pull complete
-5de99bf00c97: Pull complete
-5eb017d9057a: Pull complete
-bc98836d6293: Pull complete
-4df5c4bfefb0: Pull complete
-a9fccfa08966: Pull complete
-9a542240715c: Pull complete
-61d89c5547ab: Pull complete
-Digest: sha256:1b761c6b39674ea4d1b22d331947bcbeeb6fdb1f69749983a1cb4f29c628f2a0
+dabda85473c1: Pull complete
+d043d2751cfe: Pull complete
+a08fdad65d8e: Pull complete
+155b814a7a3a: Pull complete
+90d1d0f2cbdf: Pull complete
+be9708f641ed: Pull complete
+ce6941e1e5a7: Pull complete
+1efad286fe4f: Pull complete
+4b56b9376bde: Pull complete
+Digest: sha256:8b7e9105e8909c4b49182041c8de2989a307bd1e41f390dee309c3f59ce7325d
 Status: Downloaded newer image for ghcr.io/azeebotv/azeebo-all-in-one:dev
 ghcr.io/azeebotv/azeebo-all-in-one:dev
 ==> Starting container...
-0199c51b70d38bfdd0579dc7b12ef75be1f252c6b2f0371873071b145496eaa4
+d1570303d6dfc60e36278cc958054bb54d49585f7c7d81094b67248562b5795b
 ==> Waiting for container to initialize (polling up to 300s)...
 ⏳ Attempt 1/30 — waiting for migrations + service startup... (10s elapsed)
 ⏳ Attempt 2/30 — waiting for migrations + service startup... (20s elapsed)
@@ -141,7 +141,7 @@ A migration failed to apply. New migrations cannot be applied before the error i
 
 Migration name: 20261208100000_creator_schema_fix
 
-Database error code: 42703
+Database error code: 42601
 smoke-test
 smoke-test
 Error: Process completed with exit code 1.
