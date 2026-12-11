@@ -19,13 +19,7 @@ import { Alert, Spinner } from '@/components/auth/FormBits';
 import AuthShell from '@/components/auth/AuthShell';
 
 type Phase =
-  | 'checking-auth'
-  | 'redirecting'
-  | 'input'
-  | 'submitting'
-  | 'confirmed'
-  | 'denied'
-  | 'error';
+  'checking-auth' | 'redirecting' | 'input' | 'submitting' | 'confirmed' | 'denied' | 'error';
 
 function normalizeCode(raw: string): string {
   const cleaned = raw

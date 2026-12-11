@@ -27,9 +27,7 @@ async function fetchList(path: string): Promise<SitemapItem[]> {
       data?: SitemapItem[] | { items?: SitemapItem[] } | { events?: SitemapItem[] };
     };
     const data = body?.data as
-      | SitemapItem[]
-      | { items?: SitemapItem[]; events?: SitemapItem[] }
-      | undefined;
+      SitemapItem[] | { items?: SitemapItem[]; events?: SitemapItem[] } | undefined;
     if (Array.isArray(data)) return data;
     if (Array.isArray(data?.items)) return data.items;
     if (Array.isArray(data?.events)) return data.events;
