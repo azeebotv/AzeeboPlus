@@ -11,7 +11,7 @@ import { PrismaService } from '../database/prisma.service.js';
 
 @Public()
 @ApiTags('Health')
-@Controller('health', { version: '*' })
+@Controller({ path: 'health', version: '*' })
 export class HealthController {
   constructor(
     @Inject(HealthCheckService) private health: HealthCheckService,
@@ -19,19 +19,19 @@ export class HealthController {
     @Inject(PrismaService) private prismaService: PrismaService
   ) {}
 
-  @Get({ version: '*' })
+  @Get()
   @HealthCheck()
   async check(): Promise<HealthCheckResult> {
     return this.health.check([() => this.prisma.pingCheck('database', this.prismaService)]);
   }
 
-  @Get('ready', { version: '*' })
+  @Get('ready')
   @HealthCheck()
   async ready(): Promise<HealthCheckResult> {
     return this.health.check([() => this.prisma.pingCheck('database', this.prismaService)]);
   }
 
-  @Get('live', { version: '*' })
+  @Get('live')
   async live(): Promise<{ status: string; timestamp: string; uptime: number }> {
     return {
       status: 'ok',

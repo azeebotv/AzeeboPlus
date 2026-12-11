@@ -5,11 +5,11 @@ import { PrismaService } from '../database/prisma.service.js';
 
 @Public()
 @ApiTags('Health')
-@Controller('health', { version: '*' })
+@Controller({ path: 'health', version: '*' })
 export class HealthController {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  @Get({ version: '*' })
+  @Get()
   @HttpCode(HttpStatus.OK)
   async check(): Promise<{ status: string; timestamp: string }> {
     try {
@@ -23,13 +23,13 @@ export class HealthController {
     }
   }
 
-  @Get('live', { version: '*' })
+  @Get('live')
   @HttpCode(HttpStatus.OK)
   liveness(): { status: string; timestamp: string } {
     return { status: 'ok', timestamp: new Date().toISOString() };
   }
 
-  @Get('ready', { version: '*' })
+  @Get('ready')
   @HttpCode(HttpStatus.OK)
   async readiness(): Promise<{ status: string; timestamp: string }> {
     try {

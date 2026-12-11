@@ -33,7 +33,7 @@ export class HealthController {
     ]);
   }
 
-  @Get('ready', { version: '*' })
+  @Get('ready')
   @HealthCheck()
   async checkReady(): Promise<HealthCheckResult> {
     return this.health.check([
@@ -48,7 +48,7 @@ export class HealthController {
     ]);
   }
 
-  @Get('live', { version: '*' })
+  @Get('live')
   @HealthCheck()
   checkLive(): Promise<HealthCheckResult> {
     return this.health.check([]);

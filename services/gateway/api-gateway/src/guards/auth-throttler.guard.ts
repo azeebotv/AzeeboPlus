@@ -30,7 +30,6 @@ import type Redis from 'ioredis';
  */
 @Injectable()
 export class AuthThrottlerGuard extends ThrottlerGuard {
-  private readonly logger = new Logger(AuthThrottlerGuard.name);
   private readonly inMemoryRequests = new Map<string, { count: number; resetTime: number }>();
   private readonly AUTH_TTL = 60; // 60 seconds in unix-seconds for Redis EXPIRE
   private readonly AUTH_LIMIT = 10;
@@ -63,6 +62,10 @@ export class AuthThrottlerGuard extends ThrottlerGuard {
     private readonly httpMetrics: HttpMetricsService
   ) {
     super(options, storageService, reflector);
+    // ThrottlerGuard declares `protected logger`; the field can't be
+    // shadowed in the subclass (TS2415), so reassign the inherited property
+    // to keep the "AuthThrottlerGuard" log context.
+    this.logger = new Logger(AuthThrottlerGuard.name);
     this.failClosed = process.env.RATE_LIMIT_FAIL_CLOSED !== 'false';
     if (process.env.REDIS_URL) {
       try {

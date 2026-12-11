@@ -10,7 +10,7 @@ import { PrismaService } from '../database/prisma.service.js';
 // @Public(), which is why only this one failed orchestrator probes.
 @Public()
 @ApiTags('Health')
-@Controller('health', { version: '*' })
+@Controller({ path: 'health', version: '*' })
 export class HealthController {
   constructor(
     private health: HealthCheckService,
@@ -18,14 +18,14 @@ export class HealthController {
     private prisma: PrismaService
   ) {}
 
-  @Get({ version: '*' })
+  @Get()
   @HealthCheck()
   @ApiOperation({ summary: 'Health check endpoint' })
   check() {
     return this.health.check([() => this.prismaHealth.pingCheck('database', this.prisma)]);
   }
 
-  @Get('live', { version: '*' })
+  @Get('live')
   @ApiOperation({ summary: 'Liveness probe - checks if service is running' })
   liveness(): { status: string; timestamp: string } {
     return {
@@ -34,7 +34,7 @@ export class HealthController {
     };
   }
 
-  @Get('ready', { version: '*' })
+  @Get('ready')
   @HealthCheck()
   @ApiOperation({ summary: 'Readiness probe - checks dependencies' })
   async readiness(): Promise<HealthCheckResult> {
