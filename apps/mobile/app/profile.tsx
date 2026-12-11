@@ -15,6 +15,7 @@ import { apiClient } from '@azeebo/react-data';
 import { LoadingState, ErrorState } from '../src/components/StateContainers';
 import { useAuth } from '@azeebo/react-data/contexts/AuthContext';
 import { radius, colors } from '../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 interface ProfileData {
   avatar?: string;
@@ -55,7 +56,7 @@ export default function ProfilePage() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView accessibilityLabel="Profile Screen" style={styles.container}>
         <LoadingState text="Loading profile..." />
       </SafeAreaView>
     );
@@ -146,14 +147,14 @@ export default function ProfilePage() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#1A0A0A' },
+  container: { flex: 1, backgroundColor: colors.bg.primary },
   content: { flex: 1 },
   header: {
     padding: 16,
     paddingTop: 50,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
   },
-  title: { color: '#fff', fontSize: 20, fontWeight: '700' },
+  title: { color: colors.text.primary, fontSize: 20, fontWeight: '700' },
   profileSection: { padding: 16 },
   avatarContainer: { alignItems: 'center', marginBottom: 24 },
   avatar: { width: 100, height: 100, borderRadius: 50 },
@@ -161,31 +162,31 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: '#fff', fontSize: 32, fontWeight: '700' },
+  avatarText: { color: colors.text.primary, fontSize: 32, fontWeight: '700' },
   editAvatarButton: {
     position: 'absolute',
     bottom: -10,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: radius.sm,
     borderWidth: 2,
-    borderColor: '#1A0A0A',
+    borderColor: colors.bg.primary,
   },
-  editAvatarText: { color: '#fff', fontSize: 12, fontWeight: '600' },
+  editAvatarText: { color: colors.text.primary, fontSize: 12, fontWeight: '600' },
   inputSection: { marginBottom: 16 },
-  fieldLabel: { color: '#F5F0EB', fontSize: 14, fontWeight: '600', marginBottom: 8 },
+  fieldLabel: { color: colors.text.secondary, fontSize: 14, fontWeight: '600', marginBottom: 8 },
   input: {
-    backgroundColor: '#140808',
-    borderColor: '#2A1A1A',
+    backgroundColor: colors.bg.surface,
+    borderColor: colors.border.default,
     borderWidth: 1,
     borderRadius: radius.sm,
     padding: 12,
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
   },
   textarea: { height: 100, textAlignVertical: 'top' },

@@ -11,7 +11,7 @@ import checkDiskSpace from 'check-disk-space';
 
 @Public()
 @ApiTags('Health')
-@Controller('health', { version: '*' })
+@Controller({ path: 'health', version: '*' })
 export class HealthController {
   private readonly externalServices: ExternalService[] = [
     {

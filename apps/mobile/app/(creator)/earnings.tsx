@@ -6,6 +6,7 @@ import { contentApi } from '@azeebo/react-data';
 import { logger } from '@azeebo/react-data/utils/logger';
 import { LoadingState, ErrorState } from '../../src/components/StateContainers';
 import { colors } from '../../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 interface EarningsData {
   totalEarnings: number;
@@ -60,7 +61,7 @@ export default function EarningsDashboardScreen() {
       case 'pending':
         return '#F59E0B';
       case 'failed':
-        return '#EF4444';
+        return '#000000';
       default:
         return '#6B7280';
     }
@@ -68,7 +69,7 @@ export default function EarningsDashboardScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView accessibilityLabel="Earnings Screen" style={styles.container} edges={['top']}>
         <LoadingState text="Loading earnings..." />
       </SafeAreaView>
     );
@@ -89,7 +90,7 @@ export default function EarningsDashboardScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity accessibilityRole="button" style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>←</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Earnings Dashboard</Text>
@@ -175,7 +176,7 @@ export default function EarningsDashboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -184,7 +185,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   errorContainer: {
@@ -193,18 +194,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorText: {
-    color: colors.light[100],
+    color: colors.text.primary,
     fontSize: 18,
     marginBottom: 16,
   },
   retryButton: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
   },
   retryButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -221,19 +222,19 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   content: {
     padding: 24,
   },
   balanceCard: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     borderRadius: 16,
     padding: 24,
     alignItems: 'center',
@@ -241,24 +242,24 @@ const styles = StyleSheet.create({
   },
   balanceLabel: {
     fontSize: 14,
-    color: '#fff',
+    color: colors.text.primary,
     opacity: 0.8,
     marginBottom: 8,
   },
   balanceAmount: {
     fontSize: 36,
     fontWeight: 'bold',
-    color: '#fff',
+    color: colors.text.primary,
     marginBottom: 16,
   },
   withdrawButton: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.text.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
   },
   withdrawButtonText: {
-    color: '#E8420A',
+    color: brand.flame,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -276,12 +277,12 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   section: {
     marginBottom: 24,
@@ -289,7 +290,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 16,
   },
   revenueCard: {
@@ -307,12 +308,12 @@ const styles = StyleSheet.create({
   },
   revenueLabel: {
     fontSize: 14,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   revenueValue: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   historyItem: {
     flexDirection: 'row',
@@ -329,12 +330,12 @@ const styles = StyleSheet.create({
   historySource: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   historyDate: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   historyRight: {
     alignItems: 'flex-end',
@@ -342,7 +343,7 @@ const styles = StyleSheet.create({
   historyAmount: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   statusBadge: {
@@ -351,7 +352,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   statusText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 10,
     fontWeight: '600',
     textTransform: 'capitalize',

@@ -6,6 +6,7 @@ import { contentApi } from '@azeebo/react-data';
 import { logger } from '@azeebo/react-data/utils/logger';
 import { LoadingState, EmptyState, ErrorState } from '../../src/components/StateContainers';
 import { colors } from '../../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 interface Draft {
   id: string;
@@ -122,7 +123,7 @@ export default function DraftsScreen() {
           </View>
           <View style={styles.draftActions}>
             <Text style={styles.lastSaved}>Saved {formatDate(item.lastSaved)}</Text>
-            <TouchableOpacity style={styles.deleteButton} onPress={() => handleDelete(item.id)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.deleteButton} onPress={() => handleDelete(item.id)}>
               <Text style={styles.deleteButtonText}>🗑</Text>
             </TouchableOpacity>
           </View>
@@ -133,7 +134,7 @@ export default function DraftsScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView accessibilityLabel="Drafts Screen" style={styles.container} edges={['top']}>
         <LoadingState text="Loading drafts..." />
       </SafeAreaView>
     );
@@ -150,7 +151,7 @@ export default function DraftsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity accessibilityRole="button" style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>←</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Drafts</Text>
@@ -184,7 +185,7 @@ export default function DraftsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   header: {
@@ -209,24 +210,24 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   addButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     alignItems: 'center',
     justifyContent: 'center',
   },
   addButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 24,
     fontWeight: 'bold',
   },
@@ -243,23 +244,23 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   emptyDescription: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     textAlign: 'center',
     marginBottom: 24,
   },
   createButton: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
   },
   createButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -291,7 +292,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginRight: 8,
   },
   draftType: {
@@ -299,7 +300,7 @@ const styles = StyleSheet.create({
   },
   draftDescription: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     marginBottom: 12,
   },
   draftFooter: {
@@ -317,12 +318,12 @@ const styles = StyleSheet.create({
   },
   progressFill: {
     height: '100%',
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     borderRadius: 2,
   },
   progressText: {
     fontSize: 10,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   draftActions: {
     flexDirection: 'row',
@@ -331,13 +332,13 @@ const styles = StyleSheet.create({
   },
   lastSaved: {
     fontSize: 10,
-    color: '#6B7280',
+    color: colors.neutral[500],
   },
   deleteButton: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#EF4444',
+    backgroundColor: colors.error[500],
     alignItems: 'center',
     justifyContent: 'center',
   },

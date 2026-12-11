@@ -1,0 +1,147 @@
+Run echo "==> Pulling image..."
+==> Pulling image...
+dev: Pulling from azeebotv/azeebo-all-in-one
+90d1d0f2cbdf: Pulling fs layer
+dad67da3f26b: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+32106569f4b8: Pulling fs layer
+dabda85473c1: Pulling fs layer
+be9708f641ed: Pulling fs layer
+40361bc5801b: Pulling fs layer
+a08fdad65d8e: Pulling fs layer
+1efad286fe4f: Pulling fs layer
+55c551ee3f83: Pulling fs layer
+155b814a7a3a: Pulling fs layer
+4b56b9376bde: Pulling fs layer
+3a07d157a3a3: Pulling fs layer
+9d6aefa8c9bb: Pulling fs layer
+6e47fd428ce2: Pulling fs layer
+d043d2751cfe: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+ce6941e1e5a7: Pulling fs layer
+4f4fb700ef54: Already exists
+44136fa355b3: Already exists
+155b814a7a3a: Download complete
+90d1d0f2cbdf: Download complete
+9d6aefa8c9bb: Download complete
+be9708f641ed: Download complete
+48700f503990: Download complete
+ce6941e1e5a7: Download complete
+1efad286fe4f: Download complete
+dabda85473c1: Download complete
+40361bc5801b: Download complete
+4b56b9376bde: Download complete
+3a07d157a3a3: Download complete
+dad67da3f26b: Download complete
+6e47fd428ce2: Download complete
+32106569f4b8: Download complete
+9d6aefa8c9bb: Pull complete
+dad67da3f26b: Pull complete
+40361bc5801b: Pull complete
+6e47fd428ce2: Pull complete
+32106569f4b8: Pull complete
+55c551ee3f83: Download complete
+3a07d157a3a3: Pull complete
+55c551ee3f83: Pull complete
+d043d2751cfe: Download complete
+a08fdad65d8e: Download complete
+4f4fb700ef54: Pull complete
+dabda85473c1: Pull complete
+d043d2751cfe: Pull complete
+a08fdad65d8e: Pull complete
+155b814a7a3a: Pull complete
+90d1d0f2cbdf: Pull complete
+be9708f641ed: Pull complete
+ce6941e1e5a7: Pull complete
+1efad286fe4f: Pull complete
+4b56b9376bde: Pull complete
+Digest: sha256:8b7e9105e8909c4b49182041c8de2989a307bd1e41f390dee309c3f59ce7325d
+Status: Downloaded newer image for ghcr.io/azeebotv/azeebo-all-in-one:dev
+ghcr.io/azeebotv/azeebo-all-in-one:dev
+==> Starting container...
+d1570303d6dfc60e36278cc958054bb54d49585f7c7d81094b67248562b5795b
+==> Waiting for container to initialize (polling up to 300s)...
+⏳ Attempt 1/30 — waiting for migrations + service startup... (10s elapsed)
+⏳ Attempt 2/30 — waiting for migrations + service startup... (20s elapsed)
+⏳ Attempt 3/30 — waiting for migrations + service startup... (30s elapsed)
+⏳ Attempt 4/30 — waiting for migrations + service startup... (40s elapsed)
+⏳ Attempt 5/30 — waiting for migrations + service startup... (50s elapsed)
+⏳ Attempt 6/30 — waiting for migrations + service startup... (60s elapsed)
+⏳ Attempt 7/30 — waiting for migrations + service startup... (70s elapsed)
+⏳ Attempt 8/30 — waiting for migrations + service startup... (80s elapsed)
+⏳ Attempt 9/30 — waiting for migrations + service startup... (90s elapsed)
+⏳ Attempt 10/30 — waiting for migrations + service startup... (100s elapsed)
+⏳ Attempt 11/30 — waiting for migrations + service startup... (110s elapsed)
+⏳ Attempt 12/30 — waiting for migrations + service startup... (120s elapsed)
+⏳ Attempt 13/30 — waiting for migrations + service startup... (130s elapsed)
+⏳ Attempt 14/30 — waiting for migrations + service startup... (140s elapsed)
+⏳ Attempt 15/30 — waiting for migrations + service startup... (150s elapsed)
+⏳ Attempt 16/30 — waiting for migrations + service startup... (160s elapsed)
+⏳ Attempt 17/30 — waiting for migrations + service startup... (170s elapsed)
+⏳ Attempt 18/30 — waiting for migrations + service startup... (180s elapsed)
+⏳ Attempt 19/30 — waiting for migrations + service startup... (190s elapsed)
+⏳ Attempt 20/30 — waiting for migrations + service startup... (200s elapsed)
+⏳ Attempt 21/30 — waiting for migrations + service startup... (210s elapsed)
+⏳ Attempt 22/30 — waiting for migrations + service startup... (220s elapsed)
+⏳ Attempt 23/30 — waiting for migrations + service startup... (230s elapsed)
+⏳ Attempt 24/30 — waiting for migrations + service startup... (240s elapsed)
+⏳ Attempt 25/30 — waiting for migrations + service startup... (250s elapsed)
+⏳ Attempt 26/30 — waiting for migrations + service startup... (260s elapsed)
+⏳ Attempt 27/30 — waiting for migrations + service startup... (270s elapsed)
+⏳ Attempt 28/30 — waiting for migrations + service startup... (280s elapsed)
+⏳ Attempt 29/30 — waiting for migrations + service startup... (290s elapsed)
+⏳ Attempt 30/30 — waiting for migrations + service startup... (300s elapsed)
+❌ Health check failed after 300s
+    Migrating media-service...
+    Migrating notification-service...
+    Migrating reward-service...
+    Migrating analytics-service...
+    Migrating recommendation-service...
+    Migrating reality-service...
+    Migrating movie-service...
+    Migrating comedy-service...
+    Migrating games-service...
+    Migrating queue-service...
+    Migrating lifestyle-service...
+    Migrating vertical-service...
+    Migrating creator-service...
+    P3018: previous migration in error state for creator-service — resolving...
+    Resolving: 20261208100000_creator_schema_fix
+Prisma schema loaded from services/universes/creator-service/prisma/schema.prisma
+Datasource "db": PostgreSQL database "azeebo_creator", schema "public" at "127.0.0.1:5432"
+
+Migration 20261208100000_creator_schema_fix marked as rolled back.
+
+    Resolving stuck: 20261208100000_creator_schema_fix
+Prisma schema loaded from services/universes/creator-service/prisma/schema.prisma
+Datasource "db": PostgreSQL database "azeebo_creator", schema "public" at "127.0.0.1:5432"
+
+Migration 20261208100000_creator_schema_fix marked as rolled back.
+
+    WARNING: Dropping partially-applied migration objects for creator-service (P3018 recovery, non-production only)...
+    Re-running migration for creator-service...
+    FATAL: Migration still failed for creator-service after P3018 resolve
+    Migration output:
+Prisma schema loaded from services/universes/creator-service/prisma/schema.prisma
+Datasource "db": PostgreSQL database "azeebo_creator", schema "public" at "127.0.0.1:5432"
+
+9 migrations found in prisma/migrations
+
+Applying migration `20260616190933_init`
+Applying migration `20260907150000_tipping_schema_sync`
+Applying migration `20260908120000_wallet_retirement_and_fk_anchors`
+Applying migration `20260908153200_settings_and_updated_at_reconcile`
+Applying migration `20260917050000_add_challenge_entry_status`
+Applying migration `20260921130000_add_challenge_entry_review_note`
+Applying migration `202611230919410000_drift_sync`
+Applying migration `20261208100000_creator_schema_fix`
+Error: P3018
+
+A migration failed to apply. New migrations cannot be applied before the error is recovered from. Read more about how to resolve migration issues in a production database: https://pris.ly/d/migrate-resolve
+
+Migration name: 20261208100000_creator_schema_fix
+
+Database error code: 42601
+smoke-test
+smoke-test
+Error: Process completed with exit code 1.

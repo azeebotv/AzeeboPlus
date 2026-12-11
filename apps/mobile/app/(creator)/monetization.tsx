@@ -16,6 +16,7 @@ import { contentApi } from '@azeebo/react-data';
 import { logger } from '@azeebo/react-data/utils/logger';
 import { LoadingState, ErrorState } from '../../src/components/StateContainers';
 import { colors } from '../../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 interface MonetizationSettings {
   isMonetizationEnabled: boolean;
@@ -85,7 +86,7 @@ export default function MonetizationSettingsScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView accessibilityLabel="Monetization Screen" style={styles.container} edges={['top']}>
         <LoadingState text="Loading settings..." />
       </SafeAreaView>
     );
@@ -106,7 +107,7 @@ export default function MonetizationSettingsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity accessibilityRole="button" style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>←</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Monetization Settings</Text>
@@ -126,8 +127,8 @@ export default function MonetizationSettingsScreen() {
                 onValueChange={(value) =>
                   setSettings({ ...settings, isMonetizationEnabled: value })
                 }
-                trackColor={{ false: 'rgba(255,255,255,0.2)', true: '#E8420A' }}
-                thumbColor="#fff"
+                trackColor={{ false: 'rgba(255,255,255,0.2)', true: brand.flame }}
+                thumbColor="#000000"
               />
             </View>
           </View>
@@ -148,8 +149,8 @@ export default function MonetizationSettingsScreen() {
                 onValueChange={(value) =>
                   setSettings({ ...settings, isSubscriptionEnabled: value })
                 }
-                trackColor={{ false: 'rgba(255,255,255,0.2)', true: '#E8420A' }}
-                thumbColor="#fff"
+                trackColor={{ false: 'rgba(255,255,255,0.2)', true: brand.flame }}
+                thumbColor="#000000"
               />
             </View>
             {settings.isSubscriptionEnabled && (
@@ -181,8 +182,8 @@ export default function MonetizationSettingsScreen() {
               <Switch
                 value={settings.isTipEnabled}
                 onValueChange={(value) => setSettings({ ...settings, isTipEnabled: value })}
-                trackColor={{ false: 'rgba(255,255,255,0.2)', true: '#E8420A' }}
-                thumbColor="#fff"
+                trackColor={{ false: 'rgba(255,255,255,0.2)', true: brand.flame }}
+                thumbColor="#000000"
               />
             </View>
             {settings.isTipEnabled && (
@@ -214,8 +215,8 @@ export default function MonetizationSettingsScreen() {
               <Switch
                 value={settings.isAdEnabled}
                 onValueChange={(value) => setSettings({ ...settings, isAdEnabled: value })}
-                trackColor={{ false: 'rgba(255,255,255,0.2)', true: '#E8420A' }}
-                thumbColor="#fff"
+                trackColor={{ false: 'rgba(255,255,255,0.2)', true: brand.flame }}
+                thumbColor="#000000"
               />
             </View>
             {settings.isAdEnabled && (
@@ -279,7 +280,7 @@ export default function MonetizationSettingsScreen() {
           disabled={isSaving}
         >
           {isSaving ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color="#000000" />
           ) : (
             <Text style={styles.saveButtonText}>Save Settings</Text>
           )}
@@ -292,7 +293,7 @@ export default function MonetizationSettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -301,7 +302,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   errorContainer: {
@@ -310,18 +311,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorText: {
-    color: colors.light[100],
+    color: colors.text.primary,
     fontSize: 18,
     marginBottom: 16,
   },
   retryButton: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
   },
   retryButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -338,13 +339,13 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   content: {
     padding: 24,
@@ -356,7 +357,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 16,
   },
   card: {
@@ -377,12 +378,12 @@ const styles = StyleSheet.create({
   settingLabel: {
     fontSize: 16,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   settingDescription: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   inputGroup: {
     marginTop: 12,
@@ -390,18 +391,18 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: 14,
     fontWeight: '500',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   input: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: colors.bg.surface,
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   saveButton: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
@@ -411,7 +412,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },

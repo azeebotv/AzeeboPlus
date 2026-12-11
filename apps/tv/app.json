@@ -6,21 +6,14 @@
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
     "scheme": "azeebo-tv",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0B090E"
-    },
     "ios": {
       "bundleIdentifier": "com.azeebo.plus.tv",
       "infoPlist": {
-        "CFBundleURLSchemes": [
-          "azeebo-tv"
-        ],
+        "CFBundleURLSchemes": ["azeebo-tv"],
         "UIRequiresFullScreen": true,
-        "UIStatusBarHidden": true
+        "UIStatusBarHidden": true,
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -38,10 +31,7 @@
               "scheme": "azeebo-tv"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ]
     },
@@ -56,7 +46,18 @@
     },
     "plugins": [
       "expo-router",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-status-bar",
+      "expo-video",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B090E"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
@@ -64,7 +65,7 @@
     "owner": "iamdeprof",
     "extra": {
       "eas": {
-        "projectId": "3627eb83-fb81-4f76-bae5-668a14102705"
+        "projectId": "d5245252-1ad7-43e3-95aa-e592f145ea9b"
       },
       "router": {},
       "CERT_PIN_PRODUCTION": "PLACEHOLDER_SET_VIA_EAS_SECRET",

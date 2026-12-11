@@ -14,6 +14,7 @@ import { useQuery } from '@tanstack/react-query';
 import { engagementApi } from '@azeebo/react-data';
 import { LoadingState, ErrorState } from '../src/components/StateContainers';
 import { colors } from '../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 interface LeaderboardEntry {
   rank: number;
@@ -71,19 +72,19 @@ export default function LeaderboardScreen() {
   const getRankColor = (rank: number): string => {
     switch (rank) {
       case 1:
-        return '#FFD700';
+        return colors.accent.gold;
       case 2:
-        return '#C0C0C0';
+        return colors.accent.silver;
       case 3:
-        return '#CD7F32';
+        return colors.accent.bronze;
       default:
-        return '#9CA3AF';
+        return colors.neutral[500];
     }
   };
 
   if (isLoading) {
     return (
-      <SafeAreaView style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+      <SafeAreaView accessibilityLabel="Leaderboard Screen" style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
         <LoadingState text="Loading leaderboard..." />
       </SafeAreaView>
     );
@@ -109,7 +110,7 @@ export default function LeaderboardScreen() {
           <RefreshControl
             refreshing={isRefetching}
             onRefresh={() => refetch()}
-            colors={['#E8420A']}
+            colors={[brand.flame]}
           />
         }
       >
@@ -198,7 +199,7 @@ export default function LeaderboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   content: {
     padding: 16,
@@ -210,12 +211,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.text.primary,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   filterContainer: {
     marginBottom: 12,
@@ -231,15 +232,15 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   filterButtonActive: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
   },
   filterText: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontWeight: '500',
   },
   filterTextActive: {
-    color: '#FFFFFF',
+    color: colors.text.primary,
   },
   categoryContainer: {
     flexDirection: 'row',
@@ -254,15 +255,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   categoryButtonActive: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
   },
   categoryText: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontWeight: '500',
   },
   categoryTextActive: {
-    color: '#FFFFFF',
+    color: colors.text.primary,
   },
   topThree: {
     flexDirection: 'row',
@@ -280,16 +281,16 @@ const styles = StyleSheet.create({
   },
   topCardFirst: {
     borderWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: colors.accent.gold,
     transform: [{ scale: 1.05 }],
   },
   topCardSecond: {
     borderWidth: 2,
-    borderColor: '#C0C0C0',
+    borderColor: colors.accent.silver,
   },
   topCardThird: {
     borderWidth: 2,
-    borderColor: '#CD7F32',
+    borderColor: colors.accent.bronze,
   },
   rankIcon: {
     fontSize: 32,
@@ -304,14 +305,14 @@ const styles = StyleSheet.create({
   topName: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: colors.text.primary,
     textAlign: 'center',
     marginBottom: 4,
   },
   topPoints: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#E8420A',
+    color: brand.flame,
   },
   listContainer: {
     gap: 8,
@@ -325,7 +326,7 @@ const styles = StyleSheet.create({
   },
   listItemCurrentUser: {
     borderWidth: 2,
-    borderColor: '#E8420A',
+    borderColor: brand.flame,
     backgroundColor: colors.bg.deep,
   },
   rankText: {
@@ -346,17 +347,17 @@ const styles = StyleSheet.create({
   username: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: colors.text.primary,
     marginBottom: 2,
   },
   userStats: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   pointsText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#E8420A',
+    color: brand.flame,
   },
   errorContainer: {
     flex: 1,

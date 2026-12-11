@@ -15,6 +15,7 @@ import { useRouter } from 'expo-router';
 import { apiClient } from '@azeebo/react-data/api/client';
 import { createLogger } from '@azeebo/react-data/utils/logger';
 import { colors } from '../../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 const logger = createLogger('AddFunds');
 
@@ -47,9 +48,8 @@ export default function AddFundsScreen() {
   const handleAddFunds = async () => {
     setIsLoading(true);
     try {
-      const res = await apiClient.post<{ success: boolean }>('/api/v1/wallet/add', {
+      const res = await apiClient.post<{ success: boolean }>('/api/v1/wallet/fund', {
         amount,
-        method: 'card',
       });
       if (res.success) {
         Alert.alert('Success', 'Funds added to your wallet!');
@@ -66,9 +66,9 @@ export default function AddFundsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView accessibilityLabel="Add Funds Screen" style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity accessibilityRole="button" style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backIcon}>←</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Add Funds</Text>
@@ -127,13 +127,13 @@ export default function AddFundsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#1A0A0A' },
+  container: { flex: 1, backgroundColor: colors.bg.primary },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 16,
     paddingTop: 50,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
   },
   backButton: {
     width: 40,
@@ -143,36 +143,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  backIcon: { color: '#fff', fontSize: 20 },
-  title: { color: '#fff', fontSize: 18, fontWeight: '600', marginLeft: 'auto' },
+  backIcon: { color: colors.text.primary, fontSize: 20 },
+  title: { color: colors.text.primary, fontSize: 18, fontWeight: '600', marginLeft: 'auto' },
   content: { flex: 1 },
   balanceSection: {
-    backgroundColor: '#140808',
+    backgroundColor: colors.bg.surface,
     padding: 20,
     borderRadius: 12,
     alignItems: 'center',
     marginBottom: 24,
   },
-  balanceLabel: { color: '#9A8A7A', fontSize: 12 },
-  balanceAmount: { color: '#fff', fontSize: 24, fontWeight: '700', marginTop: 4 },
+  balanceLabel: { color: colors.text.secondary, fontSize: 12 },
+  balanceAmount: { color: colors.text.primary, fontSize: 24, fontWeight: '700', marginTop: 4 },
   amountSection: { marginBottom: 24 },
-  amountLabel: { color: '#fff', fontSize: 14, fontWeight: '600', marginBottom: 8 },
+  amountLabel: { color: colors.text.primary, fontSize: 14, fontWeight: '600', marginBottom: 8 },
   amountInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#140808',
+    backgroundColor: colors.bg.surface,
     borderRadius: 8,
     paddingHorizontal: 16,
   },
-  currencySymbol: { color: '#fff', fontSize: 18, fontWeight: '600', marginRight: 8 },
+  currencySymbol: { color: colors.text.primary, fontSize: 18, fontWeight: '600', marginRight: 8 },
   amountInput: {
     flex: 1,
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 18,
     fontWeight: '600',
   },
   quickAmounts: { marginBottom: 24 },
-  quickLabel: { color: '#fff', fontSize: 14, fontWeight: '600', marginBottom: 12 },
+  quickLabel: { color: colors.text.primary, fontSize: 14, fontWeight: '600', marginBottom: 12 },
   quickButtons: { flexDirection: 'row', gap: 8 },
   quickButton: {
     backgroundColor: colors.bg.tertiary,
@@ -180,15 +180,15 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 8,
   },
-  quickButtonSelected: { backgroundColor: '#E8420A' },
-  quickButtonText: { color: '#fff', fontSize: 14 },
+  quickButtonSelected: { backgroundColor: brand.flame },
+  quickButtonText: { color: colors.text.primary, fontSize: 14 },
   addButton: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 16,
   },
   disabledButton: { opacity: 0.5 },
-  addButtonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  addButtonText: { color: colors.text.primary, fontSize: 16, fontWeight: '600' },
 });

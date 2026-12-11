@@ -11,7 +11,7 @@ import { PrismaService } from '../database/prisma.service.js';
 
 @ApiTags('Health')
 @Public()
-@Controller('health', { version: '*' })
+@Controller({ path: 'health', version: '*' })
 export class HealthController {
   private readonly logger = new Logger(HealthController.name);
 

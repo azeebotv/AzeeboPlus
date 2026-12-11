@@ -16,6 +16,7 @@ import { useAuth } from '@azeebo/react-data/contexts/AuthContext';
 import { referralApi } from '@azeebo/react-data';
 import { logger } from '@azeebo/react-data/utils/logger';
 import { colors } from '../../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 interface ReferralStats {
   referralCode: string;
@@ -103,8 +104,8 @@ export default function ReferralHistoryScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container}>
-        <ActivityIndicator size="large" color="#E8420A" />
+      <SafeAreaView accessibilityLabel="History Screen" style={styles.container}>
+        <ActivityIndicator size="large" color={brand.flame} />
         <Text style={styles.loadingText}>Loading referral history...</Text>
       </SafeAreaView>
     );
@@ -123,10 +124,10 @@ export default function ReferralHistoryScreen() {
       <ScrollView
         style={styles.content}
         refreshControl={
-          <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor="#E8420A" />
+          <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={brand.flame} />
         }
       >
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity accessibilityRole="button" onPress={() => router.back()} style={styles.backButton}>
           <Text style={styles.backText}>← Back</Text>
         </TouchableOpacity>
 
@@ -157,10 +158,10 @@ export default function ReferralHistoryScreen() {
         <View style={styles.shareSection}>
           <Text style={styles.shareText}>Share your referral code</Text>
           <View style={styles.shareButtons}>
-            <TouchableOpacity style={styles.shareButton} onPress={copyReferralCode}>
+            <TouchableOpacity accessibilityRole="button" style={styles.shareButton} onPress={copyReferralCode}>
               <Text style={styles.shareButtonText}>Copy Code</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.shareButtonSecondary} onPress={shareReferralLink}>
+            <TouchableOpacity accessibilityRole="button" style={styles.shareButtonSecondary} onPress={shareReferralLink}>
               <Text style={styles.shareButtonSecondaryText}>Share Link</Text>
             </TouchableOpacity>
           </View>
@@ -215,15 +216,15 @@ export default function ReferralHistoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#1A0A0A' },
+  container: { flex: 1, backgroundColor: colors.bg.primary },
   content: { flex: 1, padding: 16, paddingBottom: 32 },
-  loadingText: { color: colors.light[400], marginTop: 12, textAlign: 'center' },
-  errorText: { color: '#EF4444', textAlign: 'center', marginTop: 40 },
+  loadingText: { color: colors.text.tertiary, marginTop: 12, textAlign: 'center' },
+  errorText: { color: colors.error[500], textAlign: 'center', marginTop: 40 },
   backButton: { marginBottom: 16, paddingVertical: 4 },
-  backText: { color: '#9A8A7A', fontSize: 14 },
+  backText: { color: colors.text.secondary, fontSize: 14 },
   header: { marginBottom: 24 },
-  title: { fontSize: 24, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 4 },
-  subtitle: { fontSize: 14, color: colors.light[400] },
+  title: { fontSize: 24, fontWeight: 'bold', color: colors.text.primary, marginBottom: 4 },
+  subtitle: { fontSize: 14, color: colors.text.tertiary },
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 20 },
   statCard: {
     flex: 1,
@@ -233,9 +234,9 @@ const styles = StyleSheet.create({
     padding: 16,
     alignItems: 'center',
   },
-  statValue: { fontSize: 22, fontWeight: 'bold', color: '#E8420A', marginBottom: 4 },
-  earningsValue: { color: '#10B981' },
-  statLabel: { fontSize: 11, color: colors.light[400] },
+  statValue: { fontSize: 22, fontWeight: 'bold', color: brand.flame, marginBottom: 4 },
+  earningsValue: { color: colors.success[500] },
+  statLabel: { fontSize: 11, color: colors.text.tertiary },
   shareSection: {
     backgroundColor: colors.bg.tertiary,
     borderRadius: 16,
@@ -243,16 +244,16 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     alignItems: 'center',
   },
-  shareText: { color: colors.light[400], fontSize: 14, marginBottom: 12 },
+  shareText: { color: colors.text.tertiary, fontSize: 14, marginBottom: 12 },
   shareButtons: { flexDirection: 'row', gap: 12, width: '100%' },
   shareButton: {
     flex: 1,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
   },
-  shareButtonText: { color: '#FFFFFF', fontWeight: '600', fontSize: 14 },
+  shareButtonText: { color: colors.text.primary, fontWeight: '600', fontSize: 14 },
   shareButtonSecondary: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -260,15 +261,15 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#2A1A1A',
+    borderColor: colors.border.default,
   },
-  shareButtonSecondaryText: { color: '#9A8A7A', fontWeight: '600', fontSize: 14 },
+  shareButtonSecondaryText: { color: colors.text.secondary, fontWeight: '600', fontSize: 14 },
   section: { marginBottom: 24 },
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 16 },
+  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: colors.text.primary, marginBottom: 16 },
   emptyContainer: { alignItems: 'center', paddingVertical: 40 },
   emptyIcon: { fontSize: 48, marginBottom: 12 },
-  emptyText: { fontSize: 16, color: colors.light[400], marginBottom: 4 },
-  emptySubtext: { fontSize: 14, color: '#6B7280' },
+  emptyText: { fontSize: 16, color: colors.text.tertiary, marginBottom: 4 },
+  emptySubtext: { fontSize: 14, color: colors.neutral[500] },
   referralCard: {
     backgroundColor: colors.bg.tertiary,
     borderRadius: 12,
@@ -282,12 +283,12 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   referralInfo: { flex: 1 },
-  referralName: { fontSize: 16, fontWeight: '600', color: '#FFFFFF', marginBottom: 4 },
-  referralDate: { fontSize: 12, color: '#6B7280' },
+  referralName: { fontSize: 16, fontWeight: '600', color: colors.text.primary, marginBottom: 4 },
+  referralDate: { fontSize: 12, color: colors.neutral[500] },
   statusBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
   statusBadgeSuccess: { backgroundColor: '#10B98120' },
   statusBadgeActive: { backgroundColor: colors.alpha.primary20 },
   statusBadgePending: { backgroundColor: '#F59E0B20' },
-  statusText: { fontSize: 12, fontWeight: '600', color: '#FFFFFF' },
-  earningsText: { fontSize: 14, color: '#10B981', fontWeight: '600' },
+  statusText: { fontSize: 12, fontWeight: '600', color: colors.text.primary },
+  earningsText: { fontSize: 14, color: colors.success[500], fontWeight: '600' },
 });

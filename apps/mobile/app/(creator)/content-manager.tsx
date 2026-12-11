@@ -15,6 +15,7 @@ import { contentApi } from '@azeebo/react-data';
 import { logger } from '@azeebo/react-data/utils/logger';
 import { LoadingState, EmptyState, ErrorState } from '../../src/components/StateContainers';
 import { colors } from '../../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 interface ContentItem {
   id: string;
@@ -117,7 +118,7 @@ export default function ContentManagerScreen() {
       case 'published':
         return '#10B981';
       case 'archived':
-        return '#EF4444';
+        return '#000000';
       default:
         return '#6B7280';
     }
@@ -193,11 +194,11 @@ export default function ContentManagerScreen() {
           <View style={styles.listActions}>
             <Text style={styles.listStats}>{item.views.toLocaleString()} views</Text>
             {item.status === 'draft' && (
-              <TouchableOpacity style={styles.publishButton} onPress={() => handlePublish(item.id)}>
+              <TouchableOpacity accessibilityRole="button" style={styles.publishButton} onPress={() => handlePublish(item.id)}>
                 <Text style={styles.publishButtonText}>Publish</Text>
               </TouchableOpacity>
             )}
-            <TouchableOpacity style={styles.deleteButton} onPress={() => handleDelete(item.id)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.deleteButton} onPress={() => handleDelete(item.id)}>
               <Text style={styles.deleteButtonText}>🗑</Text>
             </TouchableOpacity>
           </View>
@@ -208,7 +209,7 @@ export default function ContentManagerScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView accessibilityLabel="Content Manager Screen" style={styles.container} edges={['top']}>
         <LoadingState text="Loading content..." />
       </SafeAreaView>
     );
@@ -225,7 +226,7 @@ export default function ContentManagerScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity accessibilityRole="button" style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>←</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Content Manager</Text>
@@ -301,7 +302,7 @@ export default function ContentManagerScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -310,7 +311,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   header: {
@@ -326,24 +327,24 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   addButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     alignItems: 'center',
     justifyContent: 'center',
   },
   addButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 24,
     fontWeight: 'bold',
   },
@@ -364,15 +365,15 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   filterButtonActive: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
   },
   filterButtonText: {
-    color: colors.light[100],
+    color: colors.text.primary,
     fontSize: 14,
     fontWeight: '500',
   },
   filterButtonTextActive: {
-    color: '#fff',
+    color: colors.text.primary,
   },
   viewModeToggle: {
     flexDirection: 'row',
@@ -390,7 +391,7 @@ const styles = StyleSheet.create({
   },
   viewModeText: {
     fontSize: 18,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   emptyState: {
     flex: 1,
@@ -405,23 +406,23 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   emptyDescription: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     textAlign: 'center',
     marginBottom: 24,
   },
   createButton: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
   },
   createButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -459,7 +460,7 @@ const styles = StyleSheet.create({
   gridTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   gridFooter: {
@@ -473,7 +474,7 @@ const styles = StyleSheet.create({
   },
   gridViews: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   listContainer: {
     padding: 16,
@@ -503,7 +504,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginRight: 8,
   },
   listType: {
@@ -511,7 +512,7 @@ const styles = StyleSheet.create({
   },
   listDescription: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     marginBottom: 8,
   },
   listFooter: {
@@ -530,7 +531,7 @@ const styles = StyleSheet.create({
   },
   listDate: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.neutral[500],
   },
   listActions: {
     flexDirection: 'row',
@@ -539,16 +540,16 @@ const styles = StyleSheet.create({
   },
   listStats: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   publishButton: {
-    backgroundColor: '#10B981',
+    backgroundColor: colors.success[500],
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
   },
   publishButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 12,
     fontWeight: '600',
   },
@@ -556,7 +557,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#EF4444',
+    backgroundColor: colors.error[500],
     alignItems: 'center',
     justifyContent: 'center',
   },

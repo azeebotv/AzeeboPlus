@@ -11,12 +11,13 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { apiClient } from '@azeebo/react-data/api/client';
-import { LoadingState, ErrorState } from '../src/components/StateContainers';
+import { LoadingState, EmptyState, ErrorState } from '../src/components/StateContainers';
 import { useWallet } from '@azeebo/react-data/contexts/WalletContext';
 import { votePackages as defaultVotePackages } from '../src/config/prices';
 import { realityApi } from '@azeebo/react-data/api/engagement';
 import type { RealityShow, RealityContestant } from '@azeebo/react-data/api/engagement';
 import { colors } from '../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 const VOTE_PACKAGES = defaultVotePackages.reality;
 
@@ -121,7 +122,13 @@ export default function VotePage() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Back"
+          accessibilityHint="Navigates to previous screen"
+        >
           <Text style={styles.backIcon}>←</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Vote</Text>
@@ -136,25 +143,36 @@ export default function VotePage() {
 
         <Text style={styles.sectionTitle}>Select Contestant</Text>
         <View style={styles.contestantList}>
-          {contestants.map((contestant) => (
-            <TouchableOpacity
-              key={contestant.id}
-              style={[
-                styles.contestantItem,
-                selectedContestant?.id === contestant.id && styles.contestantSelected,
-              ]}
-              onPress={() => setSelectedContestant(contestant)}
-            >
-              <View style={styles.contestantAvatar}>
-                <Text style={styles.contestantInitial}>{contestant.name[0]}</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.contestantName}>{contestant.name}</Text>
-                <Text style={styles.contestantRank}>#{contestant.rank}</Text>
-              </View>
-              {selectedContestant?.id === contestant.id && <Text style={styles.checkmark}>✓</Text>}
-            </TouchableOpacity>
-          ))}
+          {contestants.length === 0 ? (
+            <EmptyState
+              icon="🗳️"
+              title="No active contestants"
+              description="Voting is closed or no contestants are currently up for eviction."
+            />
+          ) : (
+            contestants.map((contestant) => (
+              <TouchableOpacity
+                key={contestant.id}
+                style={[
+                  styles.contestantItem,
+                  selectedContestant?.id === contestant.id && styles.contestantSelected,
+                ]}
+                onPress={() => setSelectedContestant(contestant)}
+                accessibilityRole="button"
+                accessibilityLabel={`Vote for ${contestant.name}, rank ${contestant.rank}`}
+                accessibilityState={{ selected: selectedContestant?.id === contestant.id }}
+              >
+                <View style={styles.contestantAvatar}>
+                  <Text style={styles.contestantInitial}>{contestant.name[0]}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.contestantName}>{contestant.name}</Text>
+                  <Text style={styles.contestantRank}>#{contestant.rank}</Text>
+                </View>
+                {selectedContestant?.id === contestant.id && <Text style={styles.checkmark}>✓</Text>}
+              </TouchableOpacity>
+            ))
+          )}
         </View>
 
         <Text style={styles.sectionTitle}>Vote Package</Text>
@@ -164,6 +182,9 @@ export default function VotePage() {
               key={pkg.id}
               style={[styles.packageCard, selectedPackage.id === pkg.id && styles.packageSelected]}
               onPress={() => setSelectedPackage(pkg)}
+              accessibilityRole="button"
+              accessibilityLabel={`${pkg.votes} votes, ₦${pkg.price.toLocaleString()}`}
+              accessibilityState={{ selected: selectedPackage.id === pkg.id }}
             >
               <Text style={styles.packageVotes}>{pkg.votes} votes</Text>
               <Text style={styles.packagePrice}>₦{pkg.price.toLocaleString()}</Text>
@@ -177,11 +198,18 @@ export default function VotePage() {
           <TouchableOpacity
             style={styles.quantityBtn}
             onPress={() => setQuantity(Math.max(1, quantity - 1))}
+            accessibilityRole="button"
+            accessibilityLabel="Decrease quantity"
           >
             <Text style={styles.quantityText}>-</Text>
           </TouchableOpacity>
           <Text style={styles.quantityValue}>{quantity}</Text>
-          <TouchableOpacity style={styles.quantityBtn} onPress={() => setQuantity(quantity + 1)}>
+          <TouchableOpacity
+            style={styles.quantityBtn}
+            onPress={() => setQuantity(quantity + 1)}
+            accessibilityRole="button"
+            accessibilityLabel="Increase quantity"
+          >
             <Text style={styles.quantityText}>+</Text>
           </TouchableOpacity>
         </View>
@@ -200,6 +228,15 @@ export default function VotePage() {
           ]}
           onPress={handleVote}
           disabled={!selectedContestant || !canAfford || isSubmitting}
+          accessibilityRole="button"
+          accessibilityLabel={
+            isSubmitting
+              ? 'Submitting vote'
+              : canAfford
+                ? `Vote now for ${totalVotes.toLocaleString()} votes`
+                : 'Insufficient balance'
+          }
+          accessibilityState={{ disabled: !selectedContestant || !canAfford || isSubmitting }}
         >
           <Text style={styles.voteText}>
             {isSubmitting ? 'Submitting...' : canAfford ? 'Vote Now' : 'Insufficient Balance'}
@@ -220,28 +257,28 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg.secondary,
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: colors.bg.tertiary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  backIcon: { color: '#fff', fontSize: 20 },
-  headerTitle: { color: '#fff', fontSize: 18, fontWeight: '600', marginLeft: 'auto' },
+  backIcon: { color: colors.text.primary, fontSize: 20 },
+  headerTitle: { color: colors.text.primary, fontSize: 18, fontWeight: '600', marginLeft: 'auto' },
   content: { padding: 16 },
-  showTitle: { color: '#fff', fontSize: 24, fontWeight: '700', marginBottom: 8 },
+  showTitle: { color: colors.text.primary, fontSize: 24, fontWeight: '700', marginBottom: 8 },
   viewerCount: { color: colors.text.secondary, fontSize: 14, marginBottom: 24 },
-  sectionTitle: { color: '#fff', fontSize: 18, fontWeight: '600', marginBottom: 12 },
+  sectionTitle: { color: colors.text.primary, fontSize: 18, fontWeight: '600', marginBottom: 12 },
   contestantList: { marginBottom: 24 },
   contestantItem: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 16,
-    backgroundColor: '#140808',
+    backgroundColor: colors.bg.surface,
     borderRadius: 12,
     marginBottom: 8,
-    borderColor: '#2A1A1A',
+    borderColor: colors.border.default,
     borderWidth: 1,
   },
   contestantSelected: { backgroundColor: 'rgba(232,66,10,0.15)' },
@@ -249,13 +286,13 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
   },
-  contestantInitial: { color: '#fff', fontSize: 18, fontWeight: '700' },
-  contestantName: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  contestantInitial: { color: colors.text.primary, fontSize: 18, fontWeight: '700' },
+  contestantName: { color: colors.text.primary, fontSize: 16, fontWeight: '600' },
   contestantRank: { color: colors.text.secondary, fontSize: 12, marginTop: 2 },
   checkmark: { color: '#10B981', fontSize: 20, fontWeight: '700' },
   packageGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 24 },
@@ -269,9 +306,9 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: 'transparent',
   },
-  packageSelected: { borderColor: '#E8420A' },
-  packageVotes: { color: '#fff', fontSize: 18, fontWeight: '700' },
-  packagePrice: { color: '#E8420A', fontSize: 14, fontWeight: '600', marginTop: 4 },
+  packageSelected: { borderColor: brand.flame },
+  packageVotes: { color: colors.text.primary, fontSize: 18, fontWeight: '700' },
+  packagePrice: { color: brand.flame, fontSize: 14, fontWeight: '600', marginTop: 4 },
   packageBonus: { color: colors.category.green, fontSize: 12, marginTop: 2 },
   quantityRow: {
     flexDirection: 'row',
@@ -288,18 +325,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  quantityText: { color: '#fff', fontSize: 24, fontWeight: '700' },
-  quantityValue: { fontSize: 24, fontWeight: '700', color: '#fff' },
+  quantityText: { color: colors.text.primary, fontSize: 24, fontWeight: '700' },
+  quantityValue: { fontSize: 24, fontWeight: '700', color: colors.text.primary },
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#140808',
+    backgroundColor: colors.bg.surface,
     borderRadius: 12,
     marginBottom: 16,
   },
   summaryLabel: { color: colors.text.secondary, fontSize: 14 },
-  summaryPrice: { color: '#fff', fontSize: 14, fontWeight: '600' },
+  summaryPrice: { color: colors.text.primary, fontSize: 14, fontWeight: '600' },
   balanceLabel: {
     color: colors.category.green,
     fontSize: 14,
@@ -308,11 +345,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   voteButton: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
   },
   disabledBtn: { opacity: 0.5 },
-  voteText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  voteText: { color: colors.text.primary, fontSize: 16, fontWeight: '600' },
 });

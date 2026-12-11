@@ -34,6 +34,31 @@ export function ErrorState({ description, onRetry }: ErrorStateProps) {
   );
 }
 
+interface SuccessStateProps {
+  title?: string;
+  description?: string;
+  /** When provided, renders a D-pad-focusable Continue button (has preferred focus). */
+  onContinue?: () => void;
+}
+
+export function SuccessState({ title, description, onContinue }: SuccessStateProps) {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.successTitle}>{title || 'Success!'}</Text>
+      {description ? <Text style={styles.text}>{description}</Text> : null}
+      {onContinue ? (
+        <FocusableButton
+          title="Continue"
+          variant="primary"
+          onPress={onContinue}
+          hasTVPreferredFocus
+          style={styles.retryButton}
+        />
+      ) : null}
+    </View>
+  );
+}
+
 export function EmptyState({ title, description }: { title?: string; description?: string }) {
   return (
     <View style={styles.container}>
@@ -60,6 +85,12 @@ const styles = StyleSheet.create({
   },
   errorTitle: {
     color: colors.text.primary,
+    fontSize: tvTypography.fontSize.xl,
+    fontWeight: tvTypography.fontWeight.bold,
+    textAlign: 'center',
+  },
+  successTitle: {
+    color: colors.success[500],
     fontSize: tvTypography.fontSize.xl,
     fontWeight: tvTypography.fontWeight.bold,
     textAlign: 'center',

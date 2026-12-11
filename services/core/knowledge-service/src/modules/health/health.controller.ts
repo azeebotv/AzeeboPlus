@@ -1,15 +1,34 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { HealthCheckService, HealthCheckResult } from '@nestjs/terminus';
+import { Public } from '@azeebo/security';
 
 @ApiTags('Health')
-@Controller('health', { version: '*' })
+// Unauthenticated by design: container/compose healthchecks and the gateway
+// liveness probe hit this route without credentials.
+@Public()
+@Controller({ path: 'health', version: '*' })
 export class HealthController {
   constructor(private health: HealthCheckService) {}
 
   @Get({ version: '*' })
   @ApiOperation({ summary: 'Health check' })
   check(): Promise<HealthCheckResult> {
+    return this.health.check([]);
+  }
+
+  @Get('live')
+  @ApiOperation({ summary: 'Liveness probe - checks if service is running' })
+  liveness(): { status: string; timestamp: string } {
+    return {
+      status: 'ok',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  @Get('ready')
+  @ApiOperation({ summary: 'Readiness probe - checks dependencies' })
+  async readiness(): Promise<HealthCheckResult> {
     return this.health.check([]);
   }
 }

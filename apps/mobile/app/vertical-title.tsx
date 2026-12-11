@@ -7,6 +7,7 @@ import { apiClient } from '@azeebo/react-data/api/client';
 import { LoadingState, ErrorState } from '../src/components/StateContainers';
 import { analytics } from '../src/utils/analytics';
 import { defaultImages, colors } from '../src/theme';
+import { brand } from '@azeebo/design-tokens';
 
 const PLACEHOLDER_IMAGE = defaultImages.thumbnail;
 
@@ -103,7 +104,7 @@ export default function VerticalTitleScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView accessibilityLabel="Vertical Title Screen" style={styles.container}>
         <LoadingState text="Loading title..." />
       </SafeAreaView>
     );
@@ -119,14 +120,14 @@ export default function VerticalTitleScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView style={[{ flex: 1 }, { backgroundColor: isDark ? '#1A0A0A' : '#ffffff' }]}>
+      <ScrollView style={[{ flex: 1 }, { backgroundColor: isDark ? '#000000' : '#ffffff' }]}>
         <View style={styles.heroSection}>
           <Image
             source={{ uri: titleData.thumbnail || PLACEHOLDER_IMAGE }}
             style={styles.heroImage}
           />
           <View style={styles.heroOverlay}>
-            <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+            <TouchableOpacity accessibilityRole="button" style={styles.backButton} onPress={() => router.back()}>
               <Text style={styles.backIcon}>←</Text>
             </TouchableOpacity>
             <View style={styles.heroContent}>
@@ -159,10 +160,10 @@ export default function VerticalTitleScreen() {
               {isFollowing ? '✓ Following' : '+ Follow'}
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.watchButton}>
+          <TouchableOpacity accessibilityRole="button" style={styles.watchButton}>
             <Text style={styles.watchButtonText}>▶ Watch Now</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.shareButton}>
+          <TouchableOpacity accessibilityRole="button" style={styles.shareButton}>
             <Text style={styles.shareIcon}>↗️</Text>
           </TouchableOpacity>
         </View>
@@ -198,11 +199,11 @@ export default function VerticalTitleScreen() {
               >
                 {titleData.status}
               </Text>
-              <Text style={[styles.synopsis, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+              <Text style={[styles.synopsis, { color: isDark ? '#ffffff' : '#000000' }]}>
                 {titleData.synopsis}
               </Text>
               <View style={styles.castSection}>
-                <Text style={[styles.sectionTitle, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                <Text style={[styles.sectionTitle, { color: isDark ? '#ffffff' : '#000000' }]}>
                   Cast
                 </Text>
                 <View style={styles.castList}>
@@ -222,12 +223,12 @@ export default function VerticalTitleScreen() {
           {activeTab === 'characters' && (
             <View style={styles.charactersList}>
               {characters.map((character) => (
-                <TouchableOpacity key={character.id} style={styles.characterCard}>
+                <TouchableOpacity accessibilityRole="button" key={character.id} style={styles.characterCard}>
                   <View style={styles.characterAvatar}>
                     <Text style={styles.characterAvatarText}>{character.avatar}</Text>
                   </View>
                   <View style={styles.characterInfo}>
-                    <Text style={[styles.characterName, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                    <Text style={[styles.characterName, { color: isDark ? '#ffffff' : '#000000' }]}>
                       {character.name}
                     </Text>
                     <Text style={styles.characterRole}>{character.role}</Text>
@@ -247,7 +248,7 @@ export default function VerticalTitleScreen() {
                     <Text style={styles.loreIconText}>{item.icon}</Text>
                   </View>
                   <View style={styles.loreContent}>
-                    <Text style={[styles.loreTitle, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                    <Text style={[styles.loreTitle, { color: isDark ? '#ffffff' : '#000000' }]}>
                       {item.title}
                     </Text>
                     <Text style={styles.loreText}>{item.content}</Text>
@@ -270,7 +271,7 @@ export default function VerticalTitleScreen() {
                       <Text style={styles.timelineEpisode}>{item.episode}</Text>
                       <Text style={styles.timelineYear}>{item.year}</Text>
                     </View>
-                    <Text style={[styles.timelineTitle, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                    <Text style={[styles.timelineTitle, { color: isDark ? '#ffffff' : '#000000' }]}>
                       {item.title}
                     </Text>
                     <Text style={styles.timelineDescription}>{item.description}</Text>
@@ -331,7 +332,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   genreBadge: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
@@ -374,7 +375,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     padding: 16,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
   },
   followButton: {
     paddingHorizontal: 16,
@@ -383,23 +384,23 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg.tertiary,
   },
   followButtonActive: {
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
   },
   followButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 14,
     fontWeight: '600',
   },
   followButtonTextActive: {},
   watchButton: {
     flex: 1,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',
   },
   watchButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -415,7 +416,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   tabsContainer: {
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderBottomWidth: 1,
     borderBottomColor: colors.bg.tertiary,
   },
@@ -431,7 +432,7 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   tabActive: {
-    borderBottomColor: '#E8420A',
+    borderBottomColor: brand.flame,
   },
   tabText: {
     color: colors.text.secondary,
@@ -439,7 +440,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   tabTextActive: {
-    color: '#E8420A',
+    color: brand.flame,
   },
   content: {
     padding: 16,
@@ -453,12 +454,14 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 24,
     marginBottom: 20,
+    color: colors.text.primary,
   },
   castSection: {},
   sectionTitle: {
     fontSize: 16,
     fontWeight: '700',
     marginBottom: 12,
+    color: colors.text.primary,
   },
   castList: {
     flexDirection: 'row',
@@ -479,7 +482,7 @@ const styles = StyleSheet.create({
   castAvatarText: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#E8420A',
+    color: brand.flame,
   },
   castName: {
     fontSize: 12,
@@ -493,7 +496,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 16,
     padding: 16,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderRadius: 12,
   },
   characterAvatar: {
@@ -514,10 +517,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     marginBottom: 2,
+    color: colors.text.primary,
   },
   characterRole: {
     fontSize: 12,
-    color: '#E8420A',
+    color: brand.flame,
     fontWeight: '600',
     marginBottom: 4,
   },
@@ -538,14 +542,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 16,
     padding: 16,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderRadius: 12,
   },
   loreIcon: {
     width: 48,
     height: 48,
     borderRadius: 12,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -559,6 +563,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     marginBottom: 6,
+    color: colors.text.primary,
   },
   loreText: {
     fontSize: 13,
@@ -577,7 +582,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#E8420A',
+    backgroundColor: brand.flame,
   },
   timelineLine: {
     width: 2,
@@ -596,7 +601,7 @@ const styles = StyleSheet.create({
   },
   timelineEpisode: {
     fontSize: 12,
-    color: '#E8420A',
+    color: brand.flame,
     fontWeight: '600',
   },
   timelineYear: {
@@ -607,6 +612,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     marginBottom: 4,
+    color: colors.text.primary,
   },
   timelineDescription: {
     fontSize: 13,
