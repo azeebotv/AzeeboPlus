@@ -37,6 +37,24 @@ for env_candidate in "/app/.env" "./.env" "/app/.env.production" "/etc/azeebo/.e
 done
 
 # ============================================================
+# Production origin defaults (applied BEFORE the pre-flight gate).
+# The Coolify compose intentionally leaves ALLOWED_ORIGINS / CORS_ORIGIN /
+# WS_CORS_ORIGIN / NEXT_PUBLIC_API_URL empty (their source of truth is the
+# image-baked domain registry, see domains.env), so when an operator does not
+# override them we fall back to the baked hostnames here — before the
+# pre-flight validation below requires ALLOWED_ORIGINS to be non-empty in
+# production. Explicitly set values always win (the `:-` default is a no-op
+# when the variable is already set). Guarded so a domain-less dev image does
+# not silently produce broken "https://" defaults.
+# ============================================================
+if [ -n "${APP_HOST:-}" ]; then
+  : "${ALLOWED_ORIGINS:=https://${APP_HOST},https://${ADMIN_HOST:-},https://${CREATOR_HOST:-}}"
+  : "${CORS_ORIGIN:=${ALLOWED_ORIGINS}}"
+  : "${WS_CORS_ORIGIN:=https://${APP_HOST}}"
+fi
+export ALLOWED_ORIGINS="${ALLOWED_ORIGINS:-}"
+
+# ============================================================
 # Pre-flight: Validate required environment variables
 # Fail fast with descriptive errors if any mandatory variable
 # is missing from the env file or Coolify configuration.

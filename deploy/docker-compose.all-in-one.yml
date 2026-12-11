@@ -87,16 +87,24 @@ services:
       AWS_S3_BUCKET: ${AWS_S3_BUCKET:-}
 
       # Frontend
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://${APP_HOST}}
+      # NOTE: APP_HOST is baked into the image's domains.env and applied by the
+      # entrypoint (https://${APP_HOST} defaults for these keys). We must NOT
+      # interpolate ${APP_HOST} here — Coolify does not provide APP_HOST as a
+      # host variable, so it resolves empty and produces broken "https://"
+      # values that would OVERRIDE the entrypoint's correct defaults. Set an
+      # empty default so an explicit Coolify env value passes through, but
+      # when unset the entrypoint's baked-domain default wins (bash `:-`
+      # falls back on empty too).
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
       API_GATEWAY_URL: http://localhost:3013
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:80,https://localhost:443,https://${APP_HOST}}
-      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:80,https://localhost:443,https://${APP_HOST}}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
 
       # Analytics (NEW - required for event tracking)
       ANALYTICS_SERVICE_URL: http://localhost:3008
 
       # WebSocket (NEW - required for messaging/realtime)
-      WS_CORS_ORIGIN: ${WS_CORS_ORIGIN:-https://${APP_HOST}}
+      WS_CORS_ORIGIN: ${WS_CORS_ORIGIN:-}
 
       # Feature Flags (NEW - required for content-service)
       FEATURE_FLAG_REDIS_URL: redis://:${REDIS_PASSWORD}@localhost:6379
