@@ -185,7 +185,7 @@ export default function DraftsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   header: {
@@ -210,13 +210,13 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   addButton: {
     width: 40,
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 24,
     fontWeight: 'bold',
   },
@@ -244,12 +244,12 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   emptyDescription: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     textAlign: 'center',
     marginBottom: 24,
   },
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   createButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginRight: 8,
   },
   draftType: {
@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
   },
   draftDescription: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     marginBottom: 12,
   },
   draftFooter: {
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
   },
   progressText: {
     fontSize: 10,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   draftActions: {
     flexDirection: 'row',
@@ -332,13 +332,13 @@ const styles = StyleSheet.create({
   },
   lastSaved: {
     fontSize: 10,
-    color: '#6B7280',
+    color: colors.neutral[500],
   },
   deleteButton: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#EF4444',
+    backgroundColor: colors.error[500],
     alignItems: 'center',
     justifyContent: 'center',
   },

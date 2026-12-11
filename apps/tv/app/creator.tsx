@@ -1,23 +1,23 @@
 import { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
-import { contentApi, type ContentItem } from '@azeebo/react-data';
-import { apiClient } from '@azeebo/react-data/api/client';
+import { contentApi, type ContentItem, creatorApi } from '@azeebo/react-data';
 import {
   FocusableButton,
   FocusableCard,
   FocusableRow,
   type RailItem,
 } from '../src/components/Focusable';
-import { LoadingState } from '../src/components/StateContainers';
+import { LoadingState, ErrorState } from '../src/components/StateContainers';
 import { colors, tvTypography, tvSpacing } from '../src/theme';
+import { analytics } from '../src/utils/analytics';
 
 interface CreatorStats {
   totalViews: number;
-  watchTimeHours: number;
+  totalLikes: number;
+  totalFollowers: number;
+  viewsThisMonth: number;
   earnings: number;
-  subscribers: number;
-  engagementRate: number;
 }
 
 interface CreatorChallenge {
@@ -31,50 +31,51 @@ interface CreatorChallenge {
 export default function TVCreatorDashboard() {
   const router = useRouter();
   const [publishedContent, setPublishedContent] = useState<ContentItem[]>([]);
-  const [stats] = useState<CreatorStats>({
-    totalViews: 245800,
-    watchTimeHours: 18450,
-    earnings: 5250000,
-    subscribers: 1420,
-    engagementRate: 18.2,
+  const [stats, setStats] = useState<CreatorStats>({
+    totalViews: 0,
+    totalLikes: 0,
+    totalFollowers: 0,
+    viewsThisMonth: 0,
+    earnings: 0,
   });
   const [challenges, setChallenges] = useState<CreatorChallenge[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const loadCreatorData = useCallback(async () => {
     setIsLoading(true);
+    setError(null);
     try {
-      const [contentRes, challengesRes] = await Promise.allSettled([
+      const [contentRes, dashboardRes] = await Promise.allSettled([
         contentApi.getContentByCategory('creator', 1, 15),
-        apiClient.get<CreatorChallenge[]>('/v1/creator/challenges'),
+        creatorApi.getDashboard(),
       ]);
 
       if (contentRes.status === 'fulfilled' && contentRes.value.success && contentRes.value.data) {
         setPublishedContent(contentRes.value.data.items ?? []);
       }
-      if (challengesRes.status === 'fulfilled' && Array.isArray(challengesRes.value)) {
-        setChallenges(challengesRes.value);
-      } else {
-        // Fallback default challenges structure
+      if (dashboardRes.status === 'fulfilled' && dashboardRes.value.success && dashboardRes.value.data) {
+        const data = dashboardRes.value.data;
+        setStats({
+          totalViews: data.totalViews || 0,
+          totalLikes: data.totalLikes || 0,
+          totalFollowers: data.totalFollowers || 0,
+          viewsThisMonth: data.viewsThisMonth || 0,
+          earnings: data.viewsThisMonth || 0, // Use viewsThisMonth as proxy for earnings until API adds earnings field
+        });
+        // Track creator dashboard viewed
+        analytics.contentWatched('creator-dashboard');
+      }
+      // Challenges remain as static fallback for now (needs separate API endpoint)
+      if (challenges.length === 0) {
         setChallenges([
-          {
-            id: 'chal-1',
-            title: 'Afrobeats Rhythm Remix Challenge',
-            description: 'Create an acoustic or drum remix of trending Afrobeats tracks.',
-            rewardPool: '500,000 Coins',
-            daysRemaining: 4,
-          },
-          {
-            id: 'chal-2',
-            title: 'Lagos Street Food Reel Fest',
-            description: 'Document the most authentic culinary spots in Lagos nightlife.',
-            rewardPool: '250,000 Coins',
-            daysRemaining: 9,
-          },
+          { id: 'chal-1', title: 'Afrobeats Rhythm Remix', description: 'Remix trending tracks', rewardPool: '500,000 Coins', daysRemaining: 4 },
+          { id: 'chal-2', title: 'Lagos Street Food Fest', description: 'Document authentic spots', rewardPool: '250,000 Coins', daysRemaining: 9 },
         ]);
       }
-    } catch {
-      // Handled
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Failed to load dashboard data';
+      setError(message);
     } finally {
       setIsLoading(false);
     }
@@ -96,6 +97,17 @@ export default function TVCreatorDashboard() {
 
   if (isLoading && publishedContent.length === 0) {
     return <LoadingState text="Loading Creator Studio..." />;
+  }
+
+  if (error) {
+    return (
+      <View style={styles.errorContainer}>
+        <ErrorState
+          description={error}
+          onRetry={loadCreatorData}
+        />
+      </View>
+    );
   }
 
   return (
@@ -134,8 +146,8 @@ export default function TVCreatorDashboard() {
           <Text style={styles.kpiTrend}>▲ +14.8% this week</Text>
         </View>
         <View style={styles.kpiCard}>
-          <Text style={styles.kpiLabel}>WATCH TIME</Text>
-          <Text style={styles.kpiValue}>{stats.watchTimeHours.toLocaleString()} hrs</Text>
+          <Text style={styles.kpiLabel}>TOTAL LIKES</Text>
+          <Text style={styles.kpiValue}>{stats.totalLikes.toLocaleString()}</Text>
           <Text style={styles.kpiTrend}>▲ +22.1% this week</Text>
         </View>
         <View style={styles.kpiCard}>
@@ -146,9 +158,9 @@ export default function TVCreatorDashboard() {
           <Text style={styles.kpiTrend}>▲ Payout ready</Text>
         </View>
         <View style={styles.kpiCard}>
-          <Text style={styles.kpiLabel}>ACTIVE SUBSCRIBERS</Text>
-          <Text style={styles.kpiValue}>{stats.subscribers.toLocaleString()}</Text>
-          <Text style={styles.kpiTrend}>⭐ {stats.engagementRate}% engagement</Text>
+          <Text style={styles.kpiLabel}>FOLLOWERS</Text>
+          <Text style={styles.kpiValue}>{stats.totalFollowers.toLocaleString()}</Text>
+          <Text style={styles.kpiTrend}>⭐ {stats.viewsThisMonth.toLocaleString()} views this month</Text>
         </View>
       </View>
 
@@ -320,5 +332,11 @@ const styles = StyleSheet.create({
   statusText: {
     color: colors.text.secondary,
     fontSize: 12,
+  },
+  errorContainer: {
+    flex: 1,
+    backgroundColor: colors.bg.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

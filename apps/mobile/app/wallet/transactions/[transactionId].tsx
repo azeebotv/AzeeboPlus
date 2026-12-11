@@ -62,7 +62,7 @@ export default function TransactionDetailScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView accessibilityLabel="Screen Screen" style={styles.container}>
+      <SafeAreaView accessibilityLabel="Transaction Details Screen" style={styles.container}>
         <LoadingState text="Loading transaction..." />
       </SafeAreaView>
     );

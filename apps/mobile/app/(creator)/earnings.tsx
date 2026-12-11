@@ -61,7 +61,7 @@ export default function EarningsDashboardScreen() {
       case 'pending':
         return '#F59E0B';
       case 'failed':
-        return '#EF4444';
+        return '#000000';
       default:
         return '#6B7280';
     }
@@ -176,7 +176,7 @@ export default function EarningsDashboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   errorContainer: {
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorText: {
-    color: colors.light[100],
+    color: colors.text.primary,
     fontSize: 18,
     marginBottom: 16,
   },
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   retryButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -222,13 +222,13 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   content: {
     padding: 24,
@@ -242,18 +242,18 @@ const styles = StyleSheet.create({
   },
   balanceLabel: {
     fontSize: 14,
-    color: '#fff',
+    color: colors.text.primary,
     opacity: 0.8,
     marginBottom: 8,
   },
   balanceAmount: {
     fontSize: 36,
     fontWeight: 'bold',
-    color: '#fff',
+    color: colors.text.primary,
     marginBottom: 16,
   },
   withdrawButton: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.text.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
@@ -277,12 +277,12 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   section: {
     marginBottom: 24,
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 16,
   },
   revenueCard: {
@@ -308,12 +308,12 @@ const styles = StyleSheet.create({
   },
   revenueLabel: {
     fontSize: 14,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   revenueValue: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   historyItem: {
     flexDirection: 'row',
@@ -330,12 +330,12 @@ const styles = StyleSheet.create({
   historySource: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   historyDate: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   historyRight: {
     alignItems: 'flex-end',
@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
   historyAmount: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   statusBadge: {
@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   statusText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 10,
     fontWeight: '600',
     textTransform: 'capitalize',

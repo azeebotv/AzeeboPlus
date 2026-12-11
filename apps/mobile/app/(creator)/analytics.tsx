@@ -220,7 +220,7 @@ export default function CreatorAnalyticsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   errorContainer: {
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorText: {
-    color: colors.light[100],
+    color: colors.text.primary,
     fontSize: 18,
     marginBottom: 16,
   },
@@ -249,7 +249,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   retryButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -266,13 +266,13 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   timeRangeSelector: {
     flexDirection: 'row',
@@ -292,12 +292,12 @@ const styles = StyleSheet.create({
     backgroundColor: brand.flame,
   },
   timeRangeText: {
-    color: colors.light[100],
+    color: colors.text.primary,
     fontSize: 14,
     fontWeight: '500',
   },
   timeRangeTextActive: {
-    color: '#fff',
+    color: colors.text.primary,
   },
   content: {
     padding: 24,
@@ -318,12 +318,12 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     marginBottom: 8,
   },
   growthText: {
@@ -331,10 +331,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   growthPositive: {
-    color: '#10B981',
+    color: colors.success[500],
   },
   growthNegative: {
-    color: '#EF4444',
+    color: colors.error[500],
   },
   section: {
     marginBottom: 24,
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 16,
   },
   metricsGrid: {
@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
   },
   metricLabel: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     textAlign: 'center',
   },
   topContentItem: {
@@ -390,12 +390,12 @@ const styles = StyleSheet.create({
   topContentTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 2,
   },
   topContentViews: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   demographicsCard: {
     backgroundColor: colors.bg.tertiary,
@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
   demographicsSubtitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 12,
   },
   demographicRow: {
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
   },
   demographicLabel: {
     fontSize: 12,
-    color: colors.light[100],
+    color: colors.text.primary,
     width: 50,
   },
   demographicBar: {
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
   },
   demographicValue: {
     fontSize: 12,
-    color: colors.light[100],
+    color: colors.text.primary,
     width: 40,
     textAlign: 'right',
   },

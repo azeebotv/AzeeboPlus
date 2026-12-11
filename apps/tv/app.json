@@ -12,7 +12,8 @@
       "infoPlist": {
         "CFBundleURLSchemes": ["azeebo-tv"],
         "UIRequiresFullScreen": true,
-        "UIStatusBarHidden": true
+        "UIStatusBarHidden": true,
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -64,7 +65,7 @@
     "owner": "iamdeprof",
     "extra": {
       "eas": {
-        "projectId": "3627eb83-fb81-4f76-bae5-668a14102705"
+        "projectId": "d5245252-1ad7-43e3-95aa-e592f145ea9b"
       },
       "router": {},
       "CERT_PIN_PRODUCTION": "PLACEHOLDER_SET_VIA_EAS_SECRET",

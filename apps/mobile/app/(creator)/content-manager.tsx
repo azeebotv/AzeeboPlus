@@ -118,7 +118,7 @@ export default function ContentManagerScreen() {
       case 'published':
         return '#10B981';
       case 'archived':
-        return '#EF4444';
+        return '#000000';
       default:
         return '#6B7280';
     }
@@ -302,7 +302,7 @@ export default function ContentManagerScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   header: {
@@ -327,13 +327,13 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   addButton: {
     width: 40,
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 24,
     fontWeight: 'bold',
   },
@@ -368,12 +368,12 @@ const styles = StyleSheet.create({
     backgroundColor: brand.flame,
   },
   filterButtonText: {
-    color: colors.light[100],
+    color: colors.text.primary,
     fontSize: 14,
     fontWeight: '500',
   },
   filterButtonTextActive: {
-    color: '#fff',
+    color: colors.text.primary,
   },
   viewModeToggle: {
     flexDirection: 'row',
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   },
   viewModeText: {
     fontSize: 18,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   emptyState: {
     flex: 1,
@@ -406,12 +406,12 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   emptyDescription: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     textAlign: 'center',
     marginBottom: 24,
   },
@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   createButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
   gridTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   gridFooter: {
@@ -474,7 +474,7 @@ const styles = StyleSheet.create({
   },
   gridViews: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   listContainer: {
     padding: 16,
@@ -504,7 +504,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginRight: 8,
   },
   listType: {
@@ -512,7 +512,7 @@ const styles = StyleSheet.create({
   },
   listDescription: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     marginBottom: 8,
   },
   listFooter: {
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
   },
   listDate: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.neutral[500],
   },
   listActions: {
     flexDirection: 'row',
@@ -540,16 +540,16 @@ const styles = StyleSheet.create({
   },
   listStats: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
   },
   publishButton: {
-    backgroundColor: '#10B981',
+    backgroundColor: colors.success[500],
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
   },
   publishButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 12,
     fontWeight: '600',
   },
@@ -557,7 +557,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#EF4444',
+    backgroundColor: colors.error[500],
     alignItems: 'center',
     justifyContent: 'center',
   },

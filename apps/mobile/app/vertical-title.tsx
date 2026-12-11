@@ -120,7 +120,7 @@ export default function VerticalTitleScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView style={[{ flex: 1 }, { backgroundColor: isDark ? '#1A0A0A' : '#ffffff' }]}>
+      <ScrollView style={[{ flex: 1 }, { backgroundColor: isDark ? '#000000' : '#ffffff' }]}>
         <View style={styles.heroSection}>
           <Image
             source={{ uri: titleData.thumbnail || PLACEHOLDER_IMAGE }}
@@ -199,11 +199,11 @@ export default function VerticalTitleScreen() {
               >
                 {titleData.status}
               </Text>
-              <Text style={[styles.synopsis, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+              <Text style={[styles.synopsis, { color: isDark ? '#ffffff' : '#000000' }]}>
                 {titleData.synopsis}
               </Text>
               <View style={styles.castSection}>
-                <Text style={[styles.sectionTitle, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                <Text style={[styles.sectionTitle, { color: isDark ? '#ffffff' : '#000000' }]}>
                   Cast
                 </Text>
                 <View style={styles.castList}>
@@ -228,7 +228,7 @@ export default function VerticalTitleScreen() {
                     <Text style={styles.characterAvatarText}>{character.avatar}</Text>
                   </View>
                   <View style={styles.characterInfo}>
-                    <Text style={[styles.characterName, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                    <Text style={[styles.characterName, { color: isDark ? '#ffffff' : '#000000' }]}>
                       {character.name}
                     </Text>
                     <Text style={styles.characterRole}>{character.role}</Text>
@@ -248,7 +248,7 @@ export default function VerticalTitleScreen() {
                     <Text style={styles.loreIconText}>{item.icon}</Text>
                   </View>
                   <View style={styles.loreContent}>
-                    <Text style={[styles.loreTitle, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                    <Text style={[styles.loreTitle, { color: isDark ? '#ffffff' : '#000000' }]}>
                       {item.title}
                     </Text>
                     <Text style={styles.loreText}>{item.content}</Text>
@@ -271,7 +271,7 @@ export default function VerticalTitleScreen() {
                       <Text style={styles.timelineEpisode}>{item.episode}</Text>
                       <Text style={styles.timelineYear}>{item.year}</Text>
                     </View>
-                    <Text style={[styles.timelineTitle, { color: isDark ? '#ffffff' : '#1A0A0A' }]}>
+                    <Text style={[styles.timelineTitle, { color: isDark ? '#ffffff' : '#000000' }]}>
                       {item.title}
                     </Text>
                     <Text style={styles.timelineDescription}>{item.description}</Text>
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     padding: 16,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
   },
   followButton: {
     paddingHorizontal: 16,
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
     backgroundColor: brand.flame,
   },
   followButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   watchButtonText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -416,7 +416,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   tabsContainer: {
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderBottomWidth: 1,
     borderBottomColor: colors.bg.tertiary,
   },
@@ -454,12 +454,14 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 24,
     marginBottom: 20,
+    color: colors.text.primary,
   },
   castSection: {},
   sectionTitle: {
     fontSize: 16,
     fontWeight: '700',
     marginBottom: 12,
+    color: colors.text.primary,
   },
   castList: {
     flexDirection: 'row',
@@ -494,7 +496,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 16,
     padding: 16,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderRadius: 12,
   },
   characterAvatar: {
@@ -515,6 +517,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     marginBottom: 2,
+    color: colors.text.primary,
   },
   characterRole: {
     fontSize: 12,
@@ -539,7 +542,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 16,
     padding: 16,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderRadius: 12,
   },
   loreIcon: {
@@ -560,6 +563,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     marginBottom: 6,
+    color: colors.text.primary,
   },
   loreText: {
     fontSize: 13,
@@ -608,6 +612,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     marginBottom: 4,
+    color: colors.text.primary,
   },
   timelineDescription: {
     fontSize: 13,

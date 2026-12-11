@@ -153,7 +153,7 @@ export default function PublishedContentScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   header: {
@@ -178,13 +178,13 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   emptyState: {
     flex: 1,
@@ -199,12 +199,12 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   emptyDescription: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     textAlign: 'center',
   },
   listContainer: {
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginRight: 8,
   },
   type: {
@@ -255,15 +255,15 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   statLabel: {
     fontSize: 10,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     marginTop: 2,
   },
   date: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.neutral[500],
   },
 });

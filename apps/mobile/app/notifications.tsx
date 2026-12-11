@@ -30,13 +30,13 @@ export default function NotificationsScreen() {
       <SafeAreaView
         style={[
           styles.container,
-          { backgroundColor: colorScheme === 'dark' ? '#1A0A0A' : '#ffffff' },
+          { backgroundColor: colorScheme === 'dark' ? '#000000' : '#ffffff' },
         ]}
       >
         <ScrollView
           style={[
             styles.container,
-            { backgroundColor: colorScheme === 'dark' ? '#1A0A0A' : '#ffffff' },
+            { backgroundColor: colorScheme === 'dark' ? '#000000' : '#ffffff' },
           ]}
         >
           <LoadingState text="Loading notifications..." />
@@ -50,13 +50,13 @@ export default function NotificationsScreen() {
       <SafeAreaView
         style={[
           styles.container,
-          { backgroundColor: colorScheme === 'dark' ? '#1A0A0A' : '#ffffff' },
+          { backgroundColor: colorScheme === 'dark' ? '#000000' : '#ffffff' },
         ]}
       >
         <ScrollView
           style={[
             styles.container,
-            { backgroundColor: colorScheme === 'dark' ? '#1A0A0A' : '#ffffff' },
+            { backgroundColor: colorScheme === 'dark' ? '#000000' : '#ffffff' },
           ]}
         >
           <ErrorState
@@ -82,13 +82,13 @@ export default function NotificationsScreen() {
     <SafeAreaView
       style={[
         styles.container,
-        { backgroundColor: colorScheme === 'dark' ? '#1A0A0A' : '#ffffff' },
+        { backgroundColor: colorScheme === 'dark' ? '#000000' : '#ffffff' },
       ]}
     >
       <ScrollView
         style={[
           styles.container,
-          { backgroundColor: colorScheme === 'dark' ? '#1A0A0A' : '#ffffff' },
+          { backgroundColor: colorScheme === 'dark' ? '#000000' : '#ffffff' },
         ]}
       >
         <View style={[styles.header, { paddingTop: insets.top }]}>
@@ -100,7 +100,7 @@ export default function NotificationsScreen() {
             <Text style={styles.backIcon}>←</Text>
           </TouchableOpacity>
           <Text
-            style={[styles.headerTitle, { color: colorScheme === 'dark' ? '#ffffff' : '#1A0A0A' }]}
+            style={[styles.headerTitle, { color: colorScheme === 'dark' ? '#ffffff' : '#000000' }]}
           >
             Notifications
           </Text>
@@ -135,7 +135,7 @@ export default function NotificationsScreen() {
                   <Text
                     style={[
                       styles.notificationTitle,
-                      { color: colorScheme === 'dark' ? '#ffffff' : '#1A0A0A' },
+                      { color: colorScheme === 'dark' ? '#ffffff' : '#000000' },
                     ]}
                   >
                     {notification.title}
@@ -155,7 +155,7 @@ export default function NotificationsScreen() {
 
         <View style={styles.settingsSection}>
           <Text
-            style={[styles.sectionTitle, { color: colorScheme === 'dark' ? '#ffffff' : '#1A0A0A' }]}
+            style={[styles.sectionTitle, { color: colorScheme === 'dark' ? '#ffffff' : '#000000' }]}
           >
             Notification Settings
           </Text>
@@ -164,7 +164,7 @@ export default function NotificationsScreen() {
               <Text
                 style={[
                   styles.settingTitle,
-                  { color: colorScheme === 'dark' ? '#ffffff' : '#1A0A0A' },
+                  { color: colorScheme === 'dark' ? '#ffffff' : '#000000' },
                 ]}
               >
                 Push Notifications
@@ -183,7 +183,7 @@ export default function NotificationsScreen() {
               <Text
                 style={[
                   styles.settingTitle,
-                  { color: colorScheme === 'dark' ? '#ffffff' : '#1A0A0A' },
+                  { color: colorScheme === 'dark' ? '#ffffff' : '#000000' },
                 ]}
               >
                 Email Notifications
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 16,
     paddingTop: 40,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
   },
   backButton: {
     width: 40,
@@ -226,12 +226,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backIcon: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 20,
   },
   headerTitle: {
     fontSize: 20,
     fontWeight: '700',
+    color: colors.text.primary,
   },
   markAllButton: {
     paddingHorizontal: 12,
@@ -240,7 +241,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
   },
   markAllText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -252,7 +253,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     padding: 12,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderRadius: radius.lg,
   },
   iconContainer: {
@@ -273,6 +274,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     marginBottom: 4,
+    color: colors.text.primary,
   },
   notificationMessage: {
     fontSize: 13,
@@ -297,7 +299,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#EF4444',
+    backgroundColor: colors.error[500],
     alignSelf: 'flex-start',
     marginTop: 4,
   },
@@ -309,13 +311,14 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     marginBottom: 16,
+    color: colors.text.primary,
   },
   settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: colors.bg.secondary,
     borderRadius: radius.lg,
     marginBottom: 12,
   },
@@ -326,6 +329,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     marginBottom: 4,
+    color: colors.text.primary,
   },
   settingDescription: {
     fontSize: 12,

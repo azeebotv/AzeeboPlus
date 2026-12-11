@@ -10,6 +10,13 @@ const base = require('./app.json');
 module.exports = {
   expo: {
     ...base.expo,
+    ios: {
+      ...base.expo.ios,
+      infoPlist: {
+        ...base.expo.ios?.infoPlist,
+        ITSAppUsesNonExemptEncryption: false,
+      },
+    },
     extra: {
       ...base.expo.extra,
       ...(process.env.CERT_PIN_PRODUCTION && { CERT_PIN_PRODUCTION: process.env.CERT_PIN_PRODUCTION }),

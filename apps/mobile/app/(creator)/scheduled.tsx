@@ -75,7 +75,7 @@ export default function ScheduledPostsScreen() {
       case 'processing':
         return '#F59E0B';
       case 'failed':
-        return '#EF4444';
+        return '#000000';
       default:
         return '#6B7280';
     }
@@ -165,7 +165,7 @@ export default function ScheduledPostsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A0A0A',
+    backgroundColor: colors.bg.primary,
   },
   loadingContainer: {
     flex: 1,
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     fontSize: 14,
   },
   header: {
@@ -190,13 +190,13 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   title: {
     flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
   },
   emptyState: {
     flex: 1,
@@ -211,12 +211,12 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginBottom: 8,
   },
   emptyDescription: {
     fontSize: 14,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     textAlign: 'center',
   },
   listContainer: {
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '600',
-    color: colors.light[100],
+    color: colors.text.primary,
     marginRight: 8,
   },
   type: {
@@ -258,12 +258,12 @@ const styles = StyleSheet.create({
   },
   scheduleLabel: {
     fontSize: 12,
-    color: colors.light[400],
+    color: colors.text.tertiary,
     marginBottom: 2,
   },
   scheduleDate: {
     fontSize: 14,
-    color: colors.light[100],
+    color: colors.text.primary,
     fontWeight: '500',
   },
   statusContainer: {
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   statusText: {
-    color: '#fff',
+    color: colors.text.primary,
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'capitalize',

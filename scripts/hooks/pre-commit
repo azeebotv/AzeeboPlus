@@ -19,6 +19,28 @@ set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
 
+# Git invokes hooks with whatever PATH the calling context exported. Some
+# (IDEs, automation, CI sandboxes) strip the locations node is commonly
+# installed from — homebrew, volta, fnm — which used to abort this hook with
+# "node: command not found" and block a commit even though clients are fresh.
+# Re-add those directories before the freshness check needs the interpreter.
+if ! command -v node >/dev/null 2>&1; then
+  for d in /opt/homebrew/bin /usr/local/bin "$HOME/.volta/bin" "$HOME/.local/share/fnm/aliases/default/bin"; do
+    if [ -x "$d/node" ]; then
+      PATH="$d:$PATH"
+      export PATH
+      break
+    fi
+  done
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo ""
+  echo "  Pre-commit hook cannot find a node interpreter on PATH."
+  echo "  Retry from a shell where node is available, or add its directory to PATH."
+  exit 1
+fi
+
 CHANGED_SCHEMAS="$(git diff --cached --name-only --diff-filter=ACMR -- '*/prisma/schema.prisma' || true)"
 
 if [ -n "$CHANGED_SCHEMAS" ]; then
