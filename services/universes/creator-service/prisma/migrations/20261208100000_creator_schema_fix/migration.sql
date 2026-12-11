@@ -229,23 +229,35 @@ CREATE INDEX IF NOT EXISTS "wallet_transaction_snapshots_walletTransactionId_idx
 -- We ADD them with appropriate defaults
 
 ALTER TABLE "content_items"
-    ADD COLUMN IF NOT EXISTS "archivedAt" TIMESTAMP(3),
-    ADD COLUMN IF NOT EXISTS "isExclusive" BOOLEAN NOT NULL DEFAULT false,
-    ADD COLUMN IF NOT EXISTS "isPremiere" BOOLEAN NOT NULL DEFAULT false,
-    ADD COLUMN IF NOT EXISTS "mediaPurgedAt" TIMESTAMP(3),
-    ADD COLUMN IF NOT EXISTS "publishedAt" TIMESTAMP(3),
-    ADD COLUMN IF NOT EXISTS "releaseDate" TIMESTAMP(3),
-    ADD COLUMN IF NOT EXISTS "streamingReleaseDate" TIMESTAMP(3),
-    ADD COLUMN IF NOT EXISTS "theatricalReleaseDate" TIMESTAMP(3),
-    ADD COLUMN IF NOT EXISTS "type" TEXT,
-    ADD COLUMN IF NOT EXISTS "viewCount" INTEGER,
-    ADD COLUMN IF NOT EXISTS "windowEndDate" TIMESTAMP(3),
-    ADD COLUMN IF NOT EXISTS "windowType" TEXT,
-    ADD COLUMN IF NOT EXISTS "thumbnail" TEXT,  -- Already exists, ensure nullable
-    ADD COLUMN IF NOT EXISTS "mediaUrl" TEXT NOT NULL DEFAULT '',
-    ADD COLUMN IF NOT EXISTS "status" TEXT NOT NULL DEFAULT 'pending';
-
--- Note: mediaUrl is made NOT NULL with empty string default - update with real data after migration
+    ADD COLUMN IF NOT EXISTS "archivedAt" TIMESTAMP(3);
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "isExclusive" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "isPremiere" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "mediaPurgedAt" TIMESTAMP(3);
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "publishedAt" TIMESTAMP(3);
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "releaseDate" TIMESTAMP(3);
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "streamingReleaseDate" TIMESTAMP(3);
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "theatricalReleaseDate" TIMESTAMP(3);
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "type" TEXT;
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "viewCount" INTEGER;
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "windowEndDate" TIMESTAMP(3);
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "windowType" TEXT;
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "thumbnail" TEXT;
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "mediaUrl" TEXT NOT NULL DEFAULT "";
+ALTER TABLE "content_items"
+    ADD COLUMN IF NOT EXISTS "status" TEXT NOT NULL DEFAULT "pending";
 -- Note: status default changed from NULL to 'pending'
 
 -- Ensure indexes on content_items
