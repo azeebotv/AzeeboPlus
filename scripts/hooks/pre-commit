@@ -34,6 +34,18 @@ if ! command -v node >/dev/null 2>&1; then
   done
 fi
 
+# nvm keeps node under ~/.nvm/versions/node/<ver>/bin — pick the newest
+# installed version when none of the fixed locations above had one.
+if ! command -v node >/dev/null 2>&1 && [ -d "$HOME/.nvm/versions/node" ]; then
+  best="$(for v in "$HOME/.nvm/versions/node"/*/bin; do
+    [ -x "$v/node" ] && printf '%s\n' "$v" || :
+  done | sort -V | tail -1)"
+  if [ -n "${best:-}" ] && [ -x "$best/node" ]; then
+    PATH="$best:$PATH"
+    export PATH
+  fi
+fi
+
 if ! command -v node >/dev/null 2>&1; then
   echo ""
   echo "  Pre-commit hook cannot find a node interpreter on PATH."
