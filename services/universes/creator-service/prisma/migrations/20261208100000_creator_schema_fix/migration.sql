@@ -255,9 +255,9 @@ ALTER TABLE "content_items"
 ALTER TABLE "content_items"
     ADD COLUMN IF NOT EXISTS "thumbnail" TEXT;
 ALTER TABLE "content_items"
-    ADD COLUMN IF NOT EXISTS "mediaUrl" TEXT NOT NULL DEFAULT "";
+    ADD COLUMN IF NOT EXISTS "mediaUrl" TEXT NOT NULL DEFAULT '';
 ALTER TABLE "content_items"
-    ADD COLUMN IF NOT EXISTS "status" TEXT NOT NULL DEFAULT "pending";
+    ADD COLUMN IF NOT EXISTS "status" TEXT NOT NULL DEFAULT 'pending';
 -- Note: status default changed from NULL to 'pending'
 
 -- Ensure indexes on content_items
