@@ -139,22 +139,22 @@ model PayoutRequest {
 }
 
 model Subscription {
-  id        String   @id @default(uuid())
-  userId    String
-  creatorId String
-  tier      String   @default("free")
-  status    String   @default("active")
-  startDate DateTime @default(now())
-  endDate   DateTime?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(uuid())
+  subscriberId String
+  creatorId    String
+  tier         String   @default("free")
+  status       String   @default("active")
+  startDate    DateTime @default(now())
+  endDate      DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   creator CreatorProfile @relation(fields: [creatorId], references: [id], onDelete: Cascade)
-  user    User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user    User           @relation(fields: [subscriberId], references: [id], onDelete: Restrict)
 
-  @@unique([userId, creatorId])
+  @@unique([subscriberId, creatorId])
   @@map("subscriptions")
-  @@index([userId])
+  @@index([subscriberId])
   @@index([creatorId])
   @@index([status])
 }

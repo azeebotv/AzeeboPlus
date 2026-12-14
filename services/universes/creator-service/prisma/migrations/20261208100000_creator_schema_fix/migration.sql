@@ -84,6 +84,10 @@ CREATE INDEX IF NOT EXISTS "challenge_entries_challengeId_idx" ON "challenge_ent
 CREATE INDEX IF NOT EXISTS "challenge_entries_status_idx" ON "challenge_entries"("status");
 
 -- subscriptions table
+-- NOTE: an earlier migration already created "subscriptions" with a "userId"
+-- column; the live schema renamed it to "subscriberId". Handle both shapes:
+-- if the table doesn't exist, create it in the current shape; if it does,
+-- rename the legacy column so the indexes below apply.
 CREATE TABLE IF NOT EXISTS "subscriptions" (
     "id" TEXT NOT NULL,
     "creatorId" TEXT NOT NULL,
@@ -98,11 +102,26 @@ CREATE TABLE IF NOT EXISTS "subscriptions" (
     CONSTRAINT "subscriptions_pkey" PRIMARY KEY ("id")
 );
 
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'subscriptions' AND column_name = 'userId'
+    ) AND NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'subscriptions' AND column_name = 'subscriberId'
+    ) THEN
+        ALTER TABLE "subscriptions" RENAME COLUMN "userId" TO "subscriberId";
+    END IF;
+END $$;
+
 CREATE UNIQUE INDEX IF NOT EXISTS "subscriptions_creatorId_subscriberId_key" ON "subscriptions"("creatorId", "subscriberId");
 CREATE INDEX IF NOT EXISTS "subscriptions_creatorId_idx" ON "subscriptions"("creatorId");
 CREATE INDEX IF NOT EXISTS "subscriptions_subscriberId_idx" ON "subscriptions"("subscriberId");
 
 -- tips table
+-- NOTE: an earlier migration already created "tips" with "fromUserId"/"toUserId"
+-- columns; the live schema uses "creatorId"/"tipperId". Handle both shapes.
 CREATE TABLE IF NOT EXISTS "tips" (
     "id" TEXT NOT NULL,
     "creatorId" TEXT NOT NULL,
@@ -117,10 +136,26 @@ CREATE TABLE IF NOT EXISTS "tips" (
     CONSTRAINT "tips_pkey" PRIMARY KEY ("id")
 );
 
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'tips' AND column_name = 'fromUserId'
+    ) AND NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'tips' AND column_name = 'tipperId'
+    ) THEN
+        ALTER TABLE "tips" RENAME COLUMN "fromUserId" TO "tipperId";
+    END IF;
+END $$;
+
 CREATE INDEX IF NOT EXISTS "tips_creatorId_idx" ON "tips"("creatorId");
 CREATE INDEX IF NOT EXISTS "tips_tipperId_idx" ON "tips"("tipperId");
 
 -- tip_leaderboard table
+-- NOTE: an earlier migration already created "tip_leaderboard" with a
+-- different shape (userId/tier/lastTipAt); the live schema uses
+-- period/rank/tipCount. Add the missing columns idempotently.
 CREATE TABLE IF NOT EXISTS "tip_leaderboard" (
     "id" TEXT NOT NULL,
     "creatorId" TEXT NOT NULL,
@@ -133,6 +168,10 @@ CREATE TABLE IF NOT EXISTS "tip_leaderboard" (
 
     CONSTRAINT "tip_leaderboard_pkey" PRIMARY KEY ("id")
 );
+
+ALTER TABLE "tip_leaderboard" ADD COLUMN IF NOT EXISTS "period" TEXT NOT NULL DEFAULT 'all-time';
+ALTER TABLE "tip_leaderboard" ADD COLUMN IF NOT EXISTS "rank" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "tip_leaderboard" ADD COLUMN IF NOT EXISTS "tipCount" INTEGER NOT NULL DEFAULT 0;
 
 CREATE UNIQUE INDEX IF NOT EXISTS "tip_leaderboard_creatorId_period_key" ON "tip_leaderboard"("creatorId", "period");
 CREATE INDEX IF NOT EXISTS "tip_leaderboard_period_idx" ON "tip_leaderboard"("period");
