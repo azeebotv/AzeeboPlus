@@ -960,7 +960,7 @@ export class CreatorsService {
   ): Promise<CreatorResponse> {
     const existingSubscription = await this.prisma.subscription.findUnique({
       where: {
-        userId_creatorId: { userId, creatorId },
+        subscriberId_creatorId: { subscriberId: userId, creatorId },
       },
     });
 
@@ -991,7 +991,7 @@ export class CreatorsService {
 
     const subscription = await this.prisma.subscription.create({
       data: {
-        userId,
+        subscriberId: userId,
         creatorId,
         tier,
         status: 'active',
@@ -1027,7 +1027,7 @@ export class CreatorsService {
 
     const existingSubscription = await this.prisma.subscription.findUnique({
       where: {
-        userId_creatorId: { userId, creatorId },
+        subscriberId_creatorId: { subscriberId: userId, creatorId },
       },
     });
 
@@ -1081,7 +1081,7 @@ export class CreatorsService {
 
       if (debitResult.data?.existing) {
         const existing = await this.prisma.subscription.findUnique({
-          where: { userId_creatorId: { userId, creatorId } },
+          where: { subscriberId_creatorId: { subscriberId: userId, creatorId } },
         });
         if (existing) {
           return {
@@ -1119,7 +1119,7 @@ export class CreatorsService {
       const subscriptionTransactionResult = await this.prisma.$transaction(async (tx) => {
         const newSubscriptionRecord = await tx.subscription.create({
           data: {
-            userId,
+            subscriberId: userId,
             creatorId,
             tier,
             status: 'active',
@@ -1166,7 +1166,7 @@ export class CreatorsService {
   async cancelSubscription(userId: string, creatorId: string): Promise<CreatorResponse> {
     const subscription = await this.prisma.subscription.findUnique({
       where: {
-        userId_creatorId: { userId, creatorId },
+        subscriberId_creatorId: { subscriberId: userId, creatorId },
       },
     });
 
@@ -1194,7 +1194,7 @@ export class CreatorsService {
 
   async getMySubscriptions(userId: string): Promise<CreatorResponse> {
     const subscriptions = await this.prisma.subscription.findMany({
-      where: { userId, status: 'active' },
+      where: { subscriberId: userId, status: 'active' },
       include: {
         creator: {
           select: {
