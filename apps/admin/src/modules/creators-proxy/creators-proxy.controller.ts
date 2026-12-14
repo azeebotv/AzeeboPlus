@@ -33,7 +33,7 @@ export class CreatorsProxyController {
     return this.proxyAll(req, res);
   }
 
-  @All('*')
+  @All('*path')
   async proxyAll(@Req() req: Request, @Res() res: Response) {
     const targetPath = req.path.replace(API_PREFIX_RE, '');
     // Forward the query string (status/challengeId/take filters) — req.path

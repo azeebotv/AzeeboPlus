@@ -1171,4 +1171,11 @@ CREATE TABLE IF NOT EXISTS "webhook_retries" (
 CREATE INDEX IF NOT EXISTS "webhook_retries_eventId_idx" ON "webhook_retries"("eventId");
 CREATE INDEX IF NOT EXISTS "webhook_retries_status_nextRetryAt_idx" ON "webhook_retries"("status", "nextRetryAt");
 
+-- Backfill denormalized universe name on content_items from universes table
+UPDATE "content_items" ci
+SET "universe" = u."name"
+FROM "universes" u
+WHERE ci."universeId" = u."id"
+  AND ci."universe" IS NULL;
+
 -- COMMIT removed: no transaction wrapper

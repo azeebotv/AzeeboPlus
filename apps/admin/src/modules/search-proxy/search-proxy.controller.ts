@@ -29,7 +29,7 @@ export class SearchProxyController {
     return this.proxyAll(req, res);
   }
 
-  @All('*')
+  @All('*path')
   async proxyAll(@Req() req: Request, @Res() res: Response) {
     const targetPath = req.path.replace(API_PREFIX_RE, '');
     const queryString = new URLSearchParams(req.query as Record<string, string>).toString();

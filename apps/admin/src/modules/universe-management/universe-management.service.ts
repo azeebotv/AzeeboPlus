@@ -36,6 +36,7 @@ const PUBLISH_RETRY_BACKOFF_MS = [100, 250];
 export class UniverseManagementService implements OnApplicationBootstrap {
   private readonly logger = new Logger(UniverseManagementService.name);
   private redis: Redis | null = null;
+  private redisConnect: Promise<unknown> | null = null;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -63,11 +64,38 @@ export class UniverseManagementService implements OnApplicationBootstrap {
         maxRetriesPerRequest: 1,
         enableOfflineQueue: false,
       });
+      // lazyConnect defers the TCP connection to the first explicit connect().
+      // Without it, every command throws "Stream isn't writeable" and the
+      // Postgres/Redis flag stores silently diverge. The connect promise is
+      // awaited (with a bound) before commands in ensureFlagRedisConnected();
+      // failures surface via the publish/retry path instead of a hanging
+      // constructor.
+      this.redisConnect = this.redis
+        .connect()
+        .catch((error: unknown) => {
+          this.logger.warn(`Feature flag Redis connect failed (${url}): ${String(error)}`);
+        });
       return this.redis;
     } catch (error) {
       this.logger.warn(`Feature flag Redis unavailable (${url}): ${error}`);
       return null;
     }
+  }
+
+  /**
+   * Awaits the pending lazy-connection before issuing any command. Bounded:
+   * ioredis's default retryStrategy reconnects forever, so an unreachable
+   * Redis would otherwise hang the publish path — timing out here throws into
+   * the caller's retry/backoff loop instead, which reports flagSync honestly.
+   */
+  private async ensureFlagRedisConnected(redis: Redis): Promise<void> {
+    if (!this.redisConnect) return;
+    await Promise.race([
+      this.redisConnect,
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Feature flag Redis connect timed out')), 2_000)
+      ),
+    ]);
   }
 
   /**
@@ -100,6 +128,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
     });
     for (let attempt = 0; ; attempt += 1) {
       try {
+        await this.ensureFlagRedisConnected(redis);
         await redis.set(universeFlagKey(universeName, featureKey), payload);
         this.logger.log(`Published flag ${key} (enabled=${isEnabled}) to Redis`);
         return true;
@@ -121,6 +150,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
     const redis = this.getFlagRedis();
     if (!redis) return;
     try {
+      await this.ensureFlagRedisConnected(redis);
       await redis.del(universeFlagKey(universeName, featureKey));
       this.logger.log(`Removed flag universe.${universeName}.${featureKey} from Redis`);
     } catch (error) {
@@ -271,6 +301,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
       }
       this.redis = null;
     }
+    this.redisConnect = null;
   }
 
   async getAllUniverses(query: QueryUniverseDto) {
@@ -1246,6 +1277,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
     const redis = this.getFlagRedis();
     if (redis) {
       try {
+        await this.ensureFlagRedisConnected(redis);
         const raw = await redis.get(universeFlagKey(universeName, featureKey));
         if (raw) {
           const flag = JSON.parse(raw) as { enabled?: boolean };

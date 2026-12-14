@@ -29,7 +29,7 @@ export class AnalyticsProxyController {
   }
 
   /** Catch-all proxy: /api/v1/analytics/* → analytics-service /v1/* */
-  @All('*')
+  @All('*path')
   async proxyAll(@Req() req: Request, @Res() res: Response) {
     const targetPath = req.path.replace(API_PREFIX_RE, '');
     const queryString = new URLSearchParams(req.query as Record<string, string>).toString();

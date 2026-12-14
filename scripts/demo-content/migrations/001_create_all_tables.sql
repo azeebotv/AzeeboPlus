@@ -35,8 +35,15 @@ CREATE TABLE IF NOT EXISTS "users" (
   "mfaEnabled" BOOLEAN NOT NULL DEFAULT false,
   "mfaSecret" TEXT,
   "mfaBackupCodes" TEXT,
-"createdAt" TIMESTAMPTZ NOT NULL DEFAULT now(),
-   "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT now()
+  "isSuspended" BOOLEAN NOT NULL DEFAULT false,
+  "suspendedAt" TIMESTAMPTZ,
+  "suspendedBy" TEXT,
+  "suspendedUntil" TIMESTAMPTZ,
+  "suspensionReason" TEXT,
+  "notificationPreferences" JSONB,
+  "trustScore" INTEGER NOT NULL DEFAULT 100,
+  "createdAt" TIMESTAMPTZ NOT NULL DEFAULT now(),
+  "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_users_email ON "users"(email);
 CREATE INDEX IF NOT EXISTS idx_users_role ON "users"(role);
@@ -265,9 +272,14 @@ CREATE TABLE IF NOT EXISTS "content_items" (
   duration INTEGER,
   "mediaUrl" TEXT,
   "universeId" TEXT NOT NULL,
+  "universe" TEXT,
+  "contentType" TEXT NOT NULL DEFAULT 'video',
   "creatorId" TEXT NOT NULL,
+  "creatorName" TEXT,
   status TEXT NOT NULL DEFAULT 'draft',
   "viewCount" INTEGER NOT NULL DEFAULT 0,
+  "categories" TEXT[] DEFAULT '{}',
+  "tags" TEXT[] DEFAULT '{}',
   metadata JSONB,
   "publishedAt" TIMESTAMPTZ,
   "createdAt" TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -278,8 +290,18 @@ CREATE TABLE IF NOT EXISTS "content_items" (
   "windowEndDate" TIMESTAMPTZ,
   "windowType" TEXT NOT NULL DEFAULT 'standard',
   "isExclusive" BOOLEAN NOT NULL DEFAULT false,
-  "isPremiere" BOOLEAN NOT NULL DEFAULT false
+  "isPremiere" BOOLEAN NOT NULL DEFAULT false,
+  "allowedCountries" TEXT[] DEFAULT '{}',
+  "blockedCountries" TEXT[] DEFAULT '{}',
+  "contentRating" TEXT,
+  "minAge" INTEGER,
+  "archivedAt" TIMESTAMPTZ,
+  "mediaPurgedAt" TIMESTAMPTZ,
+  "type" TEXT NOT NULL DEFAULT 'video',
+  "userId" TEXT,
+  "watchedAt" TIMESTAMPTZ
 );
+CREATE INDEX IF NOT EXISTS idx_content_items_universe_name ON "content_items"("universe");
 CREATE INDEX IF NOT EXISTS idx_content_items_universe ON "content_items"("universeId");
 CREATE INDEX IF NOT EXISTS idx_content_items_creator ON "content_items"("creatorId");
 CREATE INDEX IF NOT EXISTS idx_content_items_status ON "content_items"(status);
@@ -529,6 +551,7 @@ CREATE TABLE IF NOT EXISTS "audit_logs" (
    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
    "actorId" TEXT,
    "actorRole" TEXT,
+   "actorType" TEXT NOT NULL DEFAULT 'user',
    actor TEXT,
    action TEXT NOT NULL,
    "targetType" TEXT,
@@ -1160,6 +1183,10 @@ CREATE INDEX IF NOT EXISTS idx_points_ledger_user ON "points_ledger"("userId");
 CREATE TABLE IF NOT EXISTS "search_query_logs" (
   id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
   query TEXT NOT NULL,
+  "userId" TEXT,
+  "resultCount" INTEGER NOT NULL DEFAULT 0,
+  "clickedId" TEXT,
+  "session" TEXT,
   count INTEGER NOT NULL DEFAULT 1,
   "lastSearchAt" TIMESTAMPTZ NOT NULL DEFAULT now(),
   "createdAt" TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -5577,17 +5604,17 @@ CREATE TABLE IF NOT EXISTS "webhook_events" (
 
 CREATE TABLE IF NOT EXISTS "webhook_retries" (
   id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
-  eventId TEXT,
-  provider TEXT,
-  type TEXT,
-  payload JSONB,
-  retryCount INTEGER DEFAULT 0,
-  maxRetries INTEGER DEFAULT 5,
-  nextRetryAt TIMESTAMPTZ,
-  status TEXT DEFAULT 'pending',
-  lastError TEXT,
-  createdAt TIMESTAMPTZ DEFAULT now(),
-  updatedAt TIMESTAMPTZ
+  "eventId" TEXT,
+  "provider" TEXT,
+  "type" TEXT,
+  "payload" JSONB,
+  "retryCount" INTEGER DEFAULT 0,
+  "maxRetries" INTEGER DEFAULT 5,
+  "nextRetryAt" TIMESTAMPTZ,
+  "status" TEXT DEFAULT 'pending',
+  "lastError" TEXT,
+  "createdAt" TIMESTAMPTZ DEFAULT now(),
+  "updatedAt" TIMESTAMPTZ
 );
 
 CREATE TABLE IF NOT EXISTS "world_maps" (
