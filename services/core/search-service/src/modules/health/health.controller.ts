@@ -6,7 +6,7 @@ import { SearchService, FuzzyStatus } from '../search/search.service.js';
 
 @ApiTags('Health')
 @Public()
-@Controller({ path: 'health', version: '*' })
+@Controller({ path: 'health', version: '1' })
 export class HealthController {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,

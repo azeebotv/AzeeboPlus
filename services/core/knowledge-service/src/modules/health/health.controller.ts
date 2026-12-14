@@ -7,7 +7,7 @@ import { Public } from '@azeebo/security';
 // Unauthenticated by design: container/compose healthchecks and the gateway
 // liveness probe hit this route without credentials.
 @Public()
-@Controller({ path: 'health', version: '*' })
+@Controller({ path: 'health', version: '1' })
 export class HealthController {
   constructor(private health: HealthCheckService) {}
 

@@ -6,7 +6,7 @@ import { PrismaService } from '../database/prisma.service';
 
 @ApiTags('Health')
 @Public()
-@Controller({ path: 'health', version: '*' })
+@Controller({ path: 'health', version: '1' })
 export class HealthController {
   constructor(
     @Inject(HealthCheckService) private health: HealthCheckService,

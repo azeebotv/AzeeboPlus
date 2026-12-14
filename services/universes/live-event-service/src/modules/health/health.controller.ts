@@ -10,7 +10,7 @@ import { PrismaService } from '../database/prisma.service.js';
 // @Public(), which is why only this one failed orchestrator probes.
 @Public()
 @ApiTags('Health')
-@Controller({ path: 'health', version: '*' })
+@Controller({ path: 'health', version: '1' })
 export class HealthController {
   constructor(
     private health: HealthCheckService,
