@@ -562,6 +562,7 @@ CREATE TABLE IF NOT EXISTS "audit_logs" (
    "ipAddress" TEXT,
    "userAgent" TEXT,
    result TEXT,
+   error TEXT,
    "errorMessage" TEXT,
    status TEXT,
    "timestamp" TIMESTAMPTZ,
@@ -587,6 +588,7 @@ CREATE TABLE IF NOT EXISTS "wallets" (
   balance NUMERIC(18,2) NOT NULL DEFAULT 0,
   "bonusBalance" NUMERIC(18,2) NOT NULL DEFAULT 0,
   "promoBalance" NUMERIC(18,2) NOT NULL DEFAULT 0,
+  "version" INTEGER NOT NULL DEFAULT 0,
   currency TEXT NOT NULL DEFAULT 'NGN',
   "createdAt" TIMESTAMPTZ NOT NULL DEFAULT now(),
   "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -2666,26 +2668,32 @@ CREATE TABLE IF NOT EXISTS "movie" (
   Premiere TEXT
 );
 
-CREATE TABLE IF NOT EXISTS "music_entry" (
-  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
-  title TEXT,
-  slug TEXT,
-  type TEXT,
-  description TEXT,
-  coverImage TEXT,
-  artistName TEXT,
-  albumName TEXT,
-  duration TEXT,
-  genre TEXT,
-  trackUrl TEXT,
-  isPremium BOOLEAN DEFAULT false,
-  playCount INTEGER DEFAULT 0,
-  status TEXT DEFAULT 'draft',
-  createdById TEXT,
-  publishedAt TEXT,
-  createdAt TIMESTAMPTZ DEFAULT now(),
-  updatedAt TIMESTAMPTZ
+CREATE TABLE IF NOT EXISTS "MusicEntry" (
+  "id" TEXT NOT NULL,
+  "title" TEXT NOT NULL,
+  "slug" TEXT NOT NULL,
+  "type" TEXT NOT NULL,
+  "description" TEXT,
+  "coverImage" TEXT,
+  "artistName" TEXT,
+  "albumName" TEXT,
+  "duration" INTEGER,
+  "genre" TEXT,
+  "trackUrl" TEXT,
+  "isPremium" BOOLEAN NOT NULL DEFAULT false,
+  "playCount" INTEGER NOT NULL DEFAULT 0,
+  "status" TEXT NOT NULL DEFAULT 'draft',
+  "createdById" TEXT NOT NULL,
+  "publishedAt" TIMESTAMP(3),
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP(3) NOT NULL,
+  CONSTRAINT "MusicEntry_pkey" PRIMARY KEY ("id")
 );
+CREATE UNIQUE INDEX "MusicEntry_slug_key" ON "MusicEntry"("slug");
+CREATE INDEX "MusicEntry_type_idx" ON "MusicEntry"("type");
+CREATE INDEX "MusicEntry_genre_idx" ON "MusicEntry"("genre");
+CREATE INDEX "MusicEntry_status_idx" ON "MusicEntry"("status");
+CREATE INDEX "MusicEntry_createdById_idx" ON "MusicEntry"("createdById");
 
 CREATE TABLE IF NOT EXISTS "nightlife_entry" (
   id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
