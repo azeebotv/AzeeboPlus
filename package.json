@@ -123,6 +123,14 @@
       "unrs-resolver",
       "@swc/core"
     ],
+    "ignoredBuiltDependencies": [
+      "@firebase/util",
+      "@parcel/watcher",
+      "@scarf/scarf",
+      "core-js-pure",
+      "detox",
+      "dtrace-provider"
+    ],
     "overrides": {
       "protobufjs": ">=8.6.0",
       "underscore": ">=1.13.8",

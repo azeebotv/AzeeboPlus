@@ -88,8 +88,5 @@
     "typescript-eslint": "^8.61.1",
     "vite": "^6.3.5",
     "vitest": "^3.2.1"
-  },
-  "prisma": {
-    "schema": "prisma/schema.prisma"
   }
 }

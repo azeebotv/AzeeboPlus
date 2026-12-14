@@ -88,7 +88,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
    * Redis would otherwise hang the publish path — timing out here throws into
    * the caller's retry/backoff loop instead, which reports flagSync honestly.
    */
-  private async ensureFlagRedisConnected(redis: Redis): Promise<void> {
+  private async ensureFlagRedisConnected(): Promise<void> {
     if (!this.redisConnect) return;
     await Promise.race([
       this.redisConnect,
@@ -128,7 +128,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
     });
     for (let attempt = 0; ; attempt += 1) {
       try {
-        await this.ensureFlagRedisConnected(redis);
+        await this.ensureFlagRedisConnected();
         await redis.set(universeFlagKey(universeName, featureKey), payload);
         this.logger.log(`Published flag ${key} (enabled=${isEnabled}) to Redis`);
         return true;
@@ -150,7 +150,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
     const redis = this.getFlagRedis();
     if (!redis) return;
     try {
-      await this.ensureFlagRedisConnected(redis);
+      await this.ensureFlagRedisConnected();
       await redis.del(universeFlagKey(universeName, featureKey));
       this.logger.log(`Removed flag universe.${universeName}.${featureKey} from Redis`);
     } catch (error) {
@@ -1277,7 +1277,7 @@ export class UniverseManagementService implements OnApplicationBootstrap {
     const redis = this.getFlagRedis();
     if (redis) {
       try {
-        await this.ensureFlagRedisConnected(redis);
+        await this.ensureFlagRedisConnected();
         const raw = await redis.get(universeFlagKey(universeName, featureKey));
         if (raw) {
           const flag = JSON.parse(raw) as { enabled?: boolean };

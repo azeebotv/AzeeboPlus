@@ -206,8 +206,8 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     echo "==> [T3] Building admin and creator apps..." && \
     pnpm --filter @azeebo/admin run build && \
     pnpm --filter @azeebo/creator run build && \
-    (test -d apps/admin/src/generated/prisma && mkdir -p apps/admin/dist/generated && cp -r apps/admin/src/generated/prisma apps/admin/dist/generated/prisma) || true && \
-    (test -d apps/creator/src/generated/prisma && mkdir -p apps/creator/dist/generated && cp -r apps/creator/src/generated/prisma apps/creator/dist/generated/prisma) || true && \
+    { (test -d apps/admin/src/generated/prisma && mkdir -p apps/admin/dist/generated && cp -r apps/admin/src/generated/prisma apps/admin/dist/generated/prisma) || true; } && \
+    { (test -d apps/creator/src/generated/prisma && mkdir -p apps/creator/dist/generated && cp -r apps/creator/src/generated/prisma apps/creator/dist/generated/prisma) || true; } && \
     echo "==> [T3] Complete"
 
 # ---- T4: Engagement services ----
@@ -421,7 +421,7 @@ RUN corepack enable && corepack prepare pnpm@10.33.2 --activate && \
     && sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen \
     && locale-gen en_US.UTF-8 \
     && useradd -r -s /bin/false pgbouncer || true \
-    && useradd -r -s /bin/false -u 65532 nodejs || true \
+    && useradd -r -s /bin/false -u 65532 nodejs 2>/dev/null || true \
     && mkdir -p /var/lib/redis /var/run/pgbouncer /var/log/supervisor /var/log/postgresql \
     && chown -R redis:redis /var/lib/redis \
     && chown -R pgbouncer:pgbouncer /var/run/pgbouncer \
