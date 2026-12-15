@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "name": "creator-vite-overview",
+      "url": "http://localhost:5174/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:5174/overview",
+      "httpStatus": 200,
+      "title": "Azeebo+ Creator Portal",
+      "bodySample": "",
+      "textLength": 0,
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:5174/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:5174/api/v1/auth/me?_t=1797333982353"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:5174/api/v1/auth/me?_t=1797333982356"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "screenshot": "probe2-creator-vite-overview.png"
+    },
+    {
+      "name": "creator-vite-upload",
+      "url": "http://localhost:5174/upload",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:5174/upload",
+      "httpStatus": 200,
+      "title": "Azeebo+ Creator Portal",
+      "bodySample": "",
+      "textLength": 0,
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:5174/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:5174/api/v1/auth/me?_t=1797333991294"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:5174/api/v1/auth/me?_t=1797333991297"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "screenshot": "probe2-creator-vite-upload.png"
+    }
+  ]
+}

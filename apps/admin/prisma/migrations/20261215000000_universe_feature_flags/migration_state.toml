@@ -1,0 +1,6 @@
+version = "6.19.3"
+sha512 = "placeholder_sha512_for_new_migration"
+
+[[migrations]]
+id = "20261215000000"
+name = "universe_feature_flags"

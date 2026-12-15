@@ -1,0 +1,351 @@
+{
+  "checks": [
+    {
+      "name": "admin-built-users-admin",
+      "url": "http://localhost:4016/users",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:4016/users",
+      "httpStatus": 200,
+      "title": "Azeebo+ Admin",
+      "bodySample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series Sports Hub Comedy Hub Games & Esports music Music Universe Lifestyle Guides Live Events Agbala FINANCE & MONETIZATION 8 Financial Overview Wallets Payment Gateways Subscriptions Bundle Passes Merchandise & Store Tipping Borrow Partners COMMUNITY & ENGAGEMENT 7 Users Directory Engagement Rewards & Badges Referral Program Notifications Announcements Support Tickets PLATFORM & OPERATIONS 9 Service Health Ops Health Rat",
+      "textLength": 1895,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "inputs": [
+        {
+          "type": "text",
+          "name": "",
+          "placeholder": "Quick navigate..."
+        },
+        {
+          "type": "text",
+          "name": "",
+          "placeholder": "Search users..."
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        }
+      ],
+      "buttons": [
+        "CONSOLE",
+        "Logout",
+        "OVERVIEW & ANALYTICS 4",
+        "Dashboard",
+        "Reports",
+        "Performance",
+        "Search Analytics",
+        "CONTENT & UNIVERSES 17",
+        "Content Library",
+        "Movies",
+        "Review Queue",
+        "ACDP Validation",
+        "Challenge Entries",
+        "Moderation",
+        "Universes",
+        "Creators",
+        "Reality Shows",
+        "Vertical Series",
+        "Sports Hub",
+        "Comedy Hub"
+      ],
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "screenshot": "probe-admin-built-users-admin.png"
+    },
+    {
+      "name": "admin-built-overview-admin",
+      "url": "http://localhost:4016/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:4016/",
+      "httpStatus": 200,
+      "title": "Azeebo+ Admin",
+      "bodySample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series Sports Hub Comedy Hub Games & Esports music Music Universe Lifestyle Guides Live Events Agbala FINANCE & MONETIZATION 8 Financial Overview Wallets Payment Gateways Subscriptions Bundle Passes Merchandise & Store Tipping Borrow Partners COMMUNITY & ENGAGEMENT 7 Users Directory Engagement Rewards & Badges Referral Program Notifications Announcements Support Tickets PLATFORM & OPERATIONS 9 Service Health Ops Health Rat",
+      "textLength": 1528,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "inputs": [
+        {
+          "type": "text",
+          "name": "",
+          "placeholder": "Quick navigate..."
+        }
+      ],
+      "buttons": [
+        "CONSOLE",
+        "Logout",
+        "OVERVIEW & ANALYTICS 4",
+        "Dashboard",
+        "Reports",
+        "Performance",
+        "Search Analytics",
+        "CONTENT & UNIVERSES 17",
+        "Content Library",
+        "Movies",
+        "Review Queue",
+        "ACDP Validation",
+        "Challenge Entries",
+        "Moderation",
+        "Universes",
+        "Creators",
+        "Reality Shows",
+        "Vertical Series",
+        "Sports Hub",
+        "Comedy Hub"
+      ],
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "screenshot": "probe-admin-built-overview-admin.png"
+    },
+    {
+      "name": "creator-built-overview",
+      "url": "http://localhost:4014/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:4014/overview",
+      "httpStatus": 404,
+      "title": "",
+      "bodySample": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /overview\",\"instance\":\"/overview\",\"code\":\"Not Found\",\"message\":\"Cannot GET /overview\",\"error\":\"Not Found\",\"statusCode\":404,\"timestamp\":\"2026-12-15T11:12:48.072Z\",\"path\":\"/overview\"}",
+      "textLength": 301,
+      "httpErrors": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "http://localhost:4014/overview"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "screenshot": "probe-creator-built-overview.png"
+    },
+    {
+      "name": "creator-built-upload",
+      "url": "http://localhost:4014/upload",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:4014/upload",
+      "httpStatus": 404,
+      "title": "",
+      "bodySample": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /upload\",\"instance\":\"/upload\",\"code\":\"Not Found\",\"message\":\"Cannot GET /upload\",\"error\":\"Not Found\",\"statusCode\":404,\"timestamp\":\"2026-12-15T11:13:06.423Z\",\"path\":\"/upload\"}",
+      "textLength": 293,
+      "httpErrors": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "http://localhost:4014/upload"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "screenshot": "probe-creator-built-upload.png"
+    },
+    {
+      "name": "creator-built-earnings",
+      "url": "http://localhost:4014/earnings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:4014/earnings",
+      "httpStatus": 404,
+      "title": "",
+      "bodySample": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /earnings\",\"instance\":\"/earnings\",\"code\":\"Not Found\",\"message\":\"Cannot GET /earnings\",\"error\":\"Not Found\",\"statusCode\":404,\"timestamp\":\"2026-12-15T11:13:14.264Z\",\"path\":\"/earnings\"}",
+      "textLength": 301,
+      "httpErrors": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "http://localhost:4014/earnings"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "screenshot": "probe-creator-built-earnings.png"
+    },
+    {
+      "name": "creator-built-as-user",
+      "url": "http://localhost:4014/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:4014/login?next=%2F",
+      "httpStatus": 200,
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2F",
+      "bodySample": "",
+      "textLength": 0,
+      "httpErrors": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797333209557"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": null,
+      "docWidth": null,
+      "winWidth": null,
+      "screenshot": "probe-creator-built-as-user.png",
+      "error": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+    },
+    {
+      "name": "creator-vite-overview",
+      "url": "http://localhost:5174/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": "http://localhost:5174/overview",
+      "httpStatus": null,
+      "title": "",
+      "bodySample": "",
+      "textLength": 0,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": null,
+      "docWidth": null,
+      "winWidth": null,
+      "screenshot": "probe-creator-vite-overview.png",
+      "error": "page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:5174/overview\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "creator-vite-upload",
+      "url": "http://localhost:5174/upload",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "finalUrl": null,
+      "httpStatus": null,
+      "title": "",
+      "bodySample": "",
+      "textLength": 0,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "inputs": [],
+      "buttons": [],
+      "overflowX": null,
+      "docWidth": null,
+      "winWidth": null,
+      "screenshot": null,
+      "error": "page.goto: Target page, context or browser has been closed\nCall log:\n  - navigating to \"http://localhost:5174/upload\", waiting until \"domcontentloaded\"\n"
+    }
+  ],
+  "responsive": []
+}

@@ -1,0 +1,1840 @@
+{
+  "meta": {
+    "startedAt": "2026-12-15T10:03:17.376Z",
+    "base": {
+      "web": "http://localhost:4000",
+      "admin": "http://localhost:5173",
+      "creator": "http://localhost:5174"
+    },
+    "updatedAt": "2026-12-15T10:23:36.714Z"
+  },
+  "routes": [
+    {
+      "phase": "admin-built",
+      "raw": "/users",
+      "url": "/users",
+      "fullUrl": "http://localhost:4016/users",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/users",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A29.020Z"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "3 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_users.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/overview",
+      "url": "/overview",
+      "fullUrl": "http://localhost:4016/overview",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/overview",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A29.137Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "blank body",
+      "screenshot": "screenshots/admin-built-_overview.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/",
+      "url": "/",
+      "fullUrl": "http://localhost:4016/",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A30.820Z"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "1 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/content",
+      "url": "/content",
+      "fullUrl": "http://localhost:4016/content",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/content",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "1 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_content.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/users/sample-user",
+      "url": "/users/sample-user",
+      "fullUrl": "http://localhost:4016/users/sample-user",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/users/sample-user",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/auth/me?_t=1797329969025"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A41.224Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "5 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_users_sample_user.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/movies",
+      "url": "/movies",
+      "fullUrl": "http://localhost:4016/movies",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/movies",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/auth/me?_t=1797329970821"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "2 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_movies.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/content/sample-content",
+      "url": "/content/sample-content",
+      "fullUrl": "http://localhost:4016/content/sample-content",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/content/sample-content",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A39.258Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A43.621Z"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "7 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_content_sample_content.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/content-review",
+      "url": "/content-review",
+      "fullUrl": "http://localhost:4016/content-review",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/content-review",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A45.487Z"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "3 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_content_review.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/acdp-validation",
+      "url": "/acdp-validation",
+      "fullUrl": "http://localhost:4016/acdp-validation",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/acdp-validation",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A41.476Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A46.299Z"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "4 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_acdp_validation.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/challenge-entries",
+      "url": "/challenge-entries",
+      "fullUrl": "http://localhost:4016/challenge-entries",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/challenge-entries",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A48.342Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "2 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_challenge_entries.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/moderation",
+      "url": "/moderation",
+      "fullUrl": "http://localhost:4016/moderation",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/moderation",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A49.832Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "4 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_moderation.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/creators",
+      "url": "/creators",
+      "fullUrl": "http://localhost:4016/creators",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/creators",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "3 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_creators.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/reality",
+      "url": "/reality",
+      "fullUrl": "http://localhost:4016/reality",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/reality",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A53.174Z"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "3 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_reality.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/vertical-series",
+      "url": "/vertical-series",
+      "fullUrl": "http://localhost:4016/vertical-series",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/vertical-series",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A53.310Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "2 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_vertical_series.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/sports",
+      "url": "/sports",
+      "fullUrl": "http://localhost:4016/sports",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/sports",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A50.685Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A54.499Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "7 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_sports.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/comedy",
+      "url": "/comedy",
+      "fullUrl": "http://localhost:4016/comedy",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/comedy",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A56.918Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "5 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_comedy.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/games",
+      "url": "/games",
+      "fullUrl": "http://localhost:4016/games",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/games",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A57.057Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "5 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_games.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/music",
+      "url": "/music",
+      "fullUrl": "http://localhost:4016/music",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/music",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A19%3A57.835Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "3 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_music.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/rewards",
+      "url": "/rewards",
+      "fullUrl": "http://localhost:4016/rewards",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/rewards",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A20%3A02.485Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "4 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_rewards.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/referrals",
+      "url": "/referrals",
+      "fullUrl": "http://localhost:4016/referrals",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/referrals",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A20%3A02.557Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "4 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_referrals.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/merchandise",
+      "url": "/merchandise",
+      "fullUrl": "http://localhost:4016/merchandise",
+      "expectedRedirect": false,
+      "httpStatus": 200,
+      "finalUrl": "/merchandise",
+      "finalOrigin": "http://localhost:4016",
+      "title": "Azeebo+ Admin",
+      "textLength": 0,
+      "textSample": "",
+      "heading": "",
+      "imgs": 0,
+      "brokenImgs": [],
+      "buttons": 0,
+      "inputs": 0,
+      "nextError": false,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T10%3A20%3A02.774Z"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "method": "GET",
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        }
+      ],
+      "requestFailures": [],
+      "hasIssue": true,
+      "issueSummary": "4 HTTP errors (401)",
+      "screenshot": "screenshots/admin-built-_merchandise.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/universes",
+      "url": "/universes",
+      "fullUrl": "http://localhost:4016/universes",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/universes\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_universes.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/wallets",
+      "url": "/wallets",
+      "fullUrl": "http://localhost:4016/wallets",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/wallets\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_wallets.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/financial",
+      "url": "/financial",
+      "fullUrl": "http://localhost:4016/financial",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/financial\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_financial.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/payment-gateways",
+      "url": "/payment-gateways",
+      "fullUrl": "http://localhost:4016/payment-gateways",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/payment-gateways\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_payment_gateways.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/engagement",
+      "url": "/engagement",
+      "fullUrl": "http://localhost:4016/engagement",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/engagement\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_engagement.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/search",
+      "url": "/search",
+      "fullUrl": "http://localhost:4016/search",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/search\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_search.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/notifications",
+      "url": "/notifications",
+      "fullUrl": "http://localhost:4016/notifications",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/notifications\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_notifications.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/announcements",
+      "url": "/announcements",
+      "fullUrl": "http://localhost:4016/announcements",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/announcements\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_announcements.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/audit-logs",
+      "url": "/audit-logs",
+      "fullUrl": "http://localhost:4016/audit-logs",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/audit-logs\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_audit_logs.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/reports/builder",
+      "url": "/reports/builder",
+      "fullUrl": "http://localhost:4016/reports/builder",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/reports/builder\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_reports_builder.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/reports",
+      "url": "/reports",
+      "fullUrl": "http://localhost:4016/reports",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/reports\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_reports.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/ops",
+      "url": "/ops",
+      "fullUrl": "http://localhost:4016/ops",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4016/ops\", waiting until \"domcontentloaded\"\n",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Timeout 30000ms exceeded.",
+      "screenshot": "screenshots/admin-built-ERR-_ops.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/settings",
+      "url": "/settings",
+      "fullUrl": "http://localhost:4016/settings",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_settings.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/subscriptions",
+      "url": "/subscriptions",
+      "fullUrl": "http://localhost:4016/subscriptions",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_subscriptions.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/subscriptions/plans/sample-plan",
+      "url": "/subscriptions/plans/sample-plan",
+      "fullUrl": "http://localhost:4016/subscriptions/plans/sample-plan",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_subscriptions_plans_sample_plan.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/feature-flags",
+      "url": "/feature-flags",
+      "fullUrl": "http://localhost:4016/feature-flags",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_feature_flags.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/feature-flags/global",
+      "url": "/feature-flags/global",
+      "fullUrl": "http://localhost:4016/feature-flags/global",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_feature_flags_global.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/agbala",
+      "url": "/agbala",
+      "fullUrl": "http://localhost:4016/agbala",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_agbala.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/agbala/storyworlds/sample-storyworld",
+      "url": "/agbala/storyworlds/sample-storyworld",
+      "fullUrl": "http://localhost:4016/agbala/storyworlds/sample-storyworld",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_agbala_storyworlds_sample_storyworld.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/live-events",
+      "url": "/live-events",
+      "fullUrl": "http://localhost:4016/live-events",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_live_events.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/bundle-passes",
+      "url": "/bundle-passes",
+      "fullUrl": "http://localhost:4016/bundle-passes",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_bundle_passes.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/partner-banks",
+      "url": "/partner-banks",
+      "fullUrl": "http://localhost:4016/partner-banks",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_partner_banks.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/tipping",
+      "url": "/tipping",
+      "fullUrl": "http://localhost:4016/tipping",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_tipping.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/agents",
+      "url": "/agents",
+      "fullUrl": "http://localhost:4016/agents",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_agents.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/cost-dashboard",
+      "url": "/cost-dashboard",
+      "fullUrl": "http://localhost:4016/cost-dashboard",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_cost_dashboard.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/task-router",
+      "url": "/task-router",
+      "fullUrl": "http://localhost:4016/task-router",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_task_router.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/risk-engine",
+      "url": "/risk-engine",
+      "fullUrl": "http://localhost:4016/risk-engine",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_risk_engine.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/capacity-ledger",
+      "url": "/capacity-ledger",
+      "fullUrl": "http://localhost:4016/capacity-ledger",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_capacity_ledger.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/system-health",
+      "url": "/system-health",
+      "fullUrl": "http://localhost:4016/system-health",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_system_health.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/service-health",
+      "url": "/service-health",
+      "fullUrl": "http://localhost:4016/service-health",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_service_health.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/performance",
+      "url": "/performance",
+      "fullUrl": "http://localhost:4016/performance",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_performance.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/rate-limits",
+      "url": "/rate-limits",
+      "fullUrl": "http://localhost:4016/rate-limits",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_rate_limits.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/automations",
+      "url": "/automations",
+      "fullUrl": "http://localhost:4016/automations",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_automations.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/support",
+      "url": "/support",
+      "fullUrl": "http://localhost:4016/support",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_support.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/dual-control",
+      "url": "/dual-control",
+      "fullUrl": "http://localhost:4016/dual-control",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_dual_control.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/talent-clearance",
+      "url": "/talent-clearance",
+      "fullUrl": "http://localhost:4016/talent-clearance",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_talent_clearance.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/lifestyle-guides",
+      "url": "/lifestyle-guides",
+      "fullUrl": "http://localhost:4016/lifestyle-guides",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_lifestyle_guides.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/menus",
+      "url": "/menus",
+      "fullUrl": "http://localhost:4016/menus",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_menus.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/login",
+      "url": "/login",
+      "fullUrl": "http://localhost:4016/login",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_login.png"
+    },
+    {
+      "phase": "admin-built",
+      "raw": "/does-not-exist-qa",
+      "url": "/does-not-exist-qa",
+      "fullUrl": "http://localhost:4016/does-not-exist-qa",
+      "expectedRedirect": false,
+      "navigationError": "page.goto: Target page, context or browser has been closed",
+      "hasIssue": true,
+      "issueSummary": "navigation failed: page.goto: Target page, context or browser has been closed",
+      "screenshot": "screenshots/admin-built-ERR-_does_not_exist_qa.png"
+    }
+  ],
+  "auth": [
+    {
+      "role": "user",
+      "email": "user1@azeeboplus.com",
+      "steps": [
+        "attempt 1: open /auth/login",
+        "no navigation; loginStatus=503; body=Skip to main content Explore Nigerian Entertainment Like Never Before Movies. Series. Live sport. Music. All in one place. Welcome Back Log in to continue your journey on Azeebo+ Service temporarily unavailable. Please t",
+        "UI login failed after retries; fetching tokens directly from auth-service (test harness fallback, real credentials)",
+        "set-cookie status 200"
+      ],
+      "pass": true,
+      "mode": "direct-api-fallback",
+      "loginStatus": 200,
+      "loginMs": 15474,
+      "cookiesSet": "access_token,refresh_token,azeebo_web_auth,auth",
+      "finalUrl": "/home"
+    },
+    {
+      "role": "moderator",
+      "email": "moderator@azeeboplus.com",
+      "steps": [
+        "UI login failed after retries; fetching tokens directly from auth-service (test harness fallback, real credentials)",
+        "set-cookie status 200"
+      ],
+      "pass": true,
+      "mode": "direct-api-fallback",
+      "loginStatus": 200,
+      "loginMs": null,
+      "cookiesSet": "access_token,refresh_token,azeebo_web_auth,auth",
+      "finalUrl": "/home"
+    }
+  ],
+  "workflows": [],
+  "screenshots": [],
+  "console": {
+    "admin-built|error|Failed to load resource: the server responded with a status of 401 (Unauthorized)": 83
+  },
+  "pages": {},
+  "interactions": [
+    {
+      "name": "login_invalid_credentials",
+      "steps": [
+        "loaded /auth/login",
+        "password toggle password -> text",
+        "submit invalid; status=503; url=/auth/login; errorShown=false"
+      ],
+      "pass": false,
+      "passwordToggle": {
+        "before": "password",
+        "after": "text",
+        "controlFound": true
+      },
+      "httpStatus": 503,
+      "url": "/auth/login",
+      "errorShown": false,
+      "bodySample": "Skip to main content Explore Nigerian Entertainment Like Never Before Movies. Series. Live sport. Music. All in one place. Welcome Back Log in to continue your journey on Azeebo+ Service temporarily unavailable. Please try again later. Email or phone number Password Forgot password? Log in or Don't "
+    },
+    {
+      "name": "protected_routes_anonymous",
+      "results": [
+        {
+          "role": "anonymous",
+          "path": "/wallet",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fwallet",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/settings",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fsettings",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/library",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Flibrary",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/messages",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fmessages",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/notifications",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fnotifications",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/rewards",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Frewards",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/subscription",
+          "pass": false,
+          "finalUrl": "http://localhost:4000/subscription",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/referral",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Freferral",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/downloads",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fdownloads",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/borrow/account",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fborrow%2Faccount",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/content",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fcontent",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/payment",
+          "pass": true,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=%2Fpayment",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/admin",
+          "pass": true,
+          "finalUrl": "http://localhost:5173/login?next=%2F",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/admin/users",
+          "pass": true,
+          "finalUrl": "http://localhost:5173/login?next=%2Fusers",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/creator",
+          "pass": false,
+          "finalUrl": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2F",
+          "screenshot": null
+        },
+        {
+          "role": "anonymous",
+          "path": "/creator/upload",
+          "pass": false,
+          "finalUrl": "http://localhost:4014/upload",
+          "screenshot": null
+        }
+      ]
+    },
+    {
+      "name": "auth_page_/auth/register",
+      "path": "/auth/register",
+      "pass": true,
+      "finalUrl": "/auth/register",
+      "title": "Azeebo+ - Premium Content Streaming",
+      "body": "Skip to main content Empowering Nigeria's Creative Renaissance Create, publish and get paid — from anywhere in Nigeria. Create Your Azeebo+ Account STEP 1: YOUR DETAILS FULL NAME EMAIL ADDRESS PASSWORD I agree to the terms of services and privacy pol",
+      "inputs": 4,
+      "buttons": 2
+    },
+    {
+      "name": "auth_page_/auth/forgot-password",
+      "path": "/auth/forgot-password",
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/forgot-password\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "auth_page_/auth/otp-verification",
+      "path": "/auth/otp-verification",
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/otp-verification\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "auth_page_/auth/reset-password?token=sample-token&email=user1%40azeeboplus.com",
+      "path": "/auth/reset-password?token=sample-token&email=user1%40azeeboplus.com",
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/reset-password?token=sample-token&email=user1%40azeeboplu"
+    },
+    {
+      "name": "auth_page_/auth/role-selection",
+      "path": "/auth/role-selection",
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/role-selection\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "auth_page_/auth/profile-setup",
+      "path": "/auth/profile-setup",
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/profile-setup\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "auth_page_/auth/expired-session",
+      "path": "/auth/expired-session",
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/expired-session\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "auth_page_/expired-session",
+      "path": "/expired-session",
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/expired-session\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "register_new_user",
+      "steps": [],
+      "pass": false,
+      "email": "qa.audit.1797329593035@azeebo.test",
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/register\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "name": "forgot_password",
+      "steps": [],
+      "pass": false,
+      "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:4000/auth/forgot-password\", waiting until \"domcontentloaded\"\n"
+    }
+  ]
+}

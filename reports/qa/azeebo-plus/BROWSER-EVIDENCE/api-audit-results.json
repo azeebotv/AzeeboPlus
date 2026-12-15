@@ -1,0 +1,965 @@
+{
+  "startedAt": "2026-12-15T12:58:58.731Z",
+  "health": [
+    {
+      "service": "auth-service",
+      "port": 3000,
+      "status": 200,
+      "ms": 15,
+      "body": "[object Object]"
+    },
+    {
+      "service": "user-service",
+      "port": 3001,
+      "status": 200,
+      "ms": 92,
+      "body": "[object Object]"
+    },
+    {
+      "service": "wallet-service",
+      "port": 3002,
+      "status": 200,
+      "ms": 87,
+      "body": "[object Object]"
+    },
+    {
+      "service": "payment-service",
+      "port": 3003,
+      "status": 200,
+      "ms": 2044,
+      "body": "[object Object]"
+    },
+    {
+      "service": "content-service",
+      "port": 3004,
+      "status": 200,
+      "ms": 73,
+      "body": "[object Object]"
+    },
+    {
+      "service": "search-service",
+      "port": 3005,
+      "status": 200,
+      "ms": 64,
+      "body": "[object Object]"
+    },
+    {
+      "service": "notification-service",
+      "port": 3006,
+      "status": 200,
+      "ms": 65,
+      "body": "[object Object]"
+    },
+    {
+      "service": "reward-service",
+      "port": 3007,
+      "status": 200,
+      "ms": 57,
+      "body": "[object Object]"
+    },
+    {
+      "service": "analytics-service",
+      "port": 3008,
+      "status": 200,
+      "ms": 55,
+      "body": "[object Object]"
+    },
+    {
+      "service": "recommendation-service",
+      "port": 3009,
+      "status": 200,
+      "ms": 106,
+      "body": "[object Object]"
+    },
+    {
+      "service": "reality-service",
+      "port": 3010,
+      "status": 200,
+      "ms": 122,
+      "body": "[object Object]"
+    },
+    {
+      "service": "movie-service",
+      "port": 3011,
+      "status": 200,
+      "ms": 120,
+      "body": "[object Object]"
+    },
+    {
+      "service": "comedy-service",
+      "port": 3012,
+      "status": 200,
+      "ms": 137,
+      "body": "[object Object]"
+    },
+    {
+      "service": "games-service",
+      "port": 3014,
+      "status": 200,
+      "ms": 132,
+      "body": "[object Object]"
+    },
+    {
+      "service": "queue-service",
+      "port": 3015,
+      "status": 200,
+      "ms": 95,
+      "body": "[object Object]"
+    },
+    {
+      "service": "lifestyle-service",
+      "port": 3016,
+      "status": 200,
+      "ms": 141,
+      "body": "[object Object]"
+    },
+    {
+      "service": "vertical-service",
+      "port": 3017,
+      "status": 200,
+      "ms": 136,
+      "body": "[object Object]"
+    },
+    {
+      "service": "creator-service",
+      "port": 3018,
+      "status": 200,
+      "ms": 159,
+      "body": "[object Object]"
+    },
+    {
+      "service": "media-service",
+      "port": 3019,
+      "status": 503,
+      "ms": 211,
+      "body": "[object Object]"
+    },
+    {
+      "service": "knowledge-service",
+      "port": 3020,
+      "status": 200,
+      "ms": 23,
+      "body": "[object Object]"
+    },
+    {
+      "service": "sports-service",
+      "port": 3021,
+      "status": 200,
+      "ms": 104,
+      "body": "[object Object]"
+    },
+    {
+      "service": "moderation-service",
+      "port": 3022,
+      "status": 200,
+      "ms": 84,
+      "body": "[object Object]"
+    },
+    {
+      "service": "engagement-service",
+      "port": 3023,
+      "status": 200,
+      "ms": 74,
+      "body": "[object Object]"
+    },
+    {
+      "service": "messaging-service",
+      "port": 3024,
+      "status": 200,
+      "ms": 77,
+      "body": "[object Object]"
+    },
+    {
+      "service": "referral-service",
+      "port": 3025,
+      "status": 200,
+      "ms": 83,
+      "body": "[object Object]"
+    },
+    {
+      "service": "subscription-service",
+      "port": 3026,
+      "status": 200,
+      "ms": 78,
+      "body": "[object Object]"
+    },
+    {
+      "service": "live-event-service",
+      "port": 3027,
+      "status": 200,
+      "ms": 150,
+      "body": "[object Object]"
+    },
+    {
+      "service": "support-service",
+      "port": 3028,
+      "status": 200,
+      "ms": 147,
+      "body": "[object Object]"
+    },
+    {
+      "service": "api-gateway",
+      "port": 3013,
+      "status": 200,
+      "ms": 31,
+      "body": "{\"success\":true,\"data\":{\"status\":\"ok\",\"info\":{\"apiGateway\":{\"status\":\"up\",\"timestamp\":\"2026-12-15T12:59:14.721Z\",\"commitSha\":\"dev\"}},\"error\":{},\"details\":{\"apiGateway\":{\"status\":\"up\",\"timestamp\":\"2026-12-15T12:59:14.721Z\",\"commitSha\":\"dev\"}}}}"
+    }
+  ],
+  "auth": [
+    {
+      "test": "direct-login:admin@azeeboplus.com",
+      "status": 200,
+      "ms": 2490,
+      "role": "admin",
+      "error": null,
+      "gotToken": true
+    },
+    {
+      "test": "direct-login:moderator@azeeboplus.com",
+      "status": 200,
+      "ms": 1828,
+      "role": "moderator",
+      "error": null,
+      "gotToken": true
+    },
+    {
+      "test": "direct-login:creator1@azeeboplus.com",
+      "status": 200,
+      "ms": 1488,
+      "role": "creator",
+      "error": null,
+      "gotToken": true
+    },
+    {
+      "test": "direct-login:user1@azeeboplus.com",
+      "status": 200,
+      "ms": 1688,
+      "role": "user",
+      "error": null,
+      "gotToken": true
+    },
+    {
+      "test": "direct-login:banned@azeeboplus.com",
+      "status": 200,
+      "ms": 1745,
+      "role": "user",
+      "error": null,
+      "gotToken": true
+    },
+    {
+      "test": "direct-login:unverified@azeeboplus.com",
+      "status": 200,
+      "ms": 1975,
+      "role": "user",
+      "error": null,
+      "gotToken": true
+    },
+    {
+      "test": "gateway-login-valid",
+      "status": 200,
+      "ms": 2911,
+      "gotToken": true
+    },
+    {
+      "test": "gateway-login-invalid",
+      "status": 401,
+      "ms": 889,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Invalid email or password\",\"instance\":\"/v1/auth/login\",\"code\":\"Unauthorized\",\"message\":\""
+    },
+    {
+      "test": "gateway-me-anonymous",
+      "status": 401,
+      "ms": 14,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Missing or invalid Authorization header\",\"instance\":\"/api/v1/auth/me\",\"code\":\"Unauthoriz"
+    },
+    {
+      "test": "gateway-me-admin",
+      "status": 200,
+      "ms": 45,
+      "body": "{\"success\":true,\"data\":{\"id\":\"a0000001-0000-0000-0000-000000000001\",\"email\":\"admin@azeeboplus.com\",\"role\":\"admin\"}}"
+    },
+    {
+      "test": "gateway-me-invalid-token",
+      "status": 401,
+      "ms": 13,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Invalid or expired token\",\"instance\":\"/api/v1/auth/me\",\"code\":\"Unauthorized\",\"message\":\""
+    },
+    {
+      "test": "direct-me-user",
+      "status": 200,
+      "ms": 10,
+      "body": "{\"success\":true,\"data\":{\"id\":\"a0000001-0000-0000-0000-000000000006\",\"email\":\"user1@azeeboplus.com\",\"role\":\"user\"}}"
+    },
+    {
+      "test": "refresh-no-token",
+      "status": 401,
+      "ms": 15,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Invalid refresh token\",\"instance\":\"/v1/auth/refresh\",\"code\":\"Unauthorized\",\"message\":\"In"
+    }
+  ],
+  "gateway": [
+    {
+      "path": "/api/v1/public/settings",
+      "anon": {
+        "status": 200,
+        "ms": 173,
+        "snippet": "{\"success\":true,\"data\":{}}"
+      },
+      "user": {
+        "status": 200,
+        "ms": 28,
+        "snippet": "{\"success\":true,\"data\":{}}"
+      }
+    },
+    {
+      "path": "/api/v1/content/home",
+      "anon": {
+        "status": 200,
+        "ms": 163,
+        "snippet": "{\"success\":true,\"data\":{\"trending\":[{\"id\":\"cnt00001-0000-0000-0000-000000000029\",\"title\":\"Burna Boy: Live in Concert Lagos 2025\",\"descriptio"
+      },
+      "user": {
+        "status": 200,
+        "ms": 33,
+        "snippet": "{\"success\":true,\"data\":{\"trending\":[{\"id\":\"cnt00001-0000-0000-0000-000000000029\",\"title\":\"Burna Boy: Live in Concert Lagos 2025\",\"descriptio"
+      }
+    },
+    {
+      "path": "/api/v1/content/categories",
+      "anon": {
+        "status": 200,
+        "ms": 27,
+        "snippet": "{\"success\":true,\"data\":[{\"id\":\"cat00001-0000-0000-0000-000000000001\",\"name\":\"Trending Now\",\"slug\":\"trending-now\",\"description\":\"Currently po"
+      },
+      "user": {
+        "status": 200,
+        "ms": 21,
+        "snippet": "{\"success\":true,\"data\":[{\"id\":\"cat00001-0000-0000-0000-000000000001\",\"name\":\"Trending Now\",\"slug\":\"trending-now\",\"description\":\"Currently po"
+      }
+    },
+    {
+      "path": "/api/v1/content",
+      "anon": {
+        "status": 401,
+        "ms": 5,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 64,
+        "snippet": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"cnt00001-0000-0000-0000-000000000001\",\"title\":\"BBNaija Season 10: Day 45 Highlights\",\"description\":\""
+      }
+    },
+    {
+      "path": "/api/v1/search?q=love",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 435,
+        "snippet": "{\"success\":true,\"data\":{\"query\":\"love\",\"results\":{\"content\":[],\"creators\":[],\"universes\":[]},\"total\":0,\"pagination\":{\"page\":1,\"limit\":20,\"to"
+      }
+    },
+    {
+      "path": "/api/v1/reality/shows",
+      "anon": {
+        "status": 200,
+        "ms": 258,
+        "snippet": "{\"success\":true,\"data\":{\"shows\":[]}}"
+      },
+      "user": {
+        "status": 200,
+        "ms": 51,
+        "snippet": "{\"success\":true,\"data\":{\"shows\":[]}}"
+      }
+    },
+    {
+      "path": "/api/v1/movies",
+      "anon": {
+        "status": 200,
+        "ms": 215,
+        "snippet": "{\"success\":true,\"data\":[]}"
+      },
+      "user": {
+        "status": 200,
+        "ms": 37,
+        "snippet": "{\"success\":true,\"data\":[]}"
+      }
+    },
+    {
+      "path": "/api/v1/comedy",
+      "anon": {
+        "status": 401,
+        "ms": 9,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 234,
+        "snippet": "{\"success\":false,\"error\":{\"code\":\"FEED_ERROR\",\"message\":\"\\nInvalid `this.prisma.comedyClip.findMany()` invocation in\\n/Users/deprof/www/azee"
+      }
+    },
+    {
+      "path": "/api/v1/games",
+      "anon": {
+        "status": 401,
+        "ms": 42,
+        "snippet": "Authentication required. No user identity found in request."
+      },
+      "user": {
+        "status": 200,
+        "ms": 204,
+        "snippet": "{\"success\":true,\"data\":{\"items\":[],\"total\":0,\"page\":1,\"limit\":20,\"totalPages\":0}}"
+      }
+    },
+    {
+      "path": "/api/v1/sports",
+      "anon": {
+        "status": 401,
+        "ms": 3,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 5,
+        "snippet": "Endpoint not found"
+      }
+    },
+    {
+      "path": "/api/v1/lifestyle",
+      "anon": {
+        "status": 401,
+        "ms": 3,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 8,
+        "snippet": "Endpoint not found"
+      }
+    },
+    {
+      "path": "/api/v1/vertical",
+      "anon": {
+        "status": 401,
+        "ms": 5,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 20,
+        "snippet": "Endpoint not found"
+      }
+    },
+    {
+      "path": "/api/v1/live-events",
+      "anon": {
+        "status": 200,
+        "ms": 264,
+        "snippet": "{\"success\":true,\"data\":{\"items\":[],\"total\":0,\"page\":1,\"limit\":20,\"totalPages\":0}}"
+      },
+      "user": {
+        "status": 200,
+        "ms": 35,
+        "snippet": "{\"success\":true,\"data\":{\"items\":[],\"total\":0,\"page\":1,\"limit\":20,\"totalPages\":0}}"
+      }
+    },
+    {
+      "path": "/api/v1/creators",
+      "anon": {
+        "status": 401,
+        "ms": 8,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 6,
+        "snippet": "Endpoint not found"
+      }
+    },
+    {
+      "path": "/api/v1/recommendations",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 9,
+        "snippet": "Service not found"
+      }
+    },
+    {
+      "path": "/api/v1/bundles",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 8,
+        "snippet": "Service not found"
+      }
+    },
+    {
+      "path": "/api/v1/user/profile",
+      "anon": {
+        "status": 401,
+        "ms": 3,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 6,
+        "snippet": "Service not found"
+      }
+    },
+    {
+      "path": "/api/v1/users/me",
+      "anon": {
+        "status": 401,
+        "ms": 9,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 165,
+        "snippet": "{\"success\":true,\"data\":{\"id\":\"a0000001-0000-0000-0000-000000000006\",\"email\":\"us****om\",\"displayName\":\"user1\",\"avatar\":null,\"role\":\"user\",\"cr"
+      }
+    },
+    {
+      "path": "/api/v1/wallet/balance",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 190,
+        "snippet": "{\"success\":true,\"data\":{\"balance\":5000,\"bonusBalance\":0,\"promoBalance\":0,\"totalBalance\":\"5000.00\",\"currency\":\"NGN\"}}"
+      }
+    },
+    {
+      "path": "/api/v1/wallet",
+      "anon": {
+        "status": 401,
+        "ms": 6,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 20,
+        "snippet": "{\"success\":true,\"data\":{\"balance\":5000,\"bonusBalance\":0,\"promoBalance\":0,\"totalBalance\":\"5000.00\",\"currency\":\"NGN\"}}"
+      }
+    },
+    {
+      "path": "/api/v1/notifications",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 135,
+        "snippet": "{\"success\":true,\"data\":{\"notifications\":[],\"unreadCount\":0,\"pagination\":{\"total\":0,\"page\":1,\"limit\":20,\"totalPages\":0,\"hasNextPage\":false,\"h"
+      }
+    },
+    {
+      "path": "/api/v1/rewards",
+      "anon": {
+        "status": 401,
+        "ms": 6,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 194,
+        "snippet": "{\"success\":true,\"data\":{\"rewardAccount\":{\"id\":\"2dd9b571-68c5-4246-974c-e841c79695cc\",\"userId\":\"a0000001-0000-0000-0000-000000000006\",\"points"
+      }
+    },
+    {
+      "path": "/api/v1/subscriptions",
+      "anon": {
+        "status": 401,
+        "ms": 5,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 5,
+        "snippet": "Service not found"
+      }
+    },
+    {
+      "path": "/api/v1/messages",
+      "anon": {
+        "status": 401,
+        "ms": 3,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 3,
+        "snippet": "Service not found"
+      }
+    },
+    {
+      "path": "/api/v1/referrals",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 146,
+        "snippet": "{\"success\":true,\"data\":{\"referrals\":[],\"pagination\":{\"page\":1,\"limit\":20,\"total\":0,\"totalPages\":0}}}"
+      }
+    },
+    {
+      "path": "/api/v1/analytics/kpis",
+      "anon": {
+        "status": 401,
+        "ms": 11,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 200,
+        "ms": 228,
+        "snippet": "{\"success\":true,\"data\":{\"totalEvents\":3,\"uniqueUsers\":3,\"totalSessions\":0,\"avgEventsPerUser\":1,\"topEvents\":[{\"event\":\"content_view\",\"count\":"
+      }
+    },
+    {
+      "path": "/api/v1/support/tickets",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 403,
+        "ms": 35,
+        "snippet": "Insufficient permissions"
+      }
+    },
+    {
+      "path": "/api/v1/moderation/queue",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 403,
+        "ms": 59,
+        "snippet": "Insufficient permissions"
+      }
+    },
+    {
+      "path": "/api/v1/knowledge/events",
+      "anon": {
+        "status": 401,
+        "ms": 4,
+        "snippet": "Missing or invalid Authorization header"
+      },
+      "user": {
+        "status": 404,
+        "ms": 5,
+        "snippet": "Endpoint not found"
+      }
+    }
+  ],
+  "admin": [
+    {
+      "path": "/api/v1/auth/me",
+      "anon": 401,
+      "admin": 200,
+      "user": 200,
+      "creator": 200,
+      "adminMs": 26,
+      "adminSnippet": "{\"success\":true,\"data\":{\"id\":\"a0000001-0000-0000-0000-000000000001\",\"email\":\"admin@azeeboplus.com\",\"role\":\"admin\"}}"
+    },
+    {
+      "path": "/api/v1/admin/dashboard",
+      "anon": 404,
+      "admin": 404,
+      "user": 404,
+      "creator": 404,
+      "adminMs": 8,
+      "adminSnippet": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /api/v1/admin/dashbo"
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 191,
+      "adminSnippet": "{\"success\":true,\"data\":{\"users\":[{\"id\":\"707cc6cf-cec8-4f86-aa9e-043c583801d1\",\"email\":\"testuser+aaz123@test.com\",\"name\":\"Test User\",\"display"
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 39,
+      "adminSnippet": "{\"success\":true,\"data\":{\"logs\":[{\"id\":\"8a298503-95a7-466c-a88c-b4d4159ac922\",\"actorId\":\"system\",\"actorType\":\"system\",\"action\":\"feature_flag."
+    },
+    {
+      "path": "/api/v1/admin/feature-flags",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 11,
+      "adminSnippet": "{\"success\":true,\"data\":[{\"key\":\"admin_bulk_actions\",\"enabled\":false,\"description\":\"Default flag\"},{\"key\":\"admin_feature_flag_editor_v2\",\"ena"
+    },
+    {
+      "path": "/api/v1/admin/universes/feature-flags",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 9,
+      "adminSnippet": "{\"success\":true,\"data\":[]}"
+    },
+    {
+      "path": "/api/v1/admin/feature-flags/stale/metrics",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 5,
+      "adminSnippet": "{\"success\":true,\"data\":{\"available\":false,\"fetchedAt\":null,\"staleRunning\":{},\"autoDisabled\":{}}}"
+    },
+    {
+      "path": "/api/v1/admin/content",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 14,
+      "adminSnippet": "{\"success\":true,\"data\":{\"items\":[],\"total\":0,\"page\":1,\"limit\":20,\"totalPages\":0,\"hasNext\":false,\"hasPrev\":false}}"
+    },
+    {
+      "path": "/api/v1/admin/settings",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 13,
+      "adminSnippet": "{\"success\":true,\"data\":[]}"
+    },
+    {
+      "path": "/api/v1/admin/ops",
+      "anon": 404,
+      "admin": 404,
+      "user": 404,
+      "creator": 404,
+      "adminMs": 4,
+      "adminSnippet": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /api/v1/admin/ops\",\""
+    },
+    {
+      "path": "/api/v1/admin/subscriptions",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 158,
+      "adminSnippet": "{\"success\":true,\"data\":{\"items\":[],\"total\":0,\"page\":1,\"limit\":15,\"totalPages\":1}}"
+    },
+    {
+      "path": "/api/v1/admin/wallets",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 11,
+      "adminSnippet": "{\"success\":true,\"data\":{\"items\":[],\"total\":0,\"page\":1,\"limit\":20,\"hasMore\":false}}"
+    },
+    {
+      "path": "/api/v1/admin/moderation",
+      "anon": 404,
+      "admin": 404,
+      "user": 404,
+      "creator": 404,
+      "adminMs": 8,
+      "adminSnippet": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /api/v1/admin/modera"
+    },
+    {
+      "path": "/api/v1/admin/payment-gateways",
+      "anon": 401,
+      "admin": 200,
+      "user": 403,
+      "creator": 403,
+      "adminMs": 21,
+      "adminSnippet": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"paystack\",\"provider\":\"paystack\",\"name\":\"Paystack\",\"type\":\"card\",\"enabled\":true,\"mode\":\"live\",\"config"
+    }
+  ],
+  "creator": [
+    {
+      "path": "/api/v1/creator/flags",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 254,
+      "creatorSnippet": "{\"success\":true,\"data\":[{\"key\":\"universe.sports.enabled\",\"enabled\":true,\"lastToggledBy\":\"admin\"},{\"key\":\"universe.music.enabled\",\"enabled\":t"
+    },
+    {
+      "path": "/api/v1/creator/profile",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 199,
+      "creatorSnippet": "{\"success\":true,\"data\":{\"id\":\"cp000000-0000-0000-0000-000000000001\",\"userId\":\"a0000001-0000-0000-0000-000000000003\",\"displayName\":\"Tunde Cre"
+    },
+    {
+      "path": "/api/v1/creator/dashboard",
+      "anon": 401,
+      "creator": 503,
+      "user": 403,
+      "creatorMs": 270,
+      "creatorSnippet": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/503\",\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"user-service unavaila"
+    },
+    {
+      "path": "/api/v1/creator/content",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 16,
+      "creatorSnippet": "{\"success\":true,\"data\":{\"items\":[],\"total\":0}}"
+    },
+    {
+      "path": "/api/v1/creator/earnings",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 27,
+      "creatorSnippet": "{\"success\":true,\"data\":{\"total\":0,\"count\":0,\"pendingPayout\":0,\"lifetimeEarnings\":0}}"
+    },
+    {
+      "path": "/api/v1/creator/analytics",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 33,
+      "creatorSnippet": "{\"success\":true,\"data\":{\"totalViews\":0,\"avgWatchTime\":\"0m 0s\",\"engagementRate\":0,\"newSubscribers\":0,\"viewsOverTime\":[],\"demographics\":[],\"to"
+    },
+    {
+      "path": "/api/v1/creator/challenges",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 234,
+      "creatorSnippet": "{\"success\":true,\"data\":[]}"
+    },
+    {
+      "path": "/api/v1/creator/subscribers",
+      "anon": 401,
+      "creator": 503,
+      "user": 403,
+      "creatorMs": 17,
+      "creatorSnippet": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/503\",\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"user-service unavaila"
+    },
+    {
+      "path": "/api/v1/creator/monetization",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 26,
+      "creatorSnippet": "{\"success\":true,\"data\":{\"tipEnabled\":true,\"tipMin\":1,\"tipMax\":100,\"payoutMethod\":\"bank_transfer\",\"payoutDetails\":{},\"tiers\":[],\"isMonetizati"
+    },
+    {
+      "path": "/v1/creator/flags",
+      "anon": 401,
+      "creator": 200,
+      "user": 403,
+      "creatorMs": 7,
+      "creatorSnippet": "{\"success\":true,\"data\":[{\"key\":\"universe.sports.enabled\",\"enabled\":true,\"lastToggledBy\":\"admin\"},{\"key\":\"universe.music.enabled\",\"enabled\":t"
+    }
+  ],
+  "security": [
+    {
+      "test": "gateway-unknown-route",
+      "status": 401,
+      "ms": 9,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Missing or invalid Authorization header\",\"instance\":\"/api/v1/does-no"
+    },
+    {
+      "test": "gateway-malformed-json",
+      "status": 400,
+      "ms": 8,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/400\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "test": "direct-anon:user-service/v1/users/me",
+      "status": 401,
+      "ms": 10,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication required. No user identity found "
+    },
+    {
+      "test": "direct-anon:wallet-service/v1/wallet/balance",
+      "status": 401,
+      "ms": 12,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication required. No user identity found "
+    },
+    {
+      "test": "direct-anon:payment-service/v1/payments",
+      "status": 404,
+      "ms": 20,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /v1/payments\",\"instance\":\"/v1/payments\","
+    },
+    {
+      "test": "direct-anon:content-service/v1/content/admin",
+      "status": 404,
+      "ms": 52,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Content not found\",\"instance\":\"/v1/content/admin\",\""
+    },
+    {
+      "test": "direct-anon:notification-service/v1/notifications",
+      "status": 401,
+      "ms": 27,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication required. No user identity found "
+    },
+    {
+      "test": "direct-anon:reward-service/v1/rewards",
+      "status": 401,
+      "ms": 13,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication required. No user identity found "
+    },
+    {
+      "test": "direct-anon:reality-service/v1/reality/admin/shows",
+      "status": 404,
+      "ms": 11,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/404\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Cannot GET /v1/reality/admin/shows\",\"instance\":\"/v1"
+    },
+    {
+      "test": "direct-anon:creator-service/v1/creators/me",
+      "status": 401,
+      "ms": 17,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication required. No user identity found "
+    },
+    {
+      "test": "direct-anon:moderation-service/v1/moderation/queue",
+      "status": 401,
+      "ms": 14,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication required. No user identity found "
+    },
+    {
+      "test": "direct-anon:support-service/v1/support/tickets",
+      "status": 401,
+      "ms": 8,
+      "body": "{\"success\":false,\"type\":\"https://api.azeeboplus.com/problems/401\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication required. No user identity found "
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-15T12:59:24.505Z"
+}

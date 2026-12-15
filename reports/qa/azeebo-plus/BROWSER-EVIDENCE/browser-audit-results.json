@@ -1,0 +1,2839 @@
+{
+  "startedAt": "2026-12-15T13:23:21.514Z",
+  "system": {},
+  "auth": {
+    "adminPortalLogin": {
+      "status": 200,
+      "bodyStatus": true,
+      "role": "admin",
+      "gotAccessToken": true,
+      "cookieFlags": {
+        "status": 201,
+        "setCookieAttrs": [
+          "Max-Age=604800 Path=/ HttpOnly SameSite=Lax",
+          "Max-Age=604800 Path=/ HttpOnly SameSite=Lax"
+        ]
+      }
+    },
+    "creatorPortalLogin": {
+      "status": 200,
+      "bodyStatus": true,
+      "role": "creator",
+      "gotAccessToken": true,
+      "cookieFlags": {
+        "status": 201,
+        "setCookieAttrs": [
+          "Max-Age=604800 Path=/ HttpOnly SameSite=Lax",
+          "Max-Age=604800 Path=/ HttpOnly SameSite=Lax"
+        ]
+      }
+    }
+  },
+  "admin": [
+    {
+      "url": "http://localhost:4016/",
+      "requestedAt": "2026-12-15T13:23:26.999Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/",
+      "title": "Azeebo+ Admin",
+      "textLength": 897,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Executive Dashboard",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/overview",
+      "requestedAt": "2026-12-15T13:23:30.946Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/",
+      "title": "Azeebo+ Admin",
+      "textLength": 1528,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Executive Dashboard",
+      "buttons": 11,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 52,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/overview",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/users",
+      "requestedAt": "2026-12-15T13:23:33.615Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/users",
+      "title": "Azeebo+ Admin",
+      "textLength": 1895,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Users",
+      "buttons": 49,
+      "inputs": 19,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/users",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/users/sample-user",
+      "requestedAt": "2026-12-15T13:23:36.048Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/users/sample-user",
+      "title": "Azeebo+ Admin",
+      "textLength": 807,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "",
+      "buttons": 7,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/admin/users/sample-user"
+        }
+      ],
+      "httpErrorCount": 1,
+      "route": "/users/sample-user",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/content",
+      "requestedAt": "2026-12-15T13:23:38.015Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/content",
+      "title": "Azeebo+ Admin",
+      "textLength": 1010,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Content Management",
+      "buttons": 12,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/content",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/movies",
+      "requestedAt": "2026-12-15T13:23:40.028Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/movies",
+      "title": "Azeebo+ Admin",
+      "textLength": 1405,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Movies Universe",
+      "buttons": 11,
+      "inputs": 4,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/movies",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/content/sample-content",
+      "requestedAt": "2026-12-15T13:23:41.961Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/content/sample-content",
+      "title": "Azeebo+ Admin",
+      "textLength": 1010,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "",
+      "buttons": 9,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/admin/content/sample-content"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/admin/content/sample-content"
+        }
+      ],
+      "httpErrorCount": 2,
+      "route": "/content/sample-content",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/content-review",
+      "requestedAt": "2026-12-15T13:23:44.148Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/content-review",
+      "title": "Azeebo+ Admin",
+      "textLength": 869,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Content Review Queue",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/content-review",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/acdp-validation",
+      "requestedAt": "2026-12-15T13:23:46.185Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/acdp-validation",
+      "title": "Azeebo+ Admin",
+      "textLength": 1252,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Content Clearance & Technical Validation (ACDP)",
+      "buttons": 9,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/admin/acdp/packages?page=1&limit=20"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/admin/acdp/packages?page=1&limit=20"
+        }
+      ],
+      "httpErrorCount": 2,
+      "route": "/acdp-validation",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/challenge-entries",
+      "requestedAt": "2026-12-15T13:23:48.032Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/challenge-entries",
+      "title": "Azeebo+ Admin",
+      "textLength": 920,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Challenge Entry Review",
+      "buttons": 11,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 500,
+          "url": "http://localhost:4016/api/v1/creator-entries"
+        }
+      ],
+      "httpErrorCount": 1,
+      "route": "/challenge-entries",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/moderation",
+      "requestedAt": "2026-12-15T13:23:49.833Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/moderation",
+      "title": "Azeebo+ Admin",
+      "textLength": 1321,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Moderation",
+      "buttons": 12,
+      "inputs": 6,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/moderation",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/creators",
+      "requestedAt": "2026-12-15T13:23:51.805Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/creators",
+      "title": "Azeebo+ Admin",
+      "textLength": 1244,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Creators",
+      "buttons": 14,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/creators",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/reality",
+      "requestedAt": "2026-12-15T13:23:53.890Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/reality",
+      "title": "Azeebo+ Admin",
+      "textLength": 937,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Reality Shows",
+      "buttons": 11,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/reality",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/vertical-series",
+      "requestedAt": "2026-12-15T13:23:55.858Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/vertical-series",
+      "title": "Azeebo+ Admin",
+      "textLength": 1072,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Vertical Series (9:16)",
+      "buttons": 10,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/vertical-series",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/sports",
+      "requestedAt": "2026-12-15T13:23:57.688Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/sports",
+      "title": "Azeebo+ Admin",
+      "textLength": 1066,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Sports Hub & Prediction Markets",
+      "buttons": 10,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/sports",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/comedy",
+      "requestedAt": "2026-12-15T13:24:00.207Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/comedy",
+      "title": "Azeebo+ Admin",
+      "textLength": 1047,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Comedy Hub & Specials",
+      "buttons": 10,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/comedy",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/games",
+      "requestedAt": "2026-12-15T13:24:02.512Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/games",
+      "title": "Azeebo+ Admin",
+      "textLength": 1056,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Games & Esports Hub",
+      "buttons": 10,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/games",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/music",
+      "requestedAt": "2026-12-15T13:24:04.459Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/music",
+      "title": "Azeebo+ Admin",
+      "textLength": 1015,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "musicMusic Universe",
+      "buttons": 9,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/lifestyle/music/artists?page=1&limit=50"
+        }
+      ],
+      "httpErrorCount": 1,
+      "route": "/music",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/rewards",
+      "requestedAt": "2026-12-15T13:24:06.308Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/rewards",
+      "title": "Azeebo+ Admin",
+      "textLength": 1113,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Rewards & Gamification",
+      "buttons": 11,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/rewards/stats"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/rewards/badges?"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/rewards/missions?"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/rewards/levels"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/rewards/admin/accounts?page=1&limit=20"
+        }
+      ],
+      "httpErrorCount": 5,
+      "route": "/rewards",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/referrals",
+      "requestedAt": "2026-12-15T13:24:08.293Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/referrals",
+      "title": "Azeebo+ Admin",
+      "textLength": 1425,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Referral Program & Growth",
+      "buttons": 9,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/referrals/stats"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/referrals/config"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/referrals?page=1&limit=20"
+        }
+      ],
+      "httpErrorCount": 3,
+      "route": "/referrals",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/merchandise",
+      "requestedAt": "2026-12-15T13:24:10.097Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/merchandise",
+      "title": "Azeebo+ Admin",
+      "textLength": 1510,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Merchandise & Store",
+      "buttons": 15,
+      "inputs": 1,
+      "imgs": 4,
+      "brokenImgs": 3,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/cart/products?page=1&limit=20"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/api/v1/cart/orders?page=1&limit=20"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/images/placeholders/thumbnails/16x9_01.png"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/images/placeholders/thumbnails/16x9_02.png"
+        },
+        {
+          "status": 404,
+          "url": "http://localhost:4016/images/placeholders/thumbnails/16x9_03.png"
+        }
+      ],
+      "httpErrorCount": 5,
+      "route": "/merchandise",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/universes",
+      "requestedAt": "2026-12-15T13:24:11.934Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/universes",
+      "title": "Azeebo+ Admin",
+      "textLength": 963,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Universes",
+      "buttons": 13,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/universes",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/wallets",
+      "requestedAt": "2026-12-15T13:24:14.073Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/wallets",
+      "title": "Azeebo+ Admin",
+      "textLength": 869,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "User Wallets",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/wallets",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/financial",
+      "requestedAt": "2026-12-15T13:24:16.080Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/financial",
+      "title": "Azeebo+ Admin",
+      "textLength": 1239,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Financial Overview",
+      "buttons": 11,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/financial",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/payment-gateways",
+      "requestedAt": "2026-12-15T13:24:18.983Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/payment-gateways",
+      "title": "Azeebo+ Admin",
+      "textLength": 943,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Payment Gateways",
+      "buttons": 12,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/payment-gateways",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/engagement",
+      "requestedAt": "2026-12-15T13:24:20.980Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/engagement",
+      "title": "Azeebo+ Admin",
+      "textLength": 1123,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Engagement",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/engagement",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/search",
+      "requestedAt": "2026-12-15T13:24:23.114Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/search",
+      "title": "Azeebo+ Admin",
+      "textLength": 1013,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Search Analytics",
+      "buttons": 10,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/search",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/notifications",
+      "requestedAt": "2026-12-15T13:24:25.346Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/notifications",
+      "title": "Azeebo+ Admin",
+      "textLength": 871,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Notifications",
+      "buttons": 7,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/notifications",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/announcements",
+      "requestedAt": "2026-12-15T13:24:27.432Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/announcements",
+      "title": "Azeebo+ Admin",
+      "textLength": 854,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Announcements",
+      "buttons": 7,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/announcements",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/audit-logs",
+      "requestedAt": "2026-12-15T13:24:29.556Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/audit-logs",
+      "title": "Azeebo+ Admin",
+      "textLength": 5301,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Audit Logs",
+      "buttons": 18,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/audit-logs",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/ops",
+      "requestedAt": "2026-12-15T13:24:31.662Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/ops",
+      "title": "Azeebo+ Admin",
+      "textLength": 806,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/ops",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/reports",
+      "requestedAt": "2026-12-15T13:24:33.996Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/reports",
+      "title": "Azeebo+ Admin",
+      "textLength": 854,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Reports",
+      "buttons": 10,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/reports",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/reports/builder",
+      "requestedAt": "2026-12-15T13:24:38.517Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/",
+      "title": "Azeebo+ Admin",
+      "textLength": 897,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Executive Dashboard",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/reports/builder",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/settings",
+      "requestedAt": "2026-12-15T13:24:40.967Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/settings",
+      "title": "Azeebo+ Admin",
+      "textLength": 1049,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Settings",
+      "buttons": 15,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/settings",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/subscriptions",
+      "requestedAt": "2026-12-15T13:24:43.696Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/subscriptions",
+      "title": "Azeebo+ Admin",
+      "textLength": 1080,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Subscriptions",
+      "buttons": 10,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/subscriptions",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/subscriptions/plans/sample-plan",
+      "requestedAt": "2026-12-15T13:24:46.064Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/subscriptions/plans/sample-plan",
+      "title": "Azeebo+ Admin",
+      "textLength": 820,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "",
+      "buttons": 7,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/subscriptions/plans/sample-plan",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/feature-flags",
+      "requestedAt": "2026-12-15T13:24:47.959Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/feature-flags",
+      "title": "Azeebo+ Admin",
+      "textLength": 885,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Feature Flags",
+      "buttons": 9,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/feature-flags",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/feature-flags/global",
+      "requestedAt": "2026-12-15T13:24:49.796Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/feature-flags/global",
+      "title": "Azeebo+ Admin",
+      "textLength": 4460,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Global Feature Flags",
+      "buttons": 147,
+      "inputs": 52,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/feature-flags/global",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/agbala",
+      "requestedAt": "2026-12-15T13:24:51.744Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/agbala",
+      "title": "Azeebo+ Admin",
+      "textLength": 965,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Agbala",
+      "buttons": 11,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/agbala",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/agbala/storyworlds/sample-storyworld",
+      "requestedAt": "2026-12-15T13:24:53.558Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/agbala/storyworlds/sample-storyworld",
+      "title": "Azeebo+ Admin",
+      "textLength": 821,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "",
+      "buttons": 7,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/agbala/storyworlds/sample-storyworld",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/live-events",
+      "requestedAt": "2026-12-15T13:24:55.498Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/live-events",
+      "title": "Azeebo+ Admin",
+      "textLength": 918,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Live Events",
+      "buttons": 12,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/live-events",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/bundle-passes",
+      "requestedAt": "2026-12-15T13:24:57.847Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/bundle-passes",
+      "title": "Azeebo+ Admin",
+      "textLength": 836,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Bundle Passes",
+      "buttons": 7,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/bundle-passes",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/partner-banks",
+      "requestedAt": "2026-12-15T13:25:02.076Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/partner-banks",
+      "title": "Azeebo+ Admin",
+      "textLength": 1903,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Borrow Partners",
+      "buttons": 18,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 55,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/partner-banks",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/tipping",
+      "requestedAt": "2026-12-15T13:25:05.444Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/tipping",
+      "title": "Azeebo+ Admin",
+      "textLength": 867,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Tipping Dashboard",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/tipping",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/agents",
+      "requestedAt": "2026-12-15T13:25:07.533Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/agents",
+      "title": "Azeebo+ Admin",
+      "textLength": 1165,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Agent Registry",
+      "buttons": 8,
+      "inputs": 4,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/agents",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/cost-dashboard",
+      "requestedAt": "2026-12-15T13:25:09.529Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/cost-dashboard",
+      "title": "Azeebo+ Admin",
+      "textLength": 1172,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Model Cost Dashboard",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/cost-dashboard",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/task-router",
+      "requestedAt": "2026-12-15T13:25:11.478Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/task-router",
+      "title": "Azeebo+ Admin",
+      "textLength": 1477,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Task Router",
+      "buttons": 8,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/task-router",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/risk-engine",
+      "requestedAt": "2026-12-15T13:25:13.583Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/risk-engine",
+      "title": "Azeebo+ Admin",
+      "textLength": 1433,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Risk Engine",
+      "buttons": 8,
+      "inputs": 4,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/risk-engine",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/capacity-ledger",
+      "requestedAt": "2026-12-15T13:25:15.533Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/capacity-ledger",
+      "title": "Azeebo+ Admin",
+      "textLength": 1222,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Capacity & Efficiency Ledger",
+      "buttons": 8,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/capacity-ledger",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/system-health",
+      "requestedAt": "2026-12-15T13:25:19.010Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/system-health",
+      "title": "Azeebo+ Admin",
+      "textLength": 930,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "System Health",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/system-health",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/service-health",
+      "requestedAt": "2026-12-15T13:25:20.950Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/service-health",
+      "title": "Azeebo+ Admin",
+      "textLength": 1100,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Service Health Dashboard",
+      "buttons": 8,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/service-health",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/performance",
+      "requestedAt": "2026-12-15T13:25:23.083Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/performance",
+      "title": "Azeebo+ Admin",
+      "textLength": 2130,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Performance Monitor",
+      "buttons": 7,
+      "inputs": 3,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/performance",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/rate-limits",
+      "requestedAt": "2026-12-15T13:25:25.125Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/rate-limits",
+      "title": "Azeebo+ Admin",
+      "textLength": 1307,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Rate Limits",
+      "buttons": 7,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/rate-limits",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/automations",
+      "requestedAt": "2026-12-15T13:25:27.395Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/automations",
+      "title": "Azeebo+ Admin",
+      "textLength": 2378,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Automations",
+      "buttons": 6,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/automations",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/support",
+      "requestedAt": "2026-12-15T13:25:29.413Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/support",
+      "title": "Azeebo+ Admin",
+      "textLength": 1074,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Support Helpdesk",
+      "buttons": 6,
+      "inputs": 4,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/support",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/dual-control",
+      "requestedAt": "2026-12-15T13:25:31.361Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/dual-control",
+      "title": "Azeebo+ Admin",
+      "textLength": 1054,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Dual-Control Queue",
+      "buttons": 13,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/dual-control",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/talent-clearance",
+      "requestedAt": "2026-12-15T13:25:33.295Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/talent-clearance",
+      "title": "Azeebo+ Admin",
+      "textLength": 1038,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Talent & Rights Clearances",
+      "buttons": 12,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/talent-clearance",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/lifestyle-guides",
+      "requestedAt": "2026-12-15T13:25:35.799Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/lifestyle-guides",
+      "title": "Azeebo+ Admin",
+      "textLength": 1045,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Lifestyle Guides",
+      "buttons": 13,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/lifestyle-guides",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/menus",
+      "requestedAt": "2026-12-15T13:25:37.705Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/menus",
+      "title": "Azeebo+ Admin",
+      "textLength": 1515,
+      "textSample": "CONSOLE System Online A admin@azeeboplus.com ADMIN Logout OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality S",
+      "heading": "Navigation Menus",
+      "buttons": 19,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/menus",
+      "status": "PASS"
+    },
+    {
+      "url": "http://localhost:4016/nonexistent-qa-route",
+      "requestedAt": "2026-12-15T13:25:39.595Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/nonexistent-qa-route",
+      "title": "Azeebo+ Admin",
+      "textLength": 137,
+      "textSample": "404 Page not found This admin page does not exist. It may have moved, or the link that brought you here is out of date. Back to dashboard",
+      "heading": "Page not found",
+      "buttons": 0,
+      "inputs": 0,
+      "imgs": 0,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 1,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/nonexistent-qa-route",
+      "status": "PASS"
+    }
+  ],
+  "creator": [
+    {
+      "url": "http://localhost:4014/",
+      "requestedAt": "2026-12-15T13:25:44.513Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 221,
+      "textSample": "CREATOR creator1@azeeboplus.com creator Logout Dashboard Overview Content Upload Earnings Subscribers Monetization Challenges Profile Settings Welcome back, creator1@azeeboplus.com Here's your creator dashboard Loading...",
+      "heading": "Welcome back, creator1@azeeboplus.com",
+      "buttons": 1,
+      "inputs": 0,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 11,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/dashboard"
+        }
+      ],
+      "httpErrorCount": 2,
+      "screenshot": "screenshots/r2-creator-root.png",
+      "route": "/",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4014/overview",
+      "requestedAt": "2026-12-15T13:25:47.250Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/overview",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 199,
+      "textSample": "CREATOR creator1@azeeboplus.com creator Logout Dashboard Overview Content Upload Earnings Subscribers Monetization Challenges Profile Settings Overview Your creator performance at a glance Loading...",
+      "heading": "Overview",
+      "buttons": 1,
+      "inputs": 0,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 11,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/dashboard"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        }
+      ],
+      "httpErrorCount": 3,
+      "screenshot": "screenshots/r2-creator-overview.png",
+      "route": "/overview",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4014/analytics",
+      "requestedAt": "2026-12-15T13:25:49.526Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fanalytics",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fanalytics",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341149675"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fanalytics"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-analytics.png",
+      "route": "/analytics",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/earnings",
+      "requestedAt": "2026-12-15T13:26:21.180Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fearnings",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fearnings",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341181328"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fearnings"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-earnings.png",
+      "route": "/earnings",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/content",
+      "requestedAt": "2026-12-15T13:26:35.559Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fcontent",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fcontent",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341195707"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fcontent"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-content.png",
+      "route": "/content",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/upload",
+      "requestedAt": "2026-12-15T13:26:48.028Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fupload",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fupload",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341208178"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fupload"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-upload.png",
+      "route": "/upload",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/payouts",
+      "requestedAt": "2026-12-15T13:26:54.625Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fpayouts",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fpayouts",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341214768"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fpayouts"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-payouts.png",
+      "route": "/payouts",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/subscribers",
+      "requestedAt": "2026-12-15T13:27:37.473Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fsubscribers",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fsubscribers",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341257658"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fsubscribers"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-subscribers.png",
+      "route": "/subscribers",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/monetization",
+      "requestedAt": "2026-12-15T13:30:06.885Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fmonetization",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fmonetization",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341407077"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fmonetization"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-monetization.png",
+      "route": "/monetization",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/challenges",
+      "requestedAt": "2026-12-15T13:30:40.841Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fchallenges",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fchallenges",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341441002"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fchallenges"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-challenges.png",
+      "route": "/challenges",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/challenges/sample-challenge",
+      "requestedAt": "2026-12-15T13:30:47.690Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fchallenges%2Fsample-challenge",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fchallenges%2Fsample-challenge",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341447865"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fchallenges%2Fsample-challenge"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-challenges_sample_challenge.png",
+      "route": "/challenges/sample-challenge",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/profile",
+      "requestedAt": "2026-12-15T13:30:57.395Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fprofile",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fprofile",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341457594"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fprofile"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-profile.png",
+      "route": "/profile",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/settings",
+      "requestedAt": "2026-12-15T13:31:08.329Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fsettings",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fsettings",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341468475"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fsettings"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-creator-settings.png",
+      "route": "/settings",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4014/boards/sample-board",
+      "requestedAt": "2026-12-15T13:31:12.739Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/boards/sample-board",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 164,
+      "textSample": "azeebo+ CREATOR Sign in to compete Challenge 0 entries Live — updates every 15s No entries yet — be the first to compete Think you can beat them? Join the challenge",
+      "heading": "Challenge",
+      "buttons": 0,
+      "inputs": 0,
+      "imgs": 0,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 2,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341472878"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        }
+      ],
+      "httpErrorCount": 2,
+      "route": "/boards/sample-board",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4014/nonexistent-qa-route",
+      "requestedAt": "2026-12-15T13:31:14.555Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/nonexistent-qa-route",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 139,
+      "textSample": "404 Page not found This creator page does not exist. It may have moved, or the link that brought you here is out of date. Back to dashboard",
+      "heading": "Page not found",
+      "buttons": 0,
+      "inputs": 0,
+      "imgs": 0,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 1,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341474707"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        }
+      ],
+      "httpErrorCount": 2,
+      "route": "/nonexistent-qa-route",
+      "status": "PARTIAL_ERRORS"
+    }
+  ],
+  "roleAccess": [
+    {
+      "url": "http://localhost:4016/",
+      "requestedAt": "2026-12-15T13:31:21.029Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/login?next=%2F",
+      "title": "Azeebo+ Admin",
+      "textLength": 173,
+      "textSample": "CONSOLE This account can't open the Console You are signed in to Azeebo+, but admin access needs an account with an admin role. Sign in with an admin account Back to Azeebo+",
+      "heading": "This account can't open the Console",
+      "buttons": 0,
+      "inputs": 0,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 2,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 403,
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 403,
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 403,
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 403,
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T13%3A31%3A21.387Z"
+        }
+      ],
+      "httpErrorCount": 4,
+      "screenshot": "screenshots/r2-role-user-on-admin.png",
+      "test": "user visiting admin portal",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4014/",
+      "requestedAt": "2026-12-15T13:31:26.128Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2F",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 204,
+      "textSample": "STUDIO This account can't open the Studio You are signed in to Azeebo+, but the Creator Studio needs an account with a creator role. Apply for creator access Sign in with a creator account Back to Azeebo+",
+      "heading": "This account can't open the Studio",
+      "buttons": 0,
+      "inputs": 0,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 3,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        }
+      ],
+      "httpErrorCount": 2,
+      "screenshot": "screenshots/r2-role-user-on-creator.png",
+      "test": "user visiting creator portal",
+      "status": "PARTIAL_ERRORS"
+    },
+    {
+      "url": "http://localhost:4016/users",
+      "requestedAt": "2026-12-15T13:31:29.151Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/login?next=%2Fusers",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4016%2Fusers",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4016/api/v1/admin/feature-flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4016/api/v1/admin/universes/feature-flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4016/api/v1/admin/feature-flags/stale/metrics"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4016/api/v1/admin/audit?limit=1&action=feature_flag.deleted&targetType=universe_feature_flag&startDate=2026-12-14T13%3A31%3A29.356Z"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4016/api/v1/auth/me?_t=1797341489357"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4016/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4016%2Fusers"
+        }
+      ],
+      "httpErrorCount": 7,
+      "test": "anonymous visiting admin portal /users",
+      "status": "NAV_ERROR"
+    }
+  ],
+  "web": [
+    {
+      "url": "http://localhost:4000/",
+      "requestedAt": "2026-12-15T13:31:37.687Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/",
+      "status": "NAV_ERROR",
+      "screenshot": "screenshots/r2-web-root.png"
+    },
+    {
+      "url": "http://localhost:4000/auth/login",
+      "requestedAt": "2026-12-15T13:31:58.760Z",
+      "httpStatus": 500,
+      "finalUrl": "http://localhost:4000/auth/login",
+      "title": "",
+      "textLength": 21,
+      "textSample": "Internal Server Error",
+      "heading": "",
+      "buttons": 0,
+      "inputs": 0,
+      "imgs": 0,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 0,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login"
+        }
+      ],
+      "httpErrorCount": 1,
+      "route": "/auth/login",
+      "status": "HTTP_5XX",
+      "screenshot": "screenshots/r2-web-auth_login.png"
+    },
+    {
+      "url": "http://localhost:4000/auth/register",
+      "requestedAt": "2026-12-15T13:32:16.025Z",
+      "httpStatus": 500,
+      "finalUrl": "http://localhost:4000/auth/register",
+      "title": "",
+      "textLength": 21,
+      "textSample": "Internal Server Error",
+      "heading": "",
+      "buttons": 0,
+      "inputs": 0,
+      "imgs": 0,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 1440,
+      "winWidth": 1440,
+      "links": 0,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/register"
+        }
+      ],
+      "httpErrorCount": 1,
+      "route": "/auth/register",
+      "status": "HTTP_5XX"
+    },
+    {
+      "url": "http://localhost:4000/browse",
+      "requestedAt": "2026-12-15T13:32:30.053Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/browse",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/search",
+      "requestedAt": "2026-12-15T13:32:45.283Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/search",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/wallet",
+      "requestedAt": "2026-12-15T13:33:00.508Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/wallet",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/subscription",
+      "requestedAt": "2026-12-15T13:33:15.780Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/subscription",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/rewards",
+      "requestedAt": "2026-12-15T13:33:31.220Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/rewards",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/notifications",
+      "requestedAt": "2026-12-15T13:33:46.483Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/notifications",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/creator",
+      "requestedAt": "2026-12-15T13:34:01.745Z",
+      "navigationError": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4000/creator",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/creator",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/admin",
+      "requestedAt": "2026-12-15T13:34:05.773Z",
+      "navigationError": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4000/admin",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/admin",
+      "status": "NAV_ERROR"
+    },
+    {
+      "url": "http://localhost:4000/auth/forgot-password",
+      "requestedAt": "2026-12-15T13:34:06.685Z",
+      "navigationError": "page.goto: Timeout 15000ms exceeded.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "route": "/auth/forgot-password",
+      "status": "NAV_ERROR"
+    }
+  ],
+  "responsive": [
+    {
+      "url": "http://localhost:4016/",
+      "requestedAt": "2026-12-15T13:34:24.884Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/",
+      "title": "Azeebo+ Admin",
+      "textLength": 1507,
+      "textSample": "CONSOLE A admin@azeeboplus.com ADMIN OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series ",
+      "heading": "Executive Dashboard",
+      "buttons": 12,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 768,
+      "winWidth": 768,
+      "links": 52,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "app": "admin",
+      "viewport": "tablet",
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/",
+      "status": "PASS",
+      "screenshot": "screenshots/r2-admin-root-tablet.png"
+    },
+    {
+      "url": "http://localhost:4016/users",
+      "requestedAt": "2026-12-15T13:34:29.057Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/users",
+      "title": "Azeebo+ Admin",
+      "textLength": 1874,
+      "textSample": "CONSOLE A admin@azeeboplus.com ADMIN OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series ",
+      "heading": "Users",
+      "buttons": 50,
+      "inputs": 19,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 768,
+      "winWidth": 768,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "app": "admin",
+      "viewport": "tablet",
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/users",
+      "status": "PASS",
+      "screenshot": "screenshots/r2-admin-users-tablet.png"
+    },
+    {
+      "url": "http://localhost:4016/settings",
+      "requestedAt": "2026-12-15T13:34:32.893Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/settings",
+      "title": "Azeebo+ Admin",
+      "textLength": 1085,
+      "textSample": "CONSOLE A admin@azeeboplus.com ADMIN OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series ",
+      "heading": "Settings",
+      "buttons": 16,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 768,
+      "winWidth": 768,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "app": "admin",
+      "viewport": "tablet",
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/settings",
+      "status": "PASS",
+      "screenshot": "screenshots/r2-admin-settings-tablet.png"
+    },
+    {
+      "url": "http://localhost:4016/",
+      "requestedAt": "2026-12-15T13:34:41.089Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/",
+      "title": "Azeebo+ Admin",
+      "textLength": 1507,
+      "textSample": "CONSOLE A admin@azeeboplus.com ADMIN OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series ",
+      "heading": "Executive Dashboard",
+      "buttons": 12,
+      "inputs": 1,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 390,
+      "winWidth": 390,
+      "links": 52,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "app": "admin",
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/",
+      "status": "PASS",
+      "screenshot": "screenshots/r2-admin-root-mobile.png"
+    },
+    {
+      "url": "http://localhost:4016/users",
+      "requestedAt": "2026-12-15T13:34:46.034Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/users",
+      "title": "Azeebo+ Admin",
+      "textLength": 1874,
+      "textSample": "CONSOLE A admin@azeeboplus.com ADMIN OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series ",
+      "heading": "Users",
+      "buttons": 50,
+      "inputs": 19,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 390,
+      "winWidth": 390,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "app": "admin",
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/users",
+      "status": "PASS",
+      "screenshot": "screenshots/r2-admin-users-mobile.png"
+    },
+    {
+      "url": "http://localhost:4016/settings",
+      "requestedAt": "2026-12-15T13:34:49.992Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4016/settings",
+      "title": "Azeebo+ Admin",
+      "textLength": 1085,
+      "textSample": "CONSOLE A admin@azeeboplus.com ADMIN OVERVIEW & ANALYTICS 4 Dashboard Reports Performance Search Analytics CONTENT & UNIVERSES 17 Content Library Movies Review Queue ACDP Validation Challenge Entries Moderation Universes Creators Reality Shows Vertical Series ",
+      "heading": "Settings",
+      "buttons": 16,
+      "inputs": 2,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 390,
+      "winWidth": 390,
+      "links": 46,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "httpErrorCount": 0,
+      "app": "admin",
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/settings",
+      "status": "PASS",
+      "screenshot": "screenshots/r2-admin-settings-mobile.png"
+    },
+    {
+      "url": "http://localhost:4014/",
+      "requestedAt": "2026-12-15T13:34:56.019Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 223,
+      "textSample": "CREATOR creator1@azeeboplus.com creator Logout ☰ Dashboard Overview Content Upload Earnings Subscribers Monetization Challenges Profile Settings Welcome back, creator1@azeeboplus.com Here's your creator dashboard Loading...",
+      "heading": "Welcome back, creator1@azeeboplus.com",
+      "buttons": 2,
+      "inputs": 0,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 768,
+      "winWidth": 768,
+      "links": 11,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/dashboard"
+        }
+      ],
+      "httpErrorCount": 2,
+      "app": "creator",
+      "viewport": "tablet",
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/",
+      "status": "PARTIAL_ERRORS",
+      "screenshot": "screenshots/r2-creator-root-tablet.png"
+    },
+    {
+      "url": "http://localhost:4014/overview",
+      "requestedAt": "2026-12-15T13:35:01.601Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/overview",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 201,
+      "textSample": "CREATOR creator1@azeeboplus.com creator Logout ☰ Dashboard Overview Content Upload Earnings Subscribers Monetization Challenges Profile Settings Overview Your creator performance at a glance Loading...",
+      "heading": "Overview",
+      "buttons": 2,
+      "inputs": 0,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 768,
+      "winWidth": 768,
+      "links": 11,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/dashboard"
+        }
+      ],
+      "httpErrorCount": 2,
+      "app": "creator",
+      "viewport": "tablet",
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/overview",
+      "status": "PARTIAL_ERRORS",
+      "screenshot": "screenshots/r2-creator-overview-tablet.png"
+    },
+    {
+      "url": "http://localhost:4014/earnings",
+      "requestedAt": "2026-12-15T13:35:05.858Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fearnings",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fearnings",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341706124"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fearnings"
+        }
+      ],
+      "httpErrorCount": 4,
+      "app": "creator",
+      "viewport": "tablet",
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/earnings",
+      "status": "NAV_ERROR",
+      "screenshot": "screenshots/r2-creator-earnings-tablet.png"
+    },
+    {
+      "url": "http://localhost:4014/",
+      "requestedAt": "2026-12-15T13:39:20.785Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/",
+      "title": "Azeebo+ Creator Portal",
+      "textLength": 223,
+      "textSample": "CREATOR creator1@azeeboplus.com creator Logout ☰ Dashboard Overview Content Upload Earnings Subscribers Monetization Challenges Profile Settings Welcome back, creator1@azeeboplus.com Here's your creator dashboard Loading...",
+      "heading": "Welcome back, creator1@azeeboplus.com",
+      "buttons": 2,
+      "inputs": 0,
+      "imgs": 1,
+      "brokenImgs": 0,
+      "overflowX": false,
+      "docWidth": 390,
+      "winWidth": 390,
+      "links": 11,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/dashboard"
+        }
+      ],
+      "httpErrorCount": 2,
+      "app": "creator",
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/",
+      "status": "PARTIAL_ERRORS",
+      "screenshot": "screenshots/r2-creator-root-mobile.png"
+    },
+    {
+      "url": "http://localhost:4014/overview",
+      "requestedAt": "2026-12-15T13:39:24.359Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Foverview",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Foverview",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341964477"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Foverview"
+        }
+      ],
+      "httpErrorCount": 4,
+      "app": "creator",
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/overview",
+      "status": "NAV_ERROR",
+      "screenshot": "screenshots/r2-creator-overview-mobile.png"
+    },
+    {
+      "url": "http://localhost:4014/earnings",
+      "requestedAt": "2026-12-15T13:39:36.188Z",
+      "httpStatus": 200,
+      "finalUrl": "http://localhost:4014/login?next=%2Fearnings",
+      "title": "Loading http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fearnings",
+      "navigationError": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/creator/flags"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/me?_t=1797341976330"
+        },
+        {
+          "status": 401,
+          "url": "http://localhost:4014/api/v1/auth/refresh"
+        },
+        {
+          "status": 500,
+          "url": "http://localhost:4000/auth/login?redirect=http%3A%2F%2Flocalhost%3A4014%2Fearnings"
+        }
+      ],
+      "httpErrorCount": 4,
+      "app": "creator",
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/earnings",
+      "status": "NAV_ERROR",
+      "screenshot": "screenshots/r2-creator-earnings-mobile.png"
+    }
+  ],
+  "consoleSummary": {},
+  "finishedAt": "2026-12-15T13:39:44.036Z"
+}

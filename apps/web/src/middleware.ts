@@ -23,6 +23,7 @@ import { AUTH_COOKIE, LEGACY_AUTH_COOKIE, isAuthMarkerValid } from './lib/cookie
 const protectedRoutes = [
   '/dashboard',
   '/rewards',
+  '/subscription',
   '/subscriptions',
   '/notifications',
   '/messaging',
@@ -85,22 +86,29 @@ export function middleware(request: NextRequest) {
   // (docs: nextjs.org/docs/app/guides/content-security-policy)
   const nonce = btoa(crypto.randomUUID());
 
+  // Content-Security-Policy - domains loaded from environment or defaults
+  const isDev = process.env.NODE_ENV !== 'production';
+  const LOCALHOST_PATTERN = isDev ? 'http://localhost:*' : '';
+  const ALLOWED_IMG_DOMAINS = process.env.NEXT_PUBLIC_IMG_DOMAINS?.split(',').filter(Boolean).join(' ') || 'https://*.azeeboplus.com https://*.cloudfront.net';
+  const ALLOWED_CONNECT_DOMAINS = (process.env.NEXT_PUBLIC_CONNECT_DOMAINS || 'https://*.azeeboplus.com').split(',').filter(Boolean).join(' ');
+  const ALLOWED_FRAME_DOMAINS = "https://www.youtube.com https://www.youtube-nocookie.com";
+
   // Content-Security-Policy
   const cspDirectives = [
     "default-src 'self'",
     // AUD-06: nonce gates inline scripts ('unsafe-inline' removed). The host
     // allow-list stays for legacy nonce-incapable browsers; dev keeps
     // 'unsafe-eval' because React's debug tooling requires it (prod does not).
-    `script-src 'self' 'nonce-${nonce}'${isProd ? '' : " 'unsafe-eval'"} https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com https://www.google-analytics.com`,
+    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ''} ${ALLOWED_FRAME_DOMAINS} https://www.googletagmanager.com https://www.google-analytics.com`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "img-src 'self' data: blob: https://*.azeeboplus.com https://*.cloudfront.net https://*.ytimg.com https://images.unsplash.com http://localhost:*",
+    `img-src 'self' data: blob: ${ALLOWED_IMG_DOMAINS} ${LOCALHOST_PATTERN}`,
     "font-src 'self' data: https://fonts.gstatic.com",
-    "connect-src 'self' http://localhost:* ws://localhost:* ws: wss: https://*.azeeboplus.com https://api.stripe.com https://api.paystack.co https://api.flutterwave.com https://www.google-analytics.com https://*.amazonaws.com",
-    "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
+    `connect-src 'self' ${LOCALHOST_PATTERN ? `ws://localhost:* ws: ` : ''}ws: wss: ${ALLOWED_CONNECT_DOMAINS} https://api.stripe.com https://api.paystack.co https://api.flutterwave.com https://www.google-analytics.com https://*.amazonaws.com`,
+    `frame-src 'self' ${ALLOWED_FRAME_DOMAINS}`,
     // AUD-06: was an open `https:` wildcard (arbitrary remote media). Playback
     // only comes from our CDN domains, S3 presigned URLs (same origins already
     // trusted in connect-src) and localhost in development (img-src parity).
-    "media-src 'self' data: blob: https://*.azeeboplus.com https://*.cloudfront.net https://*.amazonaws.com http://localhost:*",
+    `media-src 'self' data: blob: https://*.azeeboplus.com https://*.cloudfront.net https://*.amazonaws.com ${LOCALHOST_PATTERN}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
