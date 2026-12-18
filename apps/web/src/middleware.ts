@@ -89,9 +89,16 @@ export function middleware(request: NextRequest) {
   // Content-Security-Policy - domains loaded from environment or defaults
   const isDev = process.env.NODE_ENV !== 'production';
   const LOCALHOST_PATTERN = isDev ? 'http://localhost:*' : '';
-  const ALLOWED_IMG_DOMAINS = process.env.NEXT_PUBLIC_IMG_DOMAINS?.split(',').filter(Boolean).join(' ') || 'https://*.azeeboplus.com https://*.cloudfront.net';
-  const ALLOWED_CONNECT_DOMAINS = (process.env.NEXT_PUBLIC_CONNECT_DOMAINS || 'https://*.azeeboplus.com').split(',').filter(Boolean).join(' ');
-  const ALLOWED_FRAME_DOMAINS = "https://www.youtube.com https://www.youtube-nocookie.com";
+  const ALLOWED_IMG_DOMAINS =
+    process.env.NEXT_PUBLIC_IMG_DOMAINS?.split(',').filter(Boolean).join(' ') ||
+    'https://*.azeeboplus.com https://*.cloudfront.net';
+  const ALLOWED_CONNECT_DOMAINS = (
+    process.env.NEXT_PUBLIC_CONNECT_DOMAINS || 'https://*.azeeboplus.com'
+  )
+    .split(',')
+    .filter(Boolean)
+    .join(' ');
+  const ALLOWED_FRAME_DOMAINS = 'https://www.youtube.com https://www.youtube-nocookie.com';
 
   // Content-Security-Policy
   const cspDirectives = [

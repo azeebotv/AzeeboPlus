@@ -32,7 +32,9 @@ export function createGamesMethods(client: RequestClient) {
       limit = 20,
       category?: string,
       difficulty?: string
-    ): Promise<ApiResponse<{ items: Game[]; total: number; page: number; limit: number; totalPages: number }>> => {
+    ): Promise<
+      ApiResponse<{ items: Game[]; total: number; page: number; limit: number; totalPages: number }>
+    > => {
       const params = new URLSearchParams();
       if (page) params.set('page', String(page));
       if (limit) params.set('limit', String(limit));

@@ -1,6 +1,9 @@
 'use client';
 
 import React from 'react';
+import { motion } from 'framer-motion';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
+import { DeviceFlatIcon } from './DeviceFlatIcon';
 
 export type DeviceIconType = 'tv' | 'tablet' | 'phone' | 'laptop' | 'gamepad' | 'vr';
 
@@ -21,14 +24,39 @@ export interface DeviceFeaturesSectionProps {
 export function DeviceFeaturesSection({ config }: DeviceFeaturesSectionProps): React.ReactElement {
   const { title, subtitle, features } = config ?? {
     title: 'WE PROVIDE YOU STREAMING EXPERIENCE ACROSS VARIOUS DEVICES.',
-    subtitle: 'With Azeebo+, you can enjoy your favorite movies and TV shows anytime, anywhere. Our platform is designed to be compatible with a wide range of devices, ensuring that you never miss a moment of entertainment.',
+    subtitle:
+      'With Azeebo+, you can enjoy your favorite movies and TV shows anytime, anywhere. Our platform is designed to be compatible with a wide range of devices, ensuring that you never miss a moment of entertainment.',
     features: [
-      { iconType: 'tv', title: 'Smart TV', desc: 'Enjoy high-definition viewing on your big screen with full 4K UHD support.' },
-      { iconType: 'tablet', title: 'Tablet', desc: 'Stream on the go with responsive touch controls and offline downloads.' },
-      { iconType: 'phone', title: 'Smartphone', desc: 'Carry your universe everywhere. Optimized for portrait and landscape.' },
-      { iconType: 'laptop', title: 'Laptops', desc: 'Full desktop streaming experience with theater mode and keyboard shortcuts.' },
-      { iconType: 'gamepad', title: 'Gaming Consoles', desc: 'Stream right from your PlayStation, Xbox, or compatible console.' },
-      { iconType: 'vr', title: 'VR Headsets', desc: 'Immersive 360° entertainment and virtual cinema experience.' },
+      {
+        iconType: 'tv',
+        title: 'Smart TV',
+        desc: 'Enjoy high-definition viewing on your big screen with full 4K UHD support.',
+      },
+      {
+        iconType: 'tablet',
+        title: 'Tablet',
+        desc: 'Stream on the go with responsive touch controls and offline downloads.',
+      },
+      {
+        iconType: 'phone',
+        title: 'Smartphone',
+        desc: 'Carry your universe everywhere. Optimized for portrait and landscape.',
+      },
+      {
+        iconType: 'laptop',
+        title: 'Laptops',
+        desc: 'Full desktop streaming experience with theater mode and keyboard shortcuts.',
+      },
+      {
+        iconType: 'gamepad',
+        title: 'Gaming Consoles',
+        desc: 'Stream right from your PlayStation, Xbox, or compatible console.',
+      },
+      {
+        iconType: 'vr',
+        title: 'VR Headsets',
+        desc: 'Immersive 360° entertainment and virtual cinema experience.',
+      },
     ],
   };
 
@@ -49,8 +77,8 @@ export function DeviceFeaturesSection({ config }: DeviceFeaturesSectionProps): R
           <div className="lg:w-5/12 pt-2">
             <p className="az-body sm:az-lead text-az-ink-muted">
               With Azeebo+, you can enjoy your favorite movies and TV shows anytime, anywhere. Our
-              platform is designed to be compatible with a wide range of devices, ensuring that
-              you never miss a moment of entertainment.
+              platform is designed to be compatible with a wide range of devices, ensuring that you
+              never miss a moment of entertainment.
             </p>
           </div>
         </div>

@@ -37,7 +37,9 @@ export function useLandingPage(): UseLandingPageReturn {
           ...response.data,
         };
         setConfig(mergedConfig);
-        webLogger.log('[LandingPage] Content loaded from API', { sections: Object.keys(response.data) });
+        webLogger.log('[LandingPage] Content loaded from API', {
+          sections: Object.keys(response.data),
+        });
       } else {
         // Use defaults if API returns empty or fails
         setConfig(DEFAULT_LANDING_PAGE_CONFIG);
