@@ -36,6 +36,9 @@ deploy/*.env
 deploy/.env.*
 .figma-mcp.env
 
+# Credentials (never commit)
+keys.txt
+
 # Signing and keystores
 *.keystore
 apps/mobile/android/app/debug.keystore

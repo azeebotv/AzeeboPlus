@@ -77,6 +77,7 @@ export default function RegisterPage(): React.JSX.Element {
       tagline="Create, publish and get paid — from anywhere in Nigeria."
     >
       <motion.form
+        method="POST"
         className="space-y-5"
         onSubmit={handleSubmit}
         variants={formVariants}

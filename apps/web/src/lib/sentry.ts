@@ -26,7 +26,7 @@ let initialized = false;
 
 // Typed wrapper for optional @sentry/nextjs dynamic import
 
-let sentryModule: any = null;
+let sentryModule: unknown = null;
 
 async function getSentry(): Promise<any> {
   if (sentryModule) return sentryModule;

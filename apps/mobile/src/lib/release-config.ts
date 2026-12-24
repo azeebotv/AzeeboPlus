@@ -17,8 +17,26 @@ import Constants from 'expo-constants';
 
 export type BuildType = 'development' | 'preview' | 'production';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const getExpoConfig = () => (Constants as any).expoConfig || (Constants as any).manifest || {};
+interface ExpoRuntimeConfig {
+  version?: string;
+  extra?: {
+    eas?: { projectId?: string };
+  };
+  android?: {
+    versionCode?: string | number;
+    package?: string;
+  };
+  ios?: {
+    buildNumber?: string | number;
+  };
+}
+
+const getExpoConfig = (): ExpoRuntimeConfig => {
+  // Expo Constants may have different shapes at runtime; use defensive access
+  return ((Constants as { expoConfig?: unknown; manifest?: unknown }).expoConfig
+    || (Constants as { manifest?: unknown }).manifest
+    || {}) as ExpoRuntimeConfig;
+};
 
 /**
  * Get the current build type
@@ -193,7 +211,7 @@ export function getVersionInfo(): VersionInfo {
     version: config?.version || '1.0.0',
     buildNumber: parseInt(config?.android?.versionCode?.toString() || '1', 10),
     versionCode: parseInt(config?.android?.versionCode?.toString() || '1', 10),
-    iosBuildNumber: config?.ios?.buildNumber || config?.android?.versionCode?.toString() || '1',
+    iosBuildNumber: String(config?.ios?.buildNumber ?? config?.android?.versionCode ?? '1'),
   };
 }
 

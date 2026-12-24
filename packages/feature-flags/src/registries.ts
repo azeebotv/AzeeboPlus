@@ -318,6 +318,13 @@ export const adminFlags = {
   reportBuilder: 'admin_report_builder',
   bulkActions: 'admin_bulk_actions',
   governanceDashboard: 'admin_governance_dashboard',
+  rewardAdmin: 'admin_reward_admin',
+  referralAdmin: 'admin_referral_admin',
+  apiGatewayAdmin: 'admin_api_gateway_admin',
+  analyticsAdmin: 'admin_analytics_admin',
+  recommendationAdmin: 'admin_recommendation_admin',
+  searchAdmin: 'admin_search_admin',
+  knowledgeAdmin: 'admin_knowledge_admin',
 } as const;
 
 // The universe sentinel builder is re-exported from @azeebo/shared-types — the

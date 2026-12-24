@@ -55,7 +55,7 @@ async function bootstrap() {
     'content-encoding',
   ]);
   const GATEWAY_PROXIED_PREFIXES =
-    /^\/v1\/(borrow|lifestyle|subscription\/bundles|media|creators(\/|$)(?!entries))/;
+    /^\/v1\/(borrow|lifestyle|subscription\/bundles|media|creators(\/|$)(?!entries)|rewards(\/|$)|referrals(\/|$))/;
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.url === '/api' || req.url.startsWith('/api/')) {
       req.url = req.url.slice('/api'.length) || '/';

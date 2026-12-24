@@ -3596,7 +3596,8 @@ export class ProxyController {
     // AUD-21: was 30000 — a hung upstream pinned gateway workers for 30s per
     // request. 5s fails fast; raise per-deployment via UPSTREAM_TIMEOUT for
     // known-slow routes (the value flows straight into the breaker budget).
-    this.UPSTREAM_TIMEOUT = this.configService.get<number>('UPSTREAM_TIMEOUT', 5000);
+    // ConfigModule is not parsed; env vars are strings. Coerce to number.
+    this.UPSTREAM_TIMEOUT = Number(this.configService.get<string>('UPSTREAM_TIMEOUT', '5000'));
   }
 
   private extractPathParam(req: Request): string {

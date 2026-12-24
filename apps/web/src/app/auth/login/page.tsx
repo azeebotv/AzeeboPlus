@@ -100,16 +100,15 @@ export default function LoginPage(): React.JSX.Element {
       tagline="Movies. Series. Live sport. Music. All in one place."
     >
       <motion.form
-        className="space-y-5"
+        method="POST"
+        action="#"
         onSubmit={handleSubmit}
+        className="space-y-5"
         variants={formVariants}
         initial="hidden"
         animate="visible"
       >
-        <motion.div variants={fieldVariants}>
-          <h2 className="az-display text-az-ink">Welcome Back</h2>
-          <p className="az-lead mt-2 text-az-ink/65">Log in to continue your journey on Azeebo+</p>
-        </motion.div>
+        <p className="az-lead mt-2 text-az-ink/65">Log in to continue your journey on Azeebo+</p>
 
         {error && (
           <motion.div
