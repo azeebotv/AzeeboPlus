@@ -95,12 +95,17 @@ export const DEFAULT_NETWORK_SECURITY: NetworkSecurityConfig = {
         (p) => p.pin
       ),
     },
-    {
-      domain: 'localhost',
-      includeSubdomains: false,
-      trustUserCerts: true, // Allow for local development
-      certificatePins: [],
-    },
+    // Localhost trust is dev-only; never emitted into release builds.
+    ...(process.env.EXPO_PUBLIC_ALLOW_LOCALHOST === 'true'
+      ? [
+          {
+            domain: 'localhost',
+            includeSubdomains: false,
+            trustUserCerts: true,
+            certificatePins: [] as string[],
+          },
+        ]
+      : []),
   ],
 };
 
@@ -204,10 +209,15 @@ export function generateIOSNetworkSecurity(): Record<string, unknown> {
     NSAppTransportSecurity: {
       NSAllowsArbitraryLoads: __DEV__, // Only in debug
       NSExceptionDomains: {
-        localhost: {
-          NSExceptionAllowsInsecureHTTPLoads: true,
-          NSIncludesSubdomains: true,
-        },
+        // Localhost exceptions are stripped from release builds.
+        ...(process.env.EXPO_PUBLIC_ALLOW_LOCALHOST === 'true'
+          ? {
+              localhost: {
+                NSExceptionAllowsInsecureHTTPLoads: true,
+                NSIncludesSubdomains: true,
+              },
+            }
+          : {}),
         'staging-api.azeebo.com': {
           NSExceptionRequiresForwardSecrecy: true,
           NSIncludesSubdomains: true,

@@ -93,15 +93,17 @@ export function getEnvironmentConfig(): EnvironmentConfig {
   const buildType = getBuildType();
   const configs: Record<BuildType, EnvironmentConfig> = {
     development: {
-      apiUrl: process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3013',
-      analyticsUrl: process.env.EXPO_PUBLIC_ANALYTICS_URL || 'http://localhost:3013',
+      // Localhost is only ever supplied explicitly via env (dev .env); the
+      // hardcoded fallback must stay HTTPS so release builds never ship it.
+      apiUrl: process.env.EXPO_PUBLIC_API_BASE_URL || 'https://app.azeeboplus.com:3013',
+      analyticsUrl: process.env.EXPO_PUBLIC_ANALYTICS_URL || process.env.EXPO_PUBLIC_API_BASE_URL || 'https://app.azeeboplus.com:3013',
       debugMode: true,
       appVersion: getExpoConfig()?.version || '1.0.0',
       buildNumber: getExpoConfig()?.android?.versionCode?.toString() || '1',
       bundleIdentifier: getExpoConfig()?.android?.package || 'com.azeebo.plus.dev',
     },
     preview: {
-      apiUrl: process.env.EXPO_PUBLIC_API_URL || 'https://staging-api.azeeboplus.com',
+      apiUrl: process.env.EXPO_PUBLIC_API_BASE_URL || 'https://staging-api.azeeboplus.com',
       analyticsUrl: process.env.EXPO_PUBLIC_ANALYTICS_URL || 'https://staging-api.azeeboplus.com',
       debugMode: false,
       appVersion: getExpoConfig()?.version || '1.0.0',
@@ -109,7 +111,10 @@ export function getEnvironmentConfig(): EnvironmentConfig {
       bundleIdentifier: getExpoConfig()?.android?.package || 'com.azeebo.plus.staging',
     },
     production: {
-      apiUrl: process.env.EXPO_PUBLIC_API_URL || 'https://api.azeeboplus.com',
+      apiUrl:
+        process.env.EXPO_PUBLIC_API_BASE_URL ||
+        process.env.EXPO_PUBLIC_API_GATEWAY_URL ||
+        'https://api.azeeboplus.com',
       analyticsUrl: process.env.EXPO_PUBLIC_ANALYTICS_URL || 'https://api.azeeboplus.com',
       debugMode: false,
       appVersion: getExpoConfig()?.version || '1.0.0',
