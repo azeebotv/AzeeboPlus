@@ -32,6 +32,15 @@ export class SearchProxyController {
   @All('*path')
   async proxyAll(@Req() req: Request, @Res() res: Response) {
     const targetPath = req.path.replace(API_PREFIX_RE, '');
+    // Prevent path traversal / SSRF via crafted paths.
+    if (
+      targetPath.includes('..') ||
+      targetPath.includes('\\') ||
+      (targetPath !== '' && !targetPath.startsWith('/'))
+    ) {
+      res.status(400).json({ success: false, error: 'Invalid path' });
+      return;
+    }
     const queryString = new URLSearchParams(req.query as Record<string, string>).toString();
     const targetUrl = `${SEARCH_SERVICE_URL}/v1/search${targetPath}${queryString ? `?${queryString}` : ''}`;
 

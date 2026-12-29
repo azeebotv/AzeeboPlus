@@ -258,6 +258,73 @@ export class MusicService {
     };
   }
 
+  /**
+   * List artists derived from music entries (there is no Artist table).
+   * Used by the admin Music Universe artists tab.
+   */
+  async getArtists(page = 1, limit = 50): Promise<MusicResponse> {
+    const safePage = Math.max(1, Number(page) || 1);
+    const safeLimit = Math.min(Math.max(1, Number(limit) || 50), 100);
+    const rows = await this.prisma.musicEntry.findMany({
+      where: { artistName: { not: null } },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        artistName: true,
+        genre: true,
+        coverImage: true,
+        playCount: true,
+        createdAt: true,
+      },
+    });
+
+    const artists = new Map<
+      string,
+      {
+        id: string;
+        name: string;
+        genre?: string;
+        image?: string;
+        monthlyListeners: number;
+        createdAt: string;
+      }
+    >();
+    for (const row of rows) {
+      const name = (row.artistName || '').trim();
+      if (!name) continue;
+      const id = this.slugify(name);
+      const existing = artists.get(id);
+      const plays = row.playCount ?? 0;
+      if (!existing) {
+        artists.set(id, {
+          id,
+          name,
+          genre: row.genre || undefined,
+          image: row.coverImage || undefined,
+          monthlyListeners: plays,
+          createdAt: row.createdAt.toISOString(),
+        });
+      } else {
+        existing.monthlyListeners += plays;
+        if (!existing.genre && row.genre) existing.genre = row.genre;
+        if (!existing.image && row.coverImage) existing.image = row.coverImage;
+      }
+    }
+
+    const all = [...artists.values()].sort((a, b) => b.monthlyListeners - a.monthlyListeners);
+    const total = all.length;
+    const items = all.slice((safePage - 1) * safeLimit, safePage * safeLimit);
+    return {
+      success: true,
+      data: {
+        items: items as unknown as MusicEntry[],
+        total,
+        page: safePage,
+        limit: safeLimit,
+        totalPages: Math.ceil(total / safeLimit),
+      },
+    };
+  }
+
   async getArtistDetail(id: string): Promise<MusicResponse> {
     const artistName = await this.resolveArtistName(id);
     if (!artistName) {

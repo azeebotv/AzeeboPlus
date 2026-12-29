@@ -6,7 +6,9 @@ import { Icon } from '@/components/Icons';
 
 interface UserItem {
   id: string;
-  username: string;
+  username?: string;
+  name?: string;
+  displayName?: string;
   email: string;
   role: string;
   createdAt: string;
@@ -125,14 +127,15 @@ export default function UsersPage() {
 
     if (listToExport.length === 0) return;
 
+    const csvCell = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
     const headers = ['ID', 'Username', 'Email', 'Role', 'Status', 'Joined'];
     const rows = listToExport.map((u) => [
-      `"${u.id}"`,
-      `"${u.username.replace(/"/g, '""')}"`,
-      `"${u.email.replace(/"/g, '""')}"`,
-      `"${u.role}"`,
-      `"${u.isActive ? 'Active' : 'Inactive'}"`,
-      `"${new Date(u.createdAt).toISOString()}"`,
+      csvCell(u.id),
+      csvCell(u.displayName ?? u.name ?? u.username ?? ''),
+      csvCell(u.email),
+      csvCell(u.role),
+      csvCell(u.isActive ? 'Active' : 'Inactive'),
+      csvCell(u.createdAt ? new Date(u.createdAt).toISOString() : ''),
     ]);
 
     const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
@@ -367,7 +370,9 @@ export default function UsersPage() {
                       />
                     </td>
                     <td style={{ padding: '12px 16px' }}>
-                      <p style={{ fontWeight: 600 }}>{u.username}</p>
+                      <p style={{ fontWeight: 600 }}>
+                        {u.displayName || u.name || u.username || 'Unnamed user'}
+                      </p>
                       <p style={{ color: 'var(--admin-text-muted)', fontSize: 12 }}>{u.email}</p>
                     </td>
                     <td style={{ padding: '12px 16px' }}>

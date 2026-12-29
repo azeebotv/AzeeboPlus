@@ -134,3 +134,6 @@ scripts/*.local.ts
 
 # Expo CLI state created when the CLI is run from the repo root in this monorepo
 /.expo/
+
+# E2E test result snapshots (generated)
+reports/

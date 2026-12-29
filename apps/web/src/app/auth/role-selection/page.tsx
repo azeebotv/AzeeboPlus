@@ -61,8 +61,13 @@ export default function RoleSelectionPage(): React.JSX.Element {
       // role, and the panels gate on /auth/me, which echoes that claim. Adopt
       // the re-minted one before moving on, otherwise a user who just chose
       // 'creator' is told they are not a creator until the old token expires.
-      if (result.access_token) {
-        await refreshAuthCookie(result.access_token);
+      // The endpoint answers flat ({success, message, access_token}), but
+      // apiFetch wraps the body under `data`, so read from both locations.
+      const freshAccessToken =
+        result.access_token ??
+        (result as { data?: { access_token?: string } }).data?.access_token;
+      if (freshAccessToken) {
+        await refreshAuthCookie(freshAccessToken);
         await refreshUser();
       }
       router.push('/auth/profile-setup');

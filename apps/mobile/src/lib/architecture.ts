@@ -2,15 +2,6 @@
  * React Native Architecture Verification & Configuration
  * ADR-001, TAA §6
  */
-
-// ---------------------------------------------------------------------------
-// Architecture Configuration
-// ---------------------------------------------------------------------------
-
-/**
- * React Native New Architecture status.
- * New Architecture (Fabric + TurboModules) must be enabled for performance.
- */
 export interface ArchitectureConfig {
   /** Fabric renderer enabled (new rendering system) */
   fabricEnabled: boolean;
@@ -135,11 +126,6 @@ export interface ArchitectureVerification {
 // ---------------------------------------------------------------------------
 // Supported release version pinning
 // ---------------------------------------------------------------------------
-
-/**
- * Current release train configuration.
- * Pin to stable release per release train (TAA §6).
- */
 export const RELEASE_TRAIN = {
   /** Current major.minor version */
   version: '1.0.0',

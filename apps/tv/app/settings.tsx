@@ -147,6 +147,7 @@ function SettingsContent({
                 return (
                   <FocusableCard
                     key={lang.code}
+                    hasTVPreferredFocus={false}
                     onPress={() => void handleLanguageChange(lang.code)}
                     accessibilityLabel={`Language ${lang.nativeName}`}
                     style={[styles.languageChip, selected && styles.languageChipSelected]}

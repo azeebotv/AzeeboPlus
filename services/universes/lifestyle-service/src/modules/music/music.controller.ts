@@ -78,6 +78,17 @@ export class MusicController {
     return this.musicService.getGenreDetail(slug);
   }
 
+  @Get('artists')
+  @Public()
+  @ApiOperation({ summary: 'List music artists (derived from music entries)' })
+  @ApiResponse({ status: 200, description: 'Artists list' })
+  async getArtists(
+    @Query('page') page = 1,
+    @Query('limit') limit = 50
+  ): Promise<unknown> {
+    return this.musicService.getArtists(Number(page), Number(limit));
+  }
+
   @Get('artists/:id')
   @Public()
   @ApiOperation({ summary: 'Get artist detail (id = slugified artist name)' })

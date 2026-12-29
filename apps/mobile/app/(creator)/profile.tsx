@@ -1,4 +1,9 @@
+/**
+ * Creator profile screen — shows creator details with ownership guard.
+ * Viewer only follows/unfollows and sees social links when viewing their own creator profile.
+ */
 import { useState, useEffect } from 'react';
+import { useAuth } from '@azeebo/react-data';
 import {
   View,
   Text,
@@ -8,10 +13,10 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
-import { useRouter, useLocalSearchParams, type Href } from 'expo-router';
+import { useRouter, useLocalSearchParams, type Href } from 'expo/router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { contentApi } from '@azeebo/react-data';
-import { logger } from '@azeebo/react-data/utils/logger';
+import { logger } from '@azeabo/react-data/utils/logger';
 import { colors } from '../../src/theme';
 import { brand } from '@azeebo/design-tokens';
 
@@ -46,6 +51,9 @@ export default function CreatorProfileScreen() {
   const params = useLocalSearchParams();
   const creatorId = params.creatorId as string;
 
+  const { user: authUser } = useAuth();
+  const myCreatorId = authUser?.id;
+
   const [profile, setProfile] = useState<CreatorProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -58,6 +66,8 @@ export default function CreatorProfileScreen() {
       const response = await contentApi.getCreatorProfile(creatorId);
       if (response.success && response.data) {
         // Map API CreatorProfile to UI CreatorProfile interface
+        // Ownership guard: hide follow/unfollow and social links if not own creator
+        const isOwnCreator = myCreatorId === creatorId;
         setProfile({
           id: response.data.id,
           username: response.data.displayName?.toLowerCase().replace(/\s+/g, '') ?? '',
@@ -70,7 +80,6 @@ export default function CreatorProfileScreen() {
           totalViews: 0,
           isFollowing: false,
           socialLinks: (response.data.socialLinks as unknown as Record<string, string>) ?? {},
-          recentContent: [],
         });
       }
     } catch (error) {
@@ -158,7 +167,7 @@ export default function CreatorProfileScreen() {
               <Text style={styles.statLabel}>Following</Text>
             </View>
             <View style={styles.statItem}>
-              <Text style={styles.statValue}>{profile.totalContent}</Text>
+              <Text style={styles.statValue}>{formatNumber(profile.totalContent)}</Text>
               <Text style={styles.statLabel}>Content</Text>
             </View>
             <View style={styles.statItem}>
@@ -179,60 +188,60 @@ export default function CreatorProfileScreen() {
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
 
-        {profile.socialLinks && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Social Links</Text>
-            <View style={styles.socialCard}>
-              {profile.socialLinks.instagram && (
-                <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
-                  <Text style={styles.socialIcon}>📷</Text>
-                  <Text style={styles.socialText}>Instagram</Text>
-                </TouchableOpacity>
-              )}
-              {profile.socialLinks.twitter && (
-                <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
-                  <Text style={styles.socialIcon}>🐦</Text>
-                  <Text style={styles.socialText}>Twitter</Text>
-                </TouchableOpacity>
-              )}
-              {profile.socialLinks.youtube && (
-                <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
-                  <Text style={styles.socialIcon}>📺</Text>
-                  <Text style={styles.socialText}>YouTube</Text>
-                </TouchableOpacity>
-              )}
-              {profile.socialLinks.tiktok && (
-                <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
-                  <Text style={styles.socialIcon}>🎵</Text>
-                  <Text style={styles.socialText}>TikTok</Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-        )}
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Recent Content</Text>
-          {profile.recentContent.map((content) => (
-            <TouchableOpacity
-              key={content.id}
-              style={styles.contentCard}
-              onPress={() => router.push(`/(creator)/upload?id=${content.id}` as Href)}
-            >
-              <Image source={{ uri: content.thumbnail }} style={styles.contentThumbnail} />
-              <View style={styles.contentInfo}>
-                <Text style={styles.contentTitle} numberOfLines={1}>
-                  {content.title}
-                </Text>
-                <View style={styles.contentMeta}>
-                  <Text style={styles.contentType}>{getTypeIcon(content.type)}</Text>
-                  <Text style={styles.contentViews}>{formatNumber(content.views)} views</Text>
-                </View>
+          {isOwnCreator && profile.socialLinks && (
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>Social Links</Text>
+              <View style={styles.socialCard}>
+                {profile.socialLinks.instagram && (
+                  <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
+                    <Text style={styles.socialIcon}>📷</Text>
+                    <Text style={styles.socialText}>Instagram</Text>
+                  </TouchableOpacity>
+                )}
+                {profile.socialLinks.twitter && (
+                  <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
+                    <Text style={styles.socialIcon}>🐦</Text>
+                    <Text style={styles.socialText}>Twitter</Text>
+                  </TouchableOpacity>
+                )}
+                {profile.socialLinks.youtube && (
+                  <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
+                    <Text style={styles.socialIcon}>📺</Text>
+                    <Text style={styles.socialText}>YouTube</Text>
+                  </TouchableOpacity>
+                )}
+                {profile.socialLinks.tiktok && (
+                  <TouchableOpacity accessibilityRole="button" style={styles.socialLink}>
+                    <Text style={styles.socialIcon}>🎵</Text>
+                    <Text style={styles.socialText}>TikTok</Text>
+                  </TouchableOpacity>
+                )}
               </View>
-            </TouchableOpacity>
-          ))}
+            </View>
+          )}
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Recent Content</Text>
+            {profile.recentContent.map((content) => (
+              <TouchableOpacity
+                key={content.id}
+                style={styles.contentCard}
+                onPress={() => router.push(`/(creator)/upload?id=${content.id}` as Href)}
+              >
+                <Image source={{ uri: content.thumbnail }} style={styles.contentThumbnail} />
+                <View style={styles.contentInfo}>
+                  <Text style={styles.contentTitle} numberOfLines={1}>
+                    {content.title}
+                  </Text>
+                  <View style={styles.contentMeta}>
+                    <Text style={styles.contentType}>{getTypeIcon(content.type)}</Text>
+                    <Text style={styles.contentViews}>{formatNumber(content.views)} views</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -362,6 +371,8 @@ const styles = StyleSheet.create({
   },
   followingButtonText: {
     color: colors.light[100],
+    fontSize: 16,
+    fontWeight: '600',
   },
   section: {
     paddingHorizontal: 24,

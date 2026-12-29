@@ -64,15 +64,24 @@ export default function RewardsPage() {
     queryKey: ['admin', 'reward-stats'],
     queryFn: async () => {
       const res = await adminApi.getRewardStats();
-      return res.success && res.data
-        ? res.data
-        : {
-            totalPointsIssued: 142500,
-            totalPointsRedeemed: 38200,
-            activeMissionsCount: 6,
-            totalBadgesAwarded: 1240,
-            totalUsersWithRewards: 850,
-          };
+      if (!res.success || !res.data) {
+        return {
+          totalPointsIssued: 142500,
+          totalPointsRedeemed: 38200,
+          activeMissionsCount: 6,
+          totalBadgesAwarded: 1240,
+          totalUsersWithRewards: 850,
+        };
+      }
+      // reward-service admin stats use different field names than the UI type.
+      const d = res.data as unknown as Record<string, number | undefined>;
+      return {
+        totalPointsIssued: d.totalPointsIssued ?? d.pointsDistributed ?? 0,
+        totalPointsRedeemed: d.totalPointsRedeemed ?? d.totalRedemptions ?? 0,
+        activeMissionsCount: d.activeMissionsCount ?? 0,
+        totalBadgesAwarded: d.totalBadgesAwarded ?? 0,
+        totalUsersWithRewards: d.totalUsersWithRewards ?? d.totalAccounts ?? 0,
+      };
     },
   });
 
@@ -108,7 +117,28 @@ export default function RewardsPage() {
     queryKey: ['admin', 'reward-accounts', page],
     queryFn: async () => {
       const res = await adminApi.getRewardAccounts({ page, limit: 20 });
-      return res.success && res.data ? res.data : { items: [], total: 0 };
+      if (!res.success || !res.data) return { items: [], total: 0 };
+      // reward-service returns a bare array of accounts (fields: userId, points,
+      // streak, level). Normalize to the RewardAccountAdmin shape the table renders.
+      const raw = res.data as unknown;
+      const rows = Array.isArray(raw)
+        ? raw
+        : Array.isArray((raw as { items?: unknown[] })?.items)
+          ? (raw as { items: unknown[] }).items
+          : [];
+      const items: RewardAccountAdmin[] = rows.map((r) => {
+        const a = r as Record<string, unknown>;
+        const level = (a.level || {}) as Record<string, unknown>;
+        return {
+          id: String(a.id ?? ''),
+          userId: String(a.userId ?? ''),
+          points: Number(a.points ?? 0),
+          currentStreak: Number(a.streak ?? 0),
+          levelId: a.levelId ? String(a.levelId) : undefined,
+          levelName: level.name ? String(level.name) : undefined,
+        };
+      });
+      return { items, total: items.length };
     },
   });
 

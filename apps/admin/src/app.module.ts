@@ -34,6 +34,8 @@ import { SupportAdminModule } from './modules/support-admin/support-admin.module
 import { AiProvenanceModule } from './modules/ai-provenance/ai-provenance.module';
 import { DualControlModule } from './modules/dual-control/dual-control.module';
 import { RightsClearancesModule } from './modules/rights-clearances/rights-clearances.module';
+import { AcdpAdminModule } from './modules/acdp-admin/acdp-admin.module';
+import { StoreAdminModule } from './modules/store-admin/store-admin.module';
 import { ServiceAuthGuard, RateLimiterModule, SecurityModule } from '@azeebo/security';
 import { FeatureFlagModule, queueFlags, adminFlags, authFlags } from '@azeebo/feature-flags';
 import { ResponseWrapperInterceptor } from '@azeebo/logger';
@@ -99,6 +101,8 @@ import { DualControlInterceptor } from './modules/dual-control/dual-control.inte
     AiProvenanceModule,
     DualControlModule,
     RightsClearancesModule,
+    AcdpAdminModule,
+    StoreAdminModule,
     PlatformOverviewModule,
     AgbalaModule,
     HealthModule,

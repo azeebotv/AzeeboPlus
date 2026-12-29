@@ -130,7 +130,12 @@ export class AuthController {
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 429, description: 'Rate limit exceeded' })
   async logout(@Request() req: AuthRequest): Promise<{ success: boolean }> {
-    return this.authService.logout(req.user.id, undefined, req.ip, this.getUserAgent(req));
+    const authHeader = (req.headers as any)?.authorization;
+    const accessToken =
+      typeof authHeader === 'string' && authHeader.startsWith('Bearer ')
+        ? authHeader.slice(7)
+        : req.cookies?.['access_token'];
+    return this.authService.logout(req.user.id, accessToken, req.ip, this.getUserAgent(req));
   }
 
   @Get('me')

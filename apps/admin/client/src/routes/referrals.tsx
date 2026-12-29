@@ -4,6 +4,7 @@ import { adminApi } from '@/lib/api/admin';
 import type { ReferralConfigAdmin } from '@/lib/admin-types';
 import { Icon } from '@/components/Icons';
 import { Pagination } from '@/components/ui';
+import { isRecord } from '@/lib/payload';
 
 const STATUS_STYLE: Record<string, { bg: string; color: string }> = {
   completed: { bg: 'rgba(46,160,67,0.15)', color: '#3fb950' },
@@ -44,9 +45,13 @@ export default function ReferralsPage() {
     queryKey: ['admin', 'referral-config'],
     queryFn: async () => {
       const res = await adminApi.getReferralConfig();
-      return res.success && Array.isArray(res.data)
-        ? res.data
-        : [
+      // referral-service admin config returns { configs: [...] }.
+      const raw = res.success ? (res.data as unknown) : null;
+      if (Array.isArray(raw)) return raw as ReferralConfigAdmin[];
+      if (isRecord(raw) && Array.isArray(raw.configs)) {
+        return raw.configs as ReferralConfigAdmin[];
+      }
+      return [
             {
               key: 'referrer_bonus_points',
               value: 100,

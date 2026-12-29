@@ -746,6 +746,14 @@ export const SERVICE_CONFIGS: ServiceRouteConfig[] = [
     supportedVersions: ['1'],
     defaultVersion: '1',
     pathStrategy: 'default',
+    // The admin SPA calls /rewards/stats, /rewards/levels and
+    // /rewards/admin/accounts; reward-service mounts its admin controller at
+    // /v1/admin/*. Rewrite those admin paths to the admin controller.
+    pathRewrite: {
+      '^/v1/rewards/stats': '/v1/admin/stats',
+      '^/v1/rewards/levels': '/v1/admin/levels',
+      '^/v1/rewards/admin/accounts': '/v1/admin/rewards',
+    },
     endpoints: [
       { method: 'GET', path: '/', description: 'Get user rewards' },
       { method: 'POST', path: '/earn', description: 'Earn reward points' },
@@ -773,6 +781,15 @@ export const SERVICE_CONFIGS: ServiceRouteConfig[] = [
         method: 'POST',
         path: '/admin/adjust',
         description: 'Adjust a user reward balance (admin)',
+      },
+      { method: 'GET', path: '/stats', description: 'Get reward service stats (admin)' },
+      { method: 'GET', path: '/levels', description: 'List reward levels (admin)' },
+      { method: 'POST', path: '/levels', description: 'Create reward level (admin)' },
+      { method: 'PUT', path: '/levels/:id', description: 'Update reward level (admin)' },
+      {
+        method: 'GET',
+        path: '/admin/accounts',
+        description: 'List reward accounts (admin)',
       },
     ],
   },
@@ -1720,6 +1737,23 @@ export const SERVICE_CONFIGS: ServiceRouteConfig[] = [
         path: '/content/versions/:id',
         description: 'Content version snapshot (admin)',
       },
+      // ACDP package validation (admin-backend)
+      { method: 'GET', path: '/acdp/packages', description: 'List ACDP packages' },
+      {
+        method: 'POST',
+        path: '/acdp/packages/:id/validate',
+        description: 'Validate an ACDP package',
+      },
+      {
+        method: 'POST',
+        path: '/acdp/packages/:id/approve',
+        description: 'Approve an ACDP package',
+      },
+      {
+        method: 'POST',
+        path: '/acdp/packages/:id/reject',
+        description: 'Reject an ACDP package',
+      },
     ],
   },
   {
@@ -2281,6 +2315,11 @@ export const SERVICE_CONFIGS: ServiceRouteConfig[] = [
     supportedVersions: ['1'],
     defaultVersion: '1',
     pathStrategy: 'default',
+    // The admin SPA calls /referrals/config; referral-service mounts the
+    // admin config controller at /v1/admin/config.
+    pathRewrite: {
+      '^/v1/referrals/config': '/v1/admin/config',
+    },
     endpoints: [
       { method: 'GET', path: '/code', description: 'Get referral code' },
       { method: 'POST', path: '/generate', description: 'Generate new referral code' },
@@ -2288,6 +2327,8 @@ export const SERVICE_CONFIGS: ServiceRouteConfig[] = [
       { method: 'GET', path: '/', description: 'Get user referrals' },
       { method: 'GET', path: '/stats', description: 'Get referral statistics' },
       { method: 'POST', path: '/complete/:referralId', description: 'Complete a referral' },
+      { method: 'GET', path: '/config', description: 'Get referral config (admin)' },
+      { method: 'PUT', path: '/config', description: 'Update referral config (admin)' },
     ],
   },
   {
@@ -2317,6 +2358,32 @@ export const SERVICE_CONFIGS: ServiceRouteConfig[] = [
       { method: 'POST', path: '/bundles/:id/subscribe', description: 'Subscribe to a bundle' },
       { method: 'DELETE', path: '/bundles/:id/cancel', description: 'Cancel bundle subscription' },
       { method: 'GET', path: '/bundles/current', description: 'Get current bundle subscription' },
+    ],
+  },
+  {
+    // Merchandise store admin CRUD. Admin-backend owns the merch tables at
+    // /v1/admin/merch/*; the admin SPA calls /api/v1/cart/*.
+    path: '/cart',
+    envKey: 'ADMIN_SERVICE_URL',
+    fallbackUrl: 'http://admin-app:4016',
+    supportedVersions: ['1'],
+    defaultVersion: '1',
+    pathStrategy: 'default',
+    pathRewrite: {
+      '^/v1/cart/products': '/v1/admin/merch/products',
+      '^/v1/cart/orders': '/v1/admin/merch/orders',
+    },
+    endpoints: [
+      { method: 'GET', path: '/products', description: 'List merchandise products (admin)' },
+      { method: 'POST', path: '/products', description: 'Create merchandise product (admin)' },
+      { method: 'PATCH', path: '/products/:id', description: 'Update merchandise product (admin)' },
+      { method: 'DELETE', path: '/products/:id', description: 'Delete merchandise product (admin)' },
+      { method: 'GET', path: '/orders', description: 'List merchandise orders (admin)' },
+      {
+        method: 'PATCH',
+        path: '/orders/:id/status',
+        description: 'Update merchandise order status (admin)',
+      },
     ],
   },
   {
@@ -2991,6 +3058,7 @@ export const SERVICE_CONFIGS: ServiceRouteConfig[] = [
       { method: 'GET', path: '/celebrities', description: 'Lifestyle celebrities' },
       { method: 'GET', path: '/celebrities/:id', description: 'Celebrity details' },
       // Music detail routes (music.controller @Controller('lifestyle/music'))
+      { method: 'GET', path: '/music/artists', description: 'List music artists (admin)' },
       { method: 'GET', path: '/music/artists/:id', description: 'Artist details' },
       { method: 'GET', path: '/music/genres/:slug', description: 'Genre details' },
       // City guide (city-guide.controller @Controller('lifestyle/city-guide'))
@@ -3584,6 +3652,11 @@ export class ProxyController {
   private readonly logger = new Logger(ProxyController.name);
   private readonly REQUEST_ID_HEADER = 'X-Request-ID';
   private readonly UPSTREAM_TIMEOUT: number;
+  // Auth login runs bcrypt, Redis lockout checks and token signing; under
+  // load it can take more than the default 5s upstream timeout. Give the
+  // login route its own budget so slow-but-valid sign-ins are not turned
+  // into 502/503 responses or breaker failures.
+  private readonly AUTH_LOGIN_TIMEOUT: number;
 
   constructor(
     @Inject(CACHE_MANAGER) private cacheManager: Cache,
@@ -3598,6 +3671,14 @@ export class ProxyController {
     // known-slow routes (the value flows straight into the breaker budget).
     // ConfigModule is not parsed; env vars are strings. Coerce to number.
     this.UPSTREAM_TIMEOUT = Number(this.configService.get<string>('UPSTREAM_TIMEOUT', '5000'));
+    this.AUTH_LOGIN_TIMEOUT = Number(this.configService.get<string>('AUTH_LOGIN_TIMEOUT', '20000'));
+  }
+
+  private resolveUpstreamTimeout(service: string, path: string): number {
+    if (service === 'auth' && path === '/login') {
+      return Math.max(this.UPSTREAM_TIMEOUT, this.AUTH_LOGIN_TIMEOUT);
+    }
+    return this.UPSTREAM_TIMEOUT;
   }
 
   private extractPathParam(req: Request): string {
@@ -4283,7 +4364,7 @@ export class ProxyController {
         headers,
         body: upstreamBody,
         queryString: queryString || undefined,
-        timeout: this.UPSTREAM_TIMEOUT,
+        timeout: this.resolveUpstreamTimeout(service, path),
         requestId,
       });
 

@@ -30,7 +30,25 @@ describe('role selection', () => {
     mockedCookie.mockResolvedValue(true);
   });
 
-  it('adopts the re-minted access token so the new role is live immediately', async () => {
+  it('adopts the re-minted access token from the apiFetch-wrapped shape (production path)', async () => {
+    // apiFetch wraps the flat backend envelope under `data`, so the value
+    // the page actually receives is {success, data: {success, message,
+    // access_token}, message}.
+    mockedFetch.mockResolvedValue({
+      success: true,
+      data: { success: true, message: 'Role selected successfully', access_token: 'fresh-token' },
+      message: 'Role selected successfully',
+    });
+
+    render(<RoleSelectionPage />);
+    fireEvent.click(creatorCard());
+
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/auth/profile-setup'));
+    expect(mockedCookie).toHaveBeenCalledWith('fresh-token');
+    expect(refreshUser).toHaveBeenCalled();
+  });
+
+  it('also adopts the token when the endpoint answers with the flat shape', async () => {
     const tokenEnvelope: SelectRoleResult = {
       success: true,
       message: 'Role selected successfully',

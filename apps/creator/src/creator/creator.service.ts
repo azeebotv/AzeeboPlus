@@ -273,12 +273,16 @@ export class CreatorService {
     // AUD-11: subscriber counts come only from user-service's internal RPC —
     // the `following` table belongs to user-service's database (database-per-
     // service), and the old $queryRaw fallback silently reported zeros when
-    // services moved. A null means user-service is unreachable: fail loudly.
+    // services moved. A null means user-service is unreachable: degrade
+    // gracefully instead of blocking the whole dashboard (creator access must
+    // survive a user-service outage).
     const remoteFollowerCount = await this.fetchFollowerCountFromUserService(userId);
+    const subscriberCount = remoteFollowerCount === null ? 0 : remoteFollowerCount;
     if (remoteFollowerCount === null) {
-      throw new ServiceUnavailableException('user-service unavailable');
+      this.logger.warn(
+        `user-service unavailable while loading dashboard for ${userId}; subscriber count reported as 0`
+      );
     }
-    const subscriberCount = remoteFollowerCount;
     // The RPC exposes only the current total — no previous-period count — so
     // the change delta is not computable from here (same value the RPC path
     // has always produced).
@@ -1023,10 +1027,14 @@ export class CreatorService {
 
     // AUD-11: the follower list comes only from user-service's RPC — no
     // cross-database $queryRaw fallback. A null means user-service is
-    // unreachable: surface it instead of silently returning an empty page.
+    // unreachable: degrade gracefully (empty page) instead of blocking creator
+    // access with a 503.
     const remoteData = await this.fetchFollowersFromUserService(userId, page, limit);
     if (!remoteData) {
-      throw new ServiceUnavailableException('user-service unavailable');
+      this.logger.warn(
+        `user-service unavailable while loading subscribers for ${userId}; returning empty page`
+      );
+      return empty;
     }
     const followerRows: { followerId: string; createdAt: Date }[] = remoteData.followers.map(
       (f) => ({
@@ -2227,7 +2235,15 @@ export class CreatorService {
   }> {
     const remoteFollowerCount = await this.fetchFollowerCountFromUserService(userId);
     if (remoteFollowerCount === null) {
-      throw new ServiceUnavailableException('user-service unavailable');
+      this.logger.warn(
+        `user-service unavailable while loading subscriber stats for ${userId}; returning zeros`
+      );
+      return {
+        totalSubscribers: 0,
+        newThisWeek: 0,
+        newThisMonth: 0,
+        churnRate: 0,
+      };
     }
     // The RPC exposes only the current total: windowed counts (week/month)
     // and churn have no remote source yet, so they degrade explicitly to 0 —
@@ -2359,11 +2375,15 @@ export class CreatorService {
     total: number;
   } | null> {
     try {
-      const userServiceUrl = process.env.USER_SERVICE_URL || 'http://localhost:3001';
+      // USER_SERVICE_URL may already include /v1; the route is /v1/users/:id/followers.
+      const userServiceUrl = (process.env.USER_SERVICE_URL || 'http://localhost:3001').replace(
+        /(\/v1)?\/+$/,
+        ''
+      );
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000);
       const res = await fetch(
-        `${userServiceUrl}/users/${encodeURIComponent(userId)}/followers?page=${page}&limit=${limit}`,
+        `${userServiceUrl}/v1/users/${encodeURIComponent(userId)}/followers?page=${page}&limit=${limit}`,
         {
           headers: {
             'Content-Type': 'application/json',
@@ -2375,6 +2395,11 @@ export class CreatorService {
         }
       );
       clearTimeout(timeoutId);
+      // 403 = the user_follow_system feature flag is disabled in user-service.
+      // Treat it as "no followers" instead of an outage so pages still render.
+      if (res.status === 403) {
+        return { followers: [], total: 0 };
+      }
       if (res.ok) {
         const body = (await res.json()) as {
           data?: {

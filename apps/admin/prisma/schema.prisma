@@ -499,6 +499,43 @@ model SystemSettings {
   @@map("system_settings")
 }
 
+model MerchProduct {
+  id            String   @id @default(uuid())
+  name          String
+  description   String?
+  priceNgn      Int      @default(0)
+  priceCoins    Int?
+  images        Json     @default("[]")
+  category      String   @default("Apparel")
+  universe      String?
+  stockQuantity Int      @default(0)
+  isActive      Boolean  @default(true)
+  isFeatured    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("merch_products")
+}
+
+model MerchOrder {
+  id               String   @id @default(uuid())
+  orderNumber      String   @unique
+  userId           String
+  userName         String?
+  userEmail        String?
+  items            Json     @default("[]")
+  totalAmountNgn   Int      @default(0)
+  totalAmountCoins Int?
+  status           String   @default("pending")
+  shippingAddress  Json?
+  trackingNumber   String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("merch_orders")
+  @@index([status])
+}
+
 model AuditLog {
   id          String   @id @default(uuid())
   actorId     String?
