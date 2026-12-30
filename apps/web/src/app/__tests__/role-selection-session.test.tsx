@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { apiFetch } from '@/lib/api';
 import { refreshAuthCookie } from '@/lib/cookie-utils';
-import RoleSelectionPage, { type SelectRoleResult } from '@/app/auth/role-selection/page';
+import RoleSelectionPage from '@/app/auth/role-selection/page';
 
 const push = vi.fn();
 const refreshUser = vi.fn().mockResolvedValue(undefined);
@@ -48,28 +48,12 @@ describe('role selection', () => {
     expect(refreshUser).toHaveBeenCalled();
   });
 
-  it('also adopts the token when the endpoint answers with the flat shape', async () => {
-    const tokenEnvelope: SelectRoleResult = {
-      success: true,
-      message: 'Role selected successfully',
-      access_token: 'fresh-token',
-    };
-    mockedFetch.mockResolvedValue(tokenEnvelope);
-
-    render(<RoleSelectionPage />);
-    fireEvent.click(creatorCard());
-
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/auth/profile-setup'));
-    expect(mockedCookie).toHaveBeenCalledWith('fresh-token');
-    expect(refreshUser).toHaveBeenCalled();
-  });
-
   it('still completes the step when the endpoint answers without a token', async () => {
-    const tokenlessEnvelope: SelectRoleResult = {
+    mockedFetch.mockResolvedValue({
       success: true,
+      data: { success: true, message: 'Role selected successfully' },
       message: 'Role selected successfully',
-    };
-    mockedFetch.mockResolvedValue(tokenlessEnvelope);
+    });
 
     render(<RoleSelectionPage />);
     fireEvent.click(creatorCard());

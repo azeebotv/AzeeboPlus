@@ -101,10 +101,19 @@ API (gateway-routed at `/api/platform/`):
 
 **Launch profile + boot reconciler** (`OnApplicationBootstrap`):
 
-- `LAUNCH_UNIVERSES=reality` (absent/empty = all ON): upsert `isEnabled` on
-  every `UNIVERSE_SLUGS` row, then republish all sentinels to the flag-store
-  Redis (admin's `onApplicationBootstrap` pattern).
-- `FEATURE_FLAG_DEFAULT_UNIVERSE_<SLUG>_ENABLED` env overrides win per slug.
+- `azeebo_platform` ships **unseeded** (no `universes` rows from
+  `prisma/seed/universes-settings.sql`) so an empty table is the reliable
+  "first boot" signal.
+- `LAUNCH_UNIVERSES=reality` (absent/empty = all ON) seeds the launch state
+  **only when the catalog `universes` table is empty** (a genuinely fresh
+  boot). It upserts `isEnabled` for the listed slugs, disables the rest, and
+  republishes all sentinels to the flag-store Redis (admin's
+  `onApplicationBootstrap` pattern). On any later boot the table is non-empty,
+  so the reconciler **does not re-apply the launch set** — it only re-publishes
+  existing rows' sentinels (drift heal). This guarantees a later admin
+  toggle is never clobbered by a platform-service restart.
+- `FEATURE_FLAG_DEFAULT_UNIVERSE_<SLUG>_ENABLED` env overrides win per slug
+  when the catalog stores no explicit value for that slug.
 - Reserved slugs (e.g. `music`) get rows created (admin's
   `ensureReservedUniverseRows` pattern).
 - The reconciler also heals drift: a lost mirrored admin write is republished

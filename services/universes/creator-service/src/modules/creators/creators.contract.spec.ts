@@ -11,7 +11,7 @@ import { CreatorsService } from './creators.service.js';
 import { CreatorPayoutService } from '../creator/creator-payout.service.js';
 import { CreatorTrustSafetyService } from '../creator/creator-trust-safety.service.js';
 import { RateLimitGuard } from '@azeebo/security';
-import { JwtStrategy } from '@azeebo/shared-services';
+import { JwtStrategy, RolesGuard } from '@azeebo/shared-services';
 
 jest.mock('@azeebo/security', () => ({
   RateLimitGuard: class MockRateLimitGuard {
@@ -30,7 +30,11 @@ jest.mock('@azeebo/security', () => ({
 
 jest.mock('@azeebo/shared-services', () => ({
   JwtStrategy: class MockJwtStrategy {},
-  RolesGuard: class MockRolesGuard {},
+  RolesGuard: class MockRolesGuard {
+    canActivate() {
+      return true;
+    }
+  },
   Roles: () => () => {},
 }));
 
@@ -150,6 +154,9 @@ describe('Creators Controller Contract Tests', () => {
     });
     moduleBuilder
       .overrideGuard(RateLimitGuard)
+      .useValue({ canActivate: jest.fn().mockReturnValue(true) });
+    moduleBuilder
+      .overrideGuard(RolesGuard)
       .useValue({ canActivate: jest.fn().mockReturnValue(true) });
 
     const compiledModule = await moduleBuilder.compile();

@@ -549,6 +549,45 @@ export class CreatorsController {
     return this.creatorsService.deleteExclusiveContent(req.user.id, id);
   }
 
+  // /me aliases used by the creator portal client
+  @Post('me/exclusive-content')
+  @ApiBearerAuth()
+  @UseGuards(RateLimitGuard)
+  @RateLimit(10, 60000)
+  @ApiOperation({ summary: 'Create exclusive content for the authenticated creator' })
+  @ApiResponse({ status: 201, description: 'Exclusive content created' })
+  async createMyExclusiveContent(
+    @Request() req: { user: { id: string } },
+    @Body() body: CreateExclusiveContentDto
+  ): Promise<CreatorResponse> {
+    return this.creatorsService.createExclusiveContent(req.user.id, body);
+  }
+
+  @Get('me/exclusive-content')
+  @ApiBearerAuth()
+  @UseGuards(RateLimitGuard)
+  @RateLimit(30, 60000)
+  @ApiOperation({ summary: 'Get the authenticated creator\'s exclusive content' })
+  @ApiResponse({ status: 200, description: 'Exclusive content list' })
+  async getMyExclusiveContent(
+    @Request() req: { user: { id: string } }
+  ): Promise<CreatorResponse> {
+    return this.creatorsService.getExclusiveContent(req.user.id, req.user.id);
+  }
+
+  @Delete('me/exclusive-content/:id')
+  @ApiBearerAuth()
+  @UseGuards(RateLimitGuard)
+  @RateLimit(10, 60000)
+  @ApiOperation({ summary: 'Delete the authenticated creator\'s exclusive content' })
+  @ApiResponse({ status: 200, description: 'Exclusive content deleted' })
+  async deleteMyExclusiveContent(
+    @Request() req: { user: { id: string } },
+    @Param('id') id: string
+  ): Promise<CreatorResponse> {
+    return this.creatorsService.deleteExclusiveContent(req.user.id, id);
+  }
+
   // ========================
   // Payout endpoints
   // ========================

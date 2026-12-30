@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Film, Users } from 'lucide-react';
 import { webLogger } from '@/lib/logger';
-import { apiFetch, type ApiResponse } from '@/lib/api';
+import { apiFetch } from '@/lib/api';
 import { refreshAuthCookie } from '@/lib/cookie-utils';
 import { useAuth } from '@/context/AuthContext';
 import AuthShell from '@/components/auth/AuthShell';
@@ -11,9 +11,8 @@ import { Alert, Spinner } from '@/components/auth/FormBits';
 
 type Role = 'user' | 'creator';
 
-// /auth/select-role answers flat — {success, message, access_token} with no
-// `data` wrapper, unlike the login/register envelopes.
-export type SelectRoleResult = ApiResponse<never> & { access_token?: string };
+// Shape of the (flat) backend body that apiFetch wraps under `data`.
+export type SelectRoleResult = { access_token?: string };
 
 const ROLES: {
   id: Role;
@@ -50,10 +49,10 @@ export default function RoleSelectionPage(): React.JSX.Element {
     setError(null);
     setActive(role);
     try {
-      const result = (await apiFetch<SelectRoleResult>('/v1/auth/select-role', {
+      const result = await apiFetch<SelectRoleResult>('/v1/auth/select-role', {
         method: 'POST',
         body: JSON.stringify({ role }),
-      })) as SelectRoleResult;
+      });
       if (!result.success) {
         throw new Error(result.message || 'Failed to select role');
       }
@@ -61,11 +60,9 @@ export default function RoleSelectionPage(): React.JSX.Element {
       // role, and the panels gate on /auth/me, which echoes that claim. Adopt
       // the re-minted one before moving on, otherwise a user who just chose
       // 'creator' is told they are not a creator until the old token expires.
-      // The endpoint answers flat ({success, message, access_token}), but
-      // apiFetch wraps the body under `data`, so read from both locations.
-      const freshAccessToken =
-        result.access_token ??
-        (result as { data?: { access_token?: string } }).data?.access_token;
+      // apiFetch wraps the flat backend envelope under `data`, so the token
+      // is at result.data.access_token.
+      const freshAccessToken = result.data?.access_token;
       if (freshAccessToken) {
         await refreshAuthCookie(freshAccessToken);
         await refreshUser();

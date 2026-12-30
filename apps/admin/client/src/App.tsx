@@ -4,9 +4,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './context/AuthContext';
 import { ConfirmProvider } from './components/ui/ConfirmContext';
 import AdminLayout from './components/AdminLayout';
-import { FlagGate } from './components/FlagGate';
-import { useAdminFlags, ADMIN_FLAG_KEYS } from './hooks/useAdminFlags';
-import { useNavigate } from 'react-router-dom';
 
 // Route-level code splitting — each route is its own chunk so the initial
 // bundle stays small.
@@ -72,22 +69,114 @@ const MenusPage = lazy(() => import('./routes/menus'));
 const LoginPage = lazy(() => import('./routes/login'));
 const NotFoundPage = lazy(() => import('./routes/not-found'));
 
-// Query client with error interceptor — 401 redirects to login
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: 1,
       refetchOnWindowFocus: false,
-      errorHandler: ({
-        error,
-      }) => {
-        if (error.status === 401) {
-          const navigate = useNavigate();
-          navigate('/auth/login');
-        }
-      },
     },
   },
 });
 
 function RouteFallback() {
+  return (
+    <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center' }}>
+      Loading…
+    </div>
+  );
+}
+
+function AdminLayoutWrapper() {
+  return (
+    <AdminLayout>
+      <Outlet />
+    </AdminLayout>
+  );
+}
+
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <ConfirmProvider>
+          <BrowserRouter>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route element={<AdminLayoutWrapper />}>
+                  <Route index element={<DashboardPage />} />
+                  <Route path="overview" element={<OverviewPage />} />
+                  <Route path="reports" element={<ReportsPage />} />
+                  <Route path="performance" element={<PerformanceMonitorPage />} />
+                  <Route path="search" element={<SearchAnalyticsPage />} />
+
+                  <Route path="content" element={<ContentPage />} />
+                  <Route path="movies" element={<MoviesPage />} />
+                  <Route path="content-review" element={<ContentReviewPage />} />
+                  <Route path="acdp-validation" element={<AcdpValidationPage />} />
+                  <Route path="challenge-entries" element={<ChallengeEntriesPage />} />
+                  <Route path="moderation" element={<ModerationPage />} />
+                  <Route path="universes" element={<UniversesPage />} />
+                  <Route path="creators" element={<CreatorsPage />} />
+                  <Route path="reality" element={<RealityPage />} />
+                  <Route path="vertical-series" element={<VerticalSeriesPage />} />
+                  <Route path="sports" element={<SportsPage />} />
+                  <Route path="comedy" element={<ComedyPage />} />
+                  <Route path="games" element={<GamesPage />} />
+                  <Route path="music" element={<MusicPage />} />
+                  <Route path="lifestyle-guides" element={<LifestyleGuidesPage />} />
+                  <Route path="live-events" element={<LiveEventsPage />} />
+                  <Route path="agbala" element={<AgbalaPage />} />
+
+                  <Route path="financial" element={<FinancialPage />} />
+                  <Route path="wallets" element={<WalletsPage />} />
+                  <Route path="payment-gateways" element={<PaymentGatewaysPage />} />
+                  <Route path="subscriptions" element={<SubscriptionsPage />} />
+                  <Route path="bundle-passes" element={<BundlePassesPage />} />
+                  <Route path="merchandise" element={<MerchandisePage />} />
+                  <Route path="tipping" element={<TippingPage />} />
+                  <Route path="partner-banks" element={<PartnerBanksPage />} />
+
+                  <Route path="users" element={<UsersPage />} />
+                  <Route path="user-detail/:id" element={<UserDetailPage />} />
+                  <Route path="engagement" element={<EngagementPage />} />
+                  <Route path="rewards" element={<RewardsPage />} />
+                  <Route path="referrals" element={<ReferralsPage />} />
+                  <Route path="notifications" element={<NotificationsPage />} />
+                  <Route path="announcements" element={<AnnouncementsPage />} />
+                  <Route path="support" element={<SupportPage />} />
+
+                  <Route path="agents" element={<AgentsPage />} />
+                  <Route path="cost-dashboard" element={<CostDashboardPage />} />
+                  <Route path="task-router" element={<TaskRouterPage />} />
+                  <Route path="risk-engine" element={<RiskEnginePage />} />
+                  <Route path="capacity-ledger" element={<CapacityLedgerPage />} />
+                  <Route path="system-health" element={<SystemHealthPage />} />
+                  <Route path="service-health" element={<ServiceHealthPage />} />
+                  <Route path="ops" element={<OpsPage />} />
+                  <Route path="rate-limits" element={<RateLimitsPage />} />
+                  <Route path="automations" element={<AutomationsPage />} />
+                  <Route path="audit-logs" element={<AuditLogsPage />} />
+
+                  <Route path="feature-flags" element={<FeatureFlagsPage />} />
+                  <Route path="feature-flags/global" element={<GlobalFeatureFlagsPage />} />
+                  <Route path="settings" element={<SettingsPage />} />
+                  <Route path="menus" element={<MenusPage />} />
+                  <Route path="report-builder" element={<ReportBuilderPage />} />
+                  <Route path="dual-control" element={<DualControlPage />} />
+                  <Route path="talent-clearance" element={<TalentClearancePage />} />
+                  <Route path="storyworld-detail/:id" element={<StoryworldDetailPage />} />
+                  <Route path="content-detail/:id" element={<ContentDetailPage />} />
+                  <Route path="plan-detail/:id" element={<PlanDetailPage />} />
+                </Route>
+                {/* React Router renders nothing for unmatched paths; without this
+                    a stale or prefixed URL is a blank page. */}
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </ConfirmProvider>
+      </AuthProvider>
+    </QueryClientProvider>
+  );
+}
